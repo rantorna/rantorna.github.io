@@ -7,8 +7,8 @@
   "kind": "annat",
   "legal_name": "Entercard Group AB"
  },
- "checked_at": "2026-11-28T04:32:54+00:00",
- "discovered_at": "2026-11-02T15:19:36+00:00",
+ "checked_at": "2026-12-01T04:30:39+00:00",
+ "discovered_at": "2026-12-01T04:30:39+00:00",
  "sources": [
   {
    "url": "https://www.entercard.se/sites/default/files/2026-09/FOREX_Kreditkort_FB_secci_villkor_PB_2609.pdf",
@@ -23,29 +23,44 @@
    "kind": "pdf",
    "via": "http",
    "chars": 65113
+  },
+  {
+   "url": "https://www.entercard.se/sites/default/files/2026-11/FOREX_Kreditkort_webbvillkor_261120.pdf",
+   "title": "FOREX_Kreditkort_webbvillkor_261120.pdf",
+   "kind": "pdf",
+   "via": "http",
+   "chars": 56506
+  },
+  {
+   "url": "https://www.entercard.se/sites/default/files/2026-11/FOREX_Kreditkort_webbvillkor_261120.pdf",
+   "title": "FOREX_Kreditkort_webbvillkor_261120.pdf",
+   "kind": "pdf",
+   "via": "http",
+   "chars": 56506
   }
  ],
  "status": "ok",
- "notes": "Dokumenten (källa 0 och 1) är identiska; endast en produkt extraherad. Saknas i källorna: valutapåslag i procent (hänvisas till Prisbilaga/Övriga villkor som inte finns), max kreditgräns, max antal räntefria dagar, försäkringsuppgifter (specialvillkor ej bifogade), bonus, åldersgräns och lägsta inkomst. Förseningsavgift (105 kr, gäller avtal signerade före 1 mars 2025) och påminnelseavgift (60 kr) finns men har inget fält i schemat. Delbetalning i Kreditkortsportalen har avgift per månad enligt Prisbilaga, belopp ej angivet. Fältet requires_other_products tolkat som krav på kortkonto.",
+ "notes": "Endast ett kort (FOREX Kreditkort, Entercard). Årsavgift 225 kr (ordinarie); extrakort 100 kr. Pappersfaktura 29 kr per månad (0 kr med e-faktura); fältet invoice_fee_sek anger e-fakturavärdet. Kreditränta 16,24 % gäller om inget annat anges i ett personligt erbjudande. Uttumsgräns, räntefria dagar (högsta antal), reseförsäkring och bonus saknas i källorna. Förseningsavgift 100 kr (prisbilaga) respektive 105 kr (SECCI) gäller avtal signerade före 1 mars 2025. Källorna 0-1 (SECCI, februari/juni 2026) och 2-3 (villkor och prisbilaga från 20 november 2026) skiljer sig inte i avgifterna. Kortet kräver ett kortkonto för betalningar och kreditutnyttjande.",
  "products": [
   {
    "name": "FOREX Kreditkort",
    "flags": [],
    "fields": {
     "card_type": {
-     "value": "kreditkort",
+     "value": null,
      "quote": "Typ av kredit Betal- och kreditkort med eventuellt avtalade försäkringar eller tilläggstjänster benämnt FOREX Kreditkort.",
      "source": 0,
-     "status": "osäkert",
+     "status": "stöds inte av källan",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.73
-     }
+      "confidence": 0.86
+     },
+     "claimed": "kreditkort"
     },
     "network": {
      "value": "Mastercard",
      "quote": "Kortet måste vara anslutet till Mastercards vid var tid gällande säkerhetstjänst för internethandel",
-     "source": 0,
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
@@ -54,12 +69,12 @@
     },
     "annual_fee_sek": {
      "value": 225,
-     "quote": "Andra kostnader i samband med kreditavtalet Årsavgift 225 kr.",
-     "source": 0,
+     "quote": "Årsavgift ordinarie: 225 kronor",
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.77
+      "confidence": 0.18
      }
     },
     "monthly_fee_sek": {
@@ -69,24 +84,23 @@
      "status": "okänt"
     },
     "invoice_fee_sek": {
-     "value": null,
-     "quote": "Pappersfaktura 29 kr (0 kr om man väljer e-faktura).",
-     "source": 0,
-     "status": "motsägs av källan",
-     "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.82
-     },
-     "claimed": 29
-    },
-    "rate_percent": {
-     "value": 16.24,
-     "quote": "Kreditränta eller i tillämpliga fall de olika krediträntor som gäller för kreditavtalet 16,24 %",
-     "source": 0,
+     "value": 0,
+     "quote": "E-faktura: 0 kronor",
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.98
+      "confidence": 0.61
+     }
+    },
+    "rate_percent": {
+     "value": 16.24,
+     "quote": "Kreditränta: 16,24 % per år (Om inget annat anges i ett personligt erbjudande)",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.43
      }
     },
     "rate_max_percent": {
@@ -108,49 +122,53 @@
      "status": "okänt"
     },
     "currency_fee_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "atm_fee_percent": {
-     "value": 2,
-     "quote": "Kontantuttag inom EU/EES inkl. Sverige 2 %, lägst 40 kr.",
-     "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.62
-     }
-    },
-    "atm_fee_min_sek": {
-     "value": 40,
-     "quote": "Kontantuttag inom EU/EES inkl. Sverige 2 %, lägst 40 kr.",
-     "source": 0,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.16
-     }
-    },
-    "example_credit_sek": {
-     "value": 20000,
-     "quote": "Beräkningen grundas på en utnyttjad kredit om 20 000 kr",
-     "source": 0,
+     "value": 0,
+     "quote": "Valutaväxlingspåslag: 0 % på valutakursen",
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
       "confidence": 0.98
      }
     },
-    "example_effective_rate_percent": {
-     "value": 16.27,
-     "quote": "Effektiv ränta 16,27 %",
-     "source": 0,
+    "atm_fee_percent": {
+     "value": 2,
+     "quote": "Kontantuttagsavgift inom EU/EES inkl. Sverige: 2 % lägst 40 kr",
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 1.0
+      "confidence": 0.61
+     }
+    },
+    "atm_fee_min_sek": {
+     "value": 40,
+     "quote": "Kontantuttagsavgift inom EU/EES inkl. Sverige: 2 % lägst 40 kr",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.56
+     }
+    },
+    "example_credit_sek": {
+     "value": 20000,
+     "quote": "20 000 kronor 16,27 % 21 648 kronor",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.68
+     }
+    },
+    "example_effective_rate_percent": {
+     "value": 16.27,
+     "quote": "20 000 kronor 16,27 % 21 648 kronor",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.86
      }
     },
     "min_age": {
@@ -178,23 +196,19 @@
      "status": "okänt"
     },
     "requires_other_products": {
-     "value": true,
-     "quote": "Det krävs att man behåller ett eller flera konton för att registrera både betalningstransaktioner och kreditutnyttjanden Ja.",
-     "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.72
-     }
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
     },
     "requirements": {
-     "value": "Kontohavaren måste behålla ett konto (kortkonto) för att registrera betalningstransaktioner och kreditutnyttjande.",
-     "quote": "Det krävs att man behåller ett eller flera konton för att registrera både betalningstransaktioner och kreditutnyttjanden",
+     "value": "Kreditvärdering baserad på kreditansökan",
+     "quote": "Du kommer att erbjudas ett kreditutrymme efter en kreditvärdering baserad på din kreditansökan.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.91
+      "confidence": 0.96
      }
     }
    },
@@ -203,7 +217,7 @@
    "status": "verifierad"
   }
  ],
- "source_hash": "f3c198937828578d",
- "changed_at": "2026-11-02T15:19:36+00:00",
+ "source_hash": "812688e1a8dec00e",
+ "changed_at": "2026-12-01T04:30:39+00:00",
  "model": "claude-haiku-5-5"
 }

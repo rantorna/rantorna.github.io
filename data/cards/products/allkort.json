@@ -7,7 +7,7 @@
   "kind": "storbank",
   "legal_name": "Svenska Handelsbanken AB"
  },
- "checked_at": "2026-11-28T04:36:56+00:00",
+ "checked_at": "2026-12-01T04:35:37+00:00",
  "discovered_at": "2026-11-21T04:37:22+00:00",
  "sources": [
   {
@@ -15,7 +15,7 @@
    "title": "Jämför kort - Olika korttyper | Handelsbanken",
    "kind": "html",
    "via": "http",
-   "chars": 7108
+   "chars": 7005
   },
   {
    "url": "https://www.handelsbanken.se/sv/privat/vardagstjanster/bankkort-och-kreditkort/allkort",
@@ -36,7 +36,7 @@
    "title": "Prislista för Allkort | Handelsbanken",
    "kind": "html",
    "via": "http",
-   "chars": 3527
+   "chars": 3490
   },
   {
    "url": "https://www.handelsbanken.se/sv/om-oss/juridiska-dokument/prislistor-privat/privat/vardagstjanster/bankkort-och-kreditkort/prislista-for-allkort",
@@ -50,7 +50,7 @@
    "title": "32-100863",
    "kind": "pdf",
    "via": "http",
-   "chars": 60295
+   "chars": 63043
   },
   {
    "url": "https://www.handelsbanken.se/sv/om-oss/juridiska-dokument/prislistor-privat/prislista-kreditkort",
@@ -64,11 +64,11 @@
    "title": "Betala med kort - Kontokort som passar alla | Handelsbanken",
    "kind": "html",
    "via": "http",
-   "chars": 9963
+   "chars": 9819
   }
  ],
  "status": "ok",
- "notes": "Bankkort Start och Bankkort Mastercard är debetkort kopplade till betalkonto och har utelämnats enligt reglerna. Prislistan för Platinum (källa 6 innehåller bara en länk) kunde inte läsas, så Platinums valutapåslag, uttagsavgifter, räntefria dagar och kreditgräns saknas. Allkorts uttagsavgift i Sverige: automatuttag är avgiftsfria; på bankkontor gäller 1 % (lägst 10 kr), vilket inte är inkluderat i fältet för automatuttag. Allkorts månadsavgift och fakturaavgift saknas i källorna och är satta till null.",
+ "notes": "Extraherade endast Allkort eftersom angivet bankfält är 'Allkort'; Platinum och Bankkort Start/Mastercard finns i källorna men är inte med. Konflikt: prislistan (dokument 3) anger effektiv ränta 16,30 % för 20 000 kr, medan standardiserad konsumentkreditinformation (dokument 5) och produktsidan anger 16,70 %; 16,70 använd. Uttagsavgift vid bankkontor är 1 % (lägst 10 kr) och valutaväxlingsavgift 1,65 % – uttagsautomat i Sverige är avgiftsfri. Årsavgift 430 kr gäller för avtal tecknade före 1 december 2026 från 1 februari 2027 enligt källan. Aviavgift saknas i källorna. Min ålder och inkomstkrav saknas.",
  "products": [
   {
    "name": "Allkort",
@@ -81,7 +81,7 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.51
+      "confidence": 0.44
      }
     },
     "network": {
@@ -91,17 +91,17 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.74
+      "confidence": 0.77
      }
     },
     "annual_fee_sek": {
-     "value": 360,
-     "quote": "Årsavgift 360 kr. Lägg till extra kortinnehavare för 100 kr.",
+     "value": 430,
+     "quote": "Årsavgift 430 kr.* Lägg till extra kortinnehavare för 150 kr.*",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.7
+      "confidence": 0.67
      }
     },
     "monthly_fee_sek": {
@@ -118,12 +118,12 @@
     },
     "rate_percent": {
      "value": 13.9,
-     "quote": "Allkortets ränta är för närvarande 13,90%.",
+     "quote": "För Allkort är räntan för närvarande 13,90%.",
      "source": 1,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.89
+      "verdict": "says_nothing",
+      "confidence": 0.38
      }
     },
     "rate_max_percent": {
@@ -164,34 +164,38 @@
      "source": 3,
      "status": "osäkert",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.19
+      "verdict": "contradicts",
+      "confidence": 0.38
      }
     },
     "atm_fee_min_sek": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": 0,
+     "quote": "Ingen uttagsavgift. Belopp upp till 4 000 kr per uttag, högst 12 000 kr inom 4 dagar.",
+     "source": 3,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "contradicts",
+      "confidence": 0.31
+     }
     },
     "example_credit_sek": {
      "value": 20000,
-     "quote": "Vid en utnyttjad kredit på 20 000 kr är den effektiva räntan 16,30%.",
-     "source": 0,
+     "quote": "Vid en utnyttjad kredit på 20 000 kr är den effektiva räntan 16,70%.",
+     "source": 5,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.74
+      "confidence": 0.98
      }
     },
     "example_effective_rate_percent": {
-     "value": 16.3,
-     "quote": "Vid en utnyttjad kredit på 20 000 kr är den effektiva räntan 16,30%.",
-     "source": 0,
+     "value": 16.7,
+     "quote": "Vid en utnyttjad kredit på 20 000 kr är den effektiva räntan 16,70%.",
+     "source": 5,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.79
+      "confidence": 0.96
      }
     },
     "min_age": {
@@ -208,17 +212,17 @@
     },
     "travel_insurance": {
      "value": true,
-     "quote": "Reseförsäkring ingår när du betalar din resa med Bankkort Mastercard, Allkort eller Platinum.",
-     "source": 0,
+     "quote": "Förmånlig reseförsäkring.",
+     "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 1.0
+      "confidence": 0.64
      }
     },
     "bonus": {
-     "value": "Bonuspoäng på alla köp (1 poäng per krona), utbetalas som fondandelar",
-     "quote": "Du får bonuspoäng på alla köp du gör med kortet. Du får en poäng per krona.",
+     "value": "1 bonuspoäng per krona; fondandelar när 20 000 poäng uppnåtts",
+     "quote": "Du får en poäng per krona. När du har 20 000 poäng får du fondandelar för upp till 80 kronor.",
      "source": 1,
      "status": "belagt",
      "jev": {
@@ -233,170 +237,13 @@
      "status": "okänt"
     },
     "requirements": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    }
-   },
-   "rate_tiers": [],
-   "pending_rate": null,
-   "status": "verifierad"
-  },
-  {
-   "name": "Platinum",
-   "flags": [],
-   "fields": {
-    "card_type": {
-     "value": "kreditkort",
-     "quote": "Ett exklusivt kreditkort med omfattande reseförsäkring och avbeställningsskydd.",
-     "source": 0,
+     "value": "Kreditprövning krävs; banken kan bevilja lägre kredit än sökt",
+     "quote": "Efter ansökan och kreditprövning kan banken även bevilja kredit på allkortskontot.",
+     "source": 5,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.55
-     }
-    },
-    "network": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "annual_fee_sek": {
-     "value": 2400,
-     "quote": "Årsavgift 2 400 kr. Lägg till extra kortinnehavare för 500 kr.",
-     "source": 7,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.56
-     }
-    },
-    "monthly_fee_sek": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "invoice_fee_sek": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "rate_percent": {
-     "value": 8.8,
-     "quote": "För Platinum är räntan för närvarande 8,80%.",
-     "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 1.0
-     }
-    },
-    "rate_max_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "interest_free_days": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "credit_limit_max_sek": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "currency_fee_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "atm_fee_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "atm_fee_min_sek": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "example_credit_sek": {
-     "value": 100000,
-     "quote": "Vid en utnyttjad kredit på 100 000 kr är den effektiva räntan 11,47%.",
-     "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.98
-     }
-    },
-    "example_effective_rate_percent": {
-     "value": 11.47,
-     "quote": "Vid en utnyttjad kredit på 100 000 kr är den effektiva räntan 11,47%.",
-     "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 1.0
-     }
-    },
-    "min_age": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "min_income_sek": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "travel_insurance": {
-     "value": true,
-     "quote": "Platinum har den mest omfattande reseförsäkringen.",
-     "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.79
-     }
-    },
-    "bonus": {
-     "value": "Bonus på alla köp, högre bonus än Allkort",
-     "quote": "Högre bonus och ett omfattande försäkringspaket med bland annat avbeställningsskydd",
-     "source": 7,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.92
-     }
-    },
-    "requires_other_products": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "requirements": {
-     "value": "Årsavgift 0 kr med Premium-avtal eller som Private Banking-kund",
-     "quote": "Avgiftsfritt för dig med Premium-avtal samt för dig som är Private Banking-kund.",
-     "source": 7,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.95
+      "confidence": 0.34
      }
     }
    },
@@ -405,7 +252,7 @@
    "status": "verifierad"
   }
  ],
- "source_hash": "ff457d2f50328153",
- "changed_at": "2026-10-24T04:19:03+00:00",
+ "source_hash": "9c0d744b9fe120d5",
+ "changed_at": "2026-12-01T04:35:37+00:00",
  "model": "claude-haiku-5-5"
 }
