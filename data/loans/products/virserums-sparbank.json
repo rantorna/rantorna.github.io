@@ -7,7 +7,7 @@
   "kind": "sparbank",
   "legal_name": "Virserums Sparbank"
  },
- "checked_at": "2026-12-01T03:58:28+00:00",
+ "checked_at": "2026-12-03T04:15:42+00:00",
  "discovered_at": "2026-11-24T04:05:06+00:00",
  "sources": [
   {
@@ -68,7 +68,7 @@
   }
  ],
  "status": "ok",
- "notes": "Källorna är oense på flera punkter. Privatlånets uppläggningsavgift är 550 kr på produktsidan men 300 kr på prislistan (Lånetjänster), där också lånebeloppet upp till 500 000 kr och effektiva räntan 8,42 % anges; här används produktsidan. Billånets exempel: produktsidan anger effektiv ränta 6,54 % och totalt 174 149 kr, prislistan 6,8 % och 175 103 kr. Sollånets produktsida anger uppläggningsavgift 550 kr men exemplet anger 0 kr. Medlemslånets uppläggningsavgift anges bara som intervallet 0–300 kr, därför lämnas den tom. Fritidslån, byggnadslån, handpenninglån och kontokrediter ingick inte (ej privatlån med egna fasta villkor på sidorna eller bolån/kredit). Grönt billån saknar uttalad åldersgräns i källan.",
+ "notes": "Källorna är motsägelsefulla på flera punkter. Privatlån: sidan för privatlån (dok 1) anger uppläggningsavgift 550 kr och lånebelopp 20 000–350 000 kr, medan prislistan (dok 3) anger 300 kr och 500 000 kr; värdena från produktsidan används. Exemplet i prislistan (7,98 %, effektiv ränta 8,42 %, totalt 120 583 kr) skiljer sig från produktsidans exempel (7,73 %, 8,15 %, 119 947 kr), och produktsidans exempel används. Billån: produktsidan (dok 6) anger effektiv ränta 6,54 % och totalt 174 149 kr, medan prislistan (dok 3) anger 6,8 % och 175 103 kr; produktsidans värden används. Sollån: produktsidan (dok 7) anger effektiv ränta 2,68 % och totalt 106 735 kr, medan prislistan (dok 3) anger 4,23 % och 110 548 kr; produktsidans värden används. Medlemslån: uppläggningsavgiften anges som 0–300 kr, och setup_fee lämnas tom eftersom spannet inte är ett fast belopp. Billån och Grönt billån: räntan sätts individuellt för privatlån och medlemslån enligt villkoren. Medlemslån innehåller liv- och betalskydd utan extra avgift. Övriga produkter (bolån, byggnadslån, handpenninglån, kontokredit, kortkredit, medlemskontokredit, kreditkort) är uteslutna enligt reglerna, och Fritidslån saknar egna villkor och exempel i underlaget.",
  "products": [
   {
    "name": "Privatlån",
@@ -76,22 +76,22 @@
    "fields": {
     "product_type": {
      "value": "privatlån",
-     "quote": "Låna pengar utan säkerhet",
+     "quote": "Låna 20 000 – 350 000 kronor",
      "source": 1,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.38
+      "confidence": 0.3
      }
     },
     "lender_role": {
      "value": "långivare",
-     "quote": "Räntan är rörlig och sätts individuellt efter dina ekonomiska förutsättningar.",
+     "quote": "Ja. Du blir enkelt kund med ditt mobila BankID och ansöker om lånet digitalt efteråt.",
      "source": 1,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.43
+      "confidence": 0.31
      }
     },
     "rate_percent": {
@@ -155,15 +155,14 @@
      }
     },
     "term_max_months": {
-     "value": null,
+     "value": 144,
      "quote": "Återbetalningstiden för lånet är 1 - 12 år beroende på lånets storlek och syfte.",
      "source": 1,
-     "status": "motsägs av källan",
+     "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.83
-     },
-     "claimed": 144
+      "confidence": 0.61
+     }
     },
     "setup_fee_sek": {
      "value": 550,
@@ -177,12 +176,12 @@
     },
     "monthly_fee_sek": {
      "value": 0,
-     "quote": "Aviseringsavgiften är 0 kr och uppläggningsavgift 550 kr",
+     "quote": "Aviseringsavgift e-faktura\n\n0 kr",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.6
+      "confidence": 0.73
      }
     },
     "example_amount_sek": {
@@ -227,7 +226,7 @@
     },
     "example_total_sek": {
      "value": 119947,
-     "quote": "Totalt belopp att betala under lånets löptid är 119 947 kr",
+     "quote": "Totalt belopp att betala under lånets löptid är 119 947 kr.",
      "source": 1,
      "status": "belagt",
      "jev": {
@@ -237,12 +236,12 @@
     },
     "min_age": {
      "value": 18,
-     "quote": "Du ska vara 18 år och ha en regelbunden inkomst",
+     "quote": "Du ska vara 18 år och ha en regelbunden inkomst, som inte är bidrag, studiemedel eller liknande.",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 1.0
+      "confidence": 0.98
      }
     },
     "co_applicant": {
@@ -252,13 +251,13 @@
      "status": "okänt"
     },
     "requirements": {
-     "value": "Minst 18 år, regelbunden inkomst (ej bidrag/studiemedel), utrymme i ekonomin, inga betalningsanmärkningar, kreditupplysning.",
-     "quote": "Du får inte ha några betalningsanmärkningar.",
+     "value": "Regelbunden inkomst (ej bidrag/studiemedel), utrymme i ekonomin, inga betalningsanmärkningar, kreditupplysning vid ansökan, kund hos banken.",
+     "quote": "Du får inte ha några betalningsanmärkningar. I samband med din ansökan tas en kreditupplysning.",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 1.0
+      "confidence": 0.92
      }
     }
    },
@@ -282,12 +281,12 @@
     },
     "lender_role": {
      "value": "långivare",
-     "quote": "Ett privatlån med ränta förhandlad av facket och inga extra avgifter.",
+     "quote": "Ja. Du blir enkelt kund med ditt mobila BankID och ansöker om lånet digitalt efteråt.",
      "source": 5,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.52
+      "confidence": 0.28
      }
     },
     "rate_percent": {
@@ -323,7 +322,7 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.61
+      "confidence": 0.52
      }
     },
     "max_amount_sek": {
@@ -337,15 +336,14 @@
      }
     },
     "term_min_months": {
-     "value": null,
+     "value": 12,
      "quote": "Återbetalningstiden för lånet är 1 - 12 år beroende på lånets storlek och syfte.",
      "source": 5,
-     "status": "motsägs av källan",
+     "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.82
-     },
-     "claimed": 12
+      "confidence": 0.7
+     }
     },
     "term_max_months": {
      "value": 144,
@@ -354,7 +352,7 @@
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.43
+      "confidence": 0.52
      }
     },
     "setup_fee_sek": {
@@ -365,32 +363,32 @@
     },
     "monthly_fee_sek": {
      "value": 0,
-     "quote": "aviseringsavgift och uppläggningsavgift 0 kr",
+     "quote": "Aviseringsavgift e-faktura 0 kr",
      "source": 5,
-     "status": "osäkert",
+     "status": "belagt",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.38
+      "verdict": "supports",
+      "confidence": 0.82
      }
     },
     "example_amount_sek": {
      "value": 100000,
-     "quote": "Ett lån på 100 000 kronor: 7,55 % (senaste ränteändring 2026-11-16)",
+     "quote": "Ett lån på 100 000 kronor: 7,55 % (senaste ränteändring 2026-11-16), med rak amortering och en återbetalningstid på 5 år",
      "source": 5,
-     "status": "osäkert",
+     "status": "belagt",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.38
+      "verdict": "supports",
+      "confidence": 0.26
      }
     },
     "example_term_months": {
      "value": 60,
-     "quote": "och en återbetalningstid på 5 år",
+     "quote": "med rak amortering och en återbetalningstid på 5 år",
      "source": 5,
-     "status": "osäkert",
+     "status": "belagt",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.58
+      "verdict": "supports",
+      "confidence": 0.62
      }
     },
     "example_rate_percent": {
@@ -415,17 +413,17 @@
     },
     "example_total_sek": {
      "value": 119190,
-     "quote": "119 190 kronor. Återbetalningsbeloppet är i snitt 1 986 kronor och antalet betalningar är 60 stycken.",
+     "quote": "119 190 kronor. Återbetalningsbeloppet är i snitt 1 986 kronor",
      "source": 5,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.8
+      "confidence": 0.92
      }
     },
     "min_age": {
      "value": 18,
-     "quote": "Du ska vara 18 år och ha en regelbunden inkomst",
+     "quote": "Du ska vara 18 år och ha en regelbunden inkomst, som inte är bidrag, studiemedel eller liknande.",
      "source": 5,
      "status": "belagt",
      "jev": {
@@ -440,13 +438,13 @@
      "status": "okänt"
     },
     "requirements": {
-     "value": "Medlem i LO- eller SACO-förbund i minst 6 månader, lönekonto, minst 18 år, regelbunden inkomst, inga betalningsanmärkningar.",
+     "value": "Medlem i LO- eller SACO-förbund i minst 6 månader, lönekonto i banken, regelbunden inkomst, inga betalningsanmärkningar. Liv- och betalskydd ingår.",
      "quote": "Du behöver vara medlem i ett LO- eller SACO-förbund och varit det i minst 6 månader.",
      "source": 5,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 1.0
+      "confidence": 0.96
      }
     }
    },
@@ -469,23 +467,24 @@
      }
     },
     "lender_role": {
-     "value": "långivare",
-     "quote": "Bilen används som säkerhet för billånet.",
+     "value": null,
+     "quote": "Ja. Du blir enkelt kund med ditt mobila BankID och ansöker om billån digitalt efteråt.",
+     "source": 6,
+     "status": "stöds inte av källan",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.82
+     },
+     "claimed": "långivare"
+    },
+    "rate_percent": {
+     "value": 6.44,
+     "quote": "6,44 % (senaste ränteändring 2026-12-01)",
      "source": 6,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.61
-     }
-    },
-    "rate_percent": {
-     "value": 6.19,
-     "quote": "6,19 % (senaste ränteändring 2025-10-03)",
-     "source": 6,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.52
+      "confidence": 0.49
      }
     },
     "rate_max_percent": {
@@ -496,12 +495,12 @@
     },
     "rate_type": {
      "value": "rörlig",
-     "quote": "Ett lån på 150 000 kr med en rörlig exempelränta på 6,19 %",
+     "quote": "med en rörlig exempelränta på 6,44 % (senaste ränteändring 2026-12-01)",
      "source": 6,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.28
+      "verdict": "says_nothing",
+      "confidence": 0.52
      }
     },
     "min_amount_sek": {
@@ -537,7 +536,7 @@
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.7
+      "confidence": 0.67
      }
     },
     "setup_fee_sek": {
@@ -562,32 +561,32 @@
     },
     "example_amount_sek": {
      "value": 150000,
-     "quote": "Ett lån på 150 000 kr med en rörlig exempelränta på 6,19 % (senaste ränteändring 2025-10-03)",
+     "quote": "Ett lån på 150 000 kr med en rörlig exempelränta på 6,44 %",
      "source": 6,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.6
+      "verdict": "says_nothing",
+      "confidence": 0.13
      }
     },
     "example_term_months": {
      "value": 60,
-     "quote": "och en återbetalningstid på 5 år med 60 betalningar",
+     "quote": "en återbetalningstid på 5 år med 60 betalningar",
      "source": 6,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.91
+      "confidence": 0.83
      }
     },
     "example_rate_percent": {
-     "value": 6.19,
-     "quote": "Ett lån på 150 000 kr med en rörlig exempelränta på 6,19 % (senaste ränteändring 2025-10-03)",
+     "value": 6.44,
+     "quote": "Ett lån på 150 000 kr med en rörlig exempelränta på 6,44 %",
      "source": 6,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.85
+      "confidence": 0.22
      }
     },
     "example_effective_rate_percent": {
@@ -612,12 +611,12 @@
     },
     "min_age": {
      "value": 18,
-     "quote": "Du ska vara 18 år och ha en regelbunden inkomst",
+     "quote": "Du ska vara 18 år och ha en regelbunden inkomst, som inte är bidrag, studiemedel eller liknande.",
      "source": 6,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.97
+      "confidence": 0.91
      }
     },
     "co_applicant": {
@@ -627,13 +626,13 @@
      "status": "okänt"
     },
     "requirements": {
-     "value": "Bilen köpt av auktoriserad bilhandlare, avbetalningskontrakt underskrivet före leverans, lån minst 80 000 kr, minst 18 år, inkomst, inga betalningsanmärkningar.",
+     "value": "Bilen köpt av auktoriserad bilhandlare, lån minst 80 000 kr, regelbunden inkomst, inga betalningsanmärkningar, kund hos banken.",
      "quote": "Bilen ska vara köpt av en auktoriserad bilhandlare och avbetalningskontraktet behöver vara underskrivet innan bilen levereras.",
      "source": 6,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.44
+      "confidence": 0.96
      }
     }
    },
@@ -656,23 +655,24 @@
      }
     },
     "lender_role": {
-     "value": "långivare",
-     "quote": "Bilen används som säkerhet för lånet.",
+     "value": null,
+     "quote": "Ja. Du blir enkelt kund med ditt mobila BankID och ansöker om lånet digitalt efteråt.",
+     "source": 0,
+     "status": "stöds inte av källan",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.92
+     },
+     "claimed": "långivare"
+    },
+    "rate_percent": {
+     "value": 5.44,
+     "quote": "5,44 % (senaste ränteändring 2026-12-01), räntan är rörlig.",
      "source": 0,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.66
-     }
-    },
-    "rate_percent": {
-     "value": 5.19,
-     "quote": "5,19 % (senaste ränteändring 2025-10-03), räntan är rörlig.",
-     "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.22
+      "confidence": 0.49
      }
     },
     "rate_max_percent": {
@@ -683,22 +683,22 @@
     },
     "rate_type": {
      "value": "rörlig",
-     "quote": "5,19 % (senaste ränteändring 2025-10-03), räntan är rörlig.",
-     "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.28
-     }
-    },
-    "min_amount_sek": {
-     "value": 80000,
-     "quote": "lägsta lån kan vara 80 000 kronor",
+     "quote": "5,44 % (senaste ränteändring 2026-12-01), räntan är rörlig.",
      "source": 0,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.38
+      "confidence": 0.43
+     }
+    },
+    "min_amount_sek": {
+     "value": 80000,
+     "quote": "Lägsta pris på bilen kan vara 100 000 kronor och lägsta lån kan vara 80 000 kronor",
+     "source": 0,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.43
      }
     },
     "max_amount_sek": {
@@ -718,14 +718,15 @@
      }
     },
     "term_max_months": {
-     "value": 96,
+     "value": null,
      "quote": "Återbetalningstiden på lånet är 1 - 8 år, beroende på hur gammal bilen är.",
      "source": 0,
-     "status": "osäkert",
+     "status": "motsägs av källan",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.56
-     }
+      "confidence": 0.8
+     },
+     "claimed": 96
     },
     "setup_fee_sek": {
      "value": 550,
@@ -738,43 +739,40 @@
      }
     },
     "monthly_fee_sek": {
-     "value": 0,
-     "quote": "Aviseringsavgift\n\n0 kr",
+     "value": null,
+     "quote": "Med e-faktura, 19 kr med autogiro och 45 kr för postala avier.",
      "source": 0,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.24
-     }
+     "status": "talet finns inte i citatet",
+     "claimed": 0
     },
     "example_amount_sek": {
      "value": 150000,
-     "quote": "Ett lån på 150 000 kr med en rörlig exempelränta på 5,19 % (senaste ränteändring 2025-10-03)",
+     "quote": "Ett lån på 150 000 kr med en rörlig exempelränta på 5,44 %",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.62
+      "confidence": 0.61
      }
     },
     "example_term_months": {
      "value": 60,
-     "quote": "och en återbetalningstid på 5 år med 60 betalningar",
+     "quote": "en återbetalningstid på 5 år med 60 betalningar",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.91
+      "confidence": 0.8
      }
     },
     "example_rate_percent": {
-     "value": 5.19,
-     "quote": "Ett lån på 150 000 kr med en rörlig exempelränta på 5,19 % (senaste ränteändring 2025-10-03)",
+     "value": 5.44,
+     "quote": "Ett lån på 150 000 kr med en rörlig exempelränta på 5,44 %",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.86
+      "confidence": 0.7
      }
     },
     "example_effective_rate_percent": {
@@ -810,13 +808,13 @@
      "status": "okänt"
     },
     "requirements": {
-     "value": "Elbil utan CO2-utsläpp, köpt via auktoriserad bilåterförsäljare, bilpris minst 100 000 kr, kund hos banken.",
-     "quote": "Bilen måste vara köpt via auktoriserad bilåterförsäljare.",
+     "value": "Elbil med max 0 g CO2/km, köpt via auktoriserad bilåterförsäljare, bilpris minst 100 000 kr, måste vara kund hos banken.",
+     "quote": "Bilen måste vara en elbil och släppa ut max 0 gram koldioxid (CO2) per kilometer",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.86
+      "confidence": 0.96
      }
     }
    },
@@ -840,12 +838,12 @@
     },
     "lender_role": {
      "value": "långivare",
-     "quote": "Vi erbjuder Sollånet - med en rörlig ränta på 2,65%",
+     "quote": "Ja. Du blir enkelt kund med ditt mobila BankID och kan ansöka efteråt.",
      "source": 7,
-     "status": "osäkert",
+     "status": "belagt",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.11
+      "verdict": "supports",
+      "confidence": 0.48
      }
     },
     "rate_percent": {
@@ -866,12 +864,12 @@
     },
     "rate_type": {
      "value": "rörlig",
-     "quote": "med en rörlig ränta på 2,65%",
+     "quote": "Ränta\n\n2,65% (senast ändrad 2026-11-20), räntan är rörlig.",
      "source": 7,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.82
+      "confidence": 0.43
      }
     },
     "min_amount_sek": {
@@ -901,17 +899,17 @@
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.56
+      "confidence": 0.62
      }
     },
     "term_max_months": {
      "value": 144,
      "quote": "Återbetalningstiden för lånet är 1 - 12 år beroende på lånets storlek och syfte.",
      "source": 7,
-     "status": "osäkert",
+     "status": "belagt",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.64
+      "verdict": "supports",
+      "confidence": 0.24
      }
     },
     "setup_fee_sek": {
@@ -935,38 +933,32 @@
      }
     },
     "example_amount_sek": {
-     "value": 100000,
-     "quote": "Ett lån på 100 000 kronor: 2,65% (senast ändrad 2026-11-20)",
+     "value": null,
+     "quote": "Ett lån på 100 000 kr: 2,65% (senast ändrad 2026-11-20)",
      "source": 7,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.42
-     }
+     "status": "citat hittades inte",
+     "claimed": 100000
     },
     "example_term_months": {
      "value": 60,
-     "quote": "och en återbetalningstid på 5 år",
+     "quote": "och en återbetalningstid på 5 år, aviseringsavgift och uppläggningsavgift 0 kronor",
      "source": 7,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.83
+      "confidence": 0.72
      }
     },
     "example_rate_percent": {
-     "value": 2.65,
-     "quote": "Ett lån på 100 000 kronor: 2,65% (senast ändrad 2026-11-20)",
+     "value": null,
+     "quote": "Ett lån på 100 000 kr: 2,65% (senast ändrad 2026-11-20)",
      "source": 7,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.97
-     }
+     "status": "citat hittades inte",
+     "claimed": 2.65
     },
     "example_effective_rate_percent": {
      "value": 2.68,
-     "quote": "ger en effektiv ränta på 2,68 %",
+     "quote": "ger en effektiv ränta på 2,68 %.",
      "source": 7,
      "status": "belagt",
      "jev": {
@@ -986,7 +978,7 @@
     },
     "min_age": {
      "value": 18,
-     "quote": "Du ska vara 18 år och ha en regelbunden inkomst",
+     "quote": "Du ska vara 18 år och ha en regelbunden inkomst, som inte är bidrag, studiemedel eller liknande.",
      "source": 7,
      "status": "belagt",
      "jev": {
@@ -1001,7 +993,7 @@
      "status": "okänt"
     },
     "requirements": {
-     "value": "Offert på solpaneler från solcellsleverantör, minst 18 år, regelbunden inkomst, inga betalningsanmärkningar.",
+     "value": "Offert på solpaneler från solcellsleverantör, regelbunden inkomst, inga betalningsanmärkningar.",
      "quote": "Du behöver en offert på solpaneler från en solcellsleverantör.",
      "source": 7,
      "status": "belagt",
@@ -1016,7 +1008,7 @@
    "status": "verifierad"
   }
  ],
- "source_hash": "d5f7c2ea0158e090",
- "changed_at": "2026-12-01T03:58:28+00:00",
+ "source_hash": "68f4cece53dfc01a",
+ "changed_at": "2026-12-03T04:15:42+00:00",
  "model": "claude-haiku-5-5"
 }

@@ -7,7 +7,7 @@
   "kind": "annat",
   "legal_name": "Länsförsäkringar Bank Aktiebolag"
  },
- "checked_at": "2026-12-01T04:37:22+00:00",
+ "checked_at": "2026-12-03T04:40:05+00:00",
  "discovered_at": "2026-11-10T04:48:55+00:00",
  "sources": [
   {
@@ -22,7 +22,7 @@
    "title": "Utlandsbetalningar - Betala till och från utlandet - Länsförsäkringar",
    "kind": "html",
    "via": "http",
-   "chars": 13062
+   "chars": 13221
   },
   {
    "url": "https://www.lansforsakringar.se/49f7d6/globalassets/aa-global/dokument/villkor/08197-villkor-utlandsbetalningar.pdf",
@@ -43,7 +43,7 @@
    "title": "Utlandsbetalningar - Betala till och från utlandet - Länsförsäkringar",
    "kind": "html",
    "via": "http",
-   "chars": 13062
+   "chars": 13221
   },
   {
    "url": "https://www.lansforsakringar.se/493f7a/globalassets/aa-global/dokument/blanketter/08258_bestallning_utlandsbetalning.pdf",
@@ -53,40 +53,41 @@
    "chars": 5357
   }
  ],
- "status": "kunde inte hämtas",
+ "status": "ok",
+ "notes": "Priser för privatkunder via internet/app hämtade ur Prislista Privat (2026-06-01). Betalningar via personlig service (SEPA 50 SEK, normalbetalning 150 SEK) och kontor är inte med. Ingen egen betaltjänst-överföring för utlandsbetalningar hittades; Swish gäller bara svenska överföringar, så den produkten saknas. Växelkursspåslag för överföringar anges inte (1,65 % och 1,50 % gäller bara kort). Referenskurs enligt villkoren, men mittkurs uttryckligen nämnd saknas. Ingen expressavgift angavs (banken erbjuder inte express). Beloppsgräns finns men anges inte i belopp i källorna. Normalbetalning i SEK inom EES med IBAN/BIC och SHA prissätts som SEPA (0 SEK) enligt fotnot 1 i prislistan.",
  "products": [
   {
-   "name": "SEPA-betalning (euro till EU/EES-land, via internetbanken)",
+   "name": "SEPA-betalning inom EU/EES",
    "flags": [],
    "fields": {
     "provider_type": {
      "value": "bank",
-     "quote": "Länsförsäkringar Bank",
-     "source": 2,
+     "quote": "Länsförsäkringar Bank AB (publ)",
+     "source": 5,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.31
+      "confidence": 0.4
      }
     },
     "payment_type": {
      "value": "SEPA-betalning",
+     "quote": "SEPA-betalning är en överföring i euro till ett konto beläget inom SEPA-området och följer ett eget regelverk.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.55
+     }
+    },
+    "fee_fixed_sek": {
+     "value": 0,
      "quote": "SEPA-betalning inom EU/EES 0 SEK",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.28
-     }
-    },
-    "fee_fixed_sek": {
-     "value": 0,
-     "quote": "Betalningar till utlandet via internet\nSEPA-betalning inom EU/EES 0 SEK",
-     "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.66
+      "confidence": 0.86
      }
     },
     "fee_percent": {
@@ -126,31 +127,31 @@
      "status": "okänt"
     },
     "delivery_time": {
-     "value": "samma bankdag om beställd före 14.15",
+     "value": "samma bankdag om betalningen görs via Mina sidor före kl. 14.15",
      "quote": "Om du gör en SEPA-betalning via Mina sidor före klockan 14.15 en bankdag når pengarna normalt mottagaren samma dag – utan kostnad.",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 1.0
+      "confidence": 0.96
      }
     },
     "recipient_charges": {
-     "value": null,
-     "quote": "Betalningsmottagaren får betala en avgift som betalningsmottagarens bank tar ut. Varje part står härmed för sin egen kostnad.",
+     "value": "Varje part står för sin egen bank (SHA); mottagarbanken kan ta ut avgift",
+     "quote": "Varje part står härmed för sin egen kostnad.",
      "source": 2,
-     "status": "citat hittades inte",
-     "claimed": "Avsändaren betalar sin bank; mottagaren betalar sin egen bank (varje part står för sin egen kostnad)"
-    },
-    "requirements": {
-     "value": "Internetbanken/Mina sidor med BankID eller säkerhetsdosa; tjänsten för återkommande utlandsbetalningar måste vara aktiverad",
-     "quote": "Gör betalningen själv via Mina sidor (krävs att du har aktiverat tjänsten för återkommande utlandsbetalningar). Du behöver BankID eller din säkerhetsdosa för att genomföra betalningen.",
-     "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.67
+      "confidence": 0.73
      }
+    },
+    "requirements": {
+     "value": null,
+     "quote": "måste kontohavaren ha tilläggstjänsten ”Betalservice via internet”.",
+     "source": 2,
+     "status": "citat hittades inte",
+     "claimed": "Betalning via internetbanken/Mina sidor med BankID eller dosa; kräver tjänsten Betalservice via internet"
     }
    },
    "rate_tiers": [],
@@ -158,28 +159,25 @@
    "status": "verifierad"
   },
   {
-   "name": "Normalbetalning (utlandsbetalning i annan valuta än euro, via internetbanken)",
+   "name": "Normalbetalning (övriga valutor och länder)",
    "flags": [],
    "fields": {
     "provider_type": {
      "value": "bank",
-     "quote": "Länsförsäkringar Bank",
-     "source": 2,
+     "quote": "Länsförsäkringar Bank AB (publ)",
+     "source": 5,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.27
+      "confidence": 0.37
      }
     },
     "payment_type": {
-     "value": "utlandsbetalning",
-     "quote": "Normalbetalning1 50 SEK",
-     "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.48
-     }
+     "value": null,
+     "quote": "Normalbetalning är en överföring till ett konto i utlandet. Normalbetalningar är alla betalningar som inte är en SEPA-betalning.",
+     "source": 2,
+     "status": "citat hittades inte",
+     "claimed": "utlandsbetalning"
     },
     "fee_fixed_sek": {
      "value": 50,
@@ -188,7 +186,7 @@
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.95
+      "confidence": 0.94
      }
     },
     "fee_percent": {
@@ -228,7 +226,7 @@
      "status": "okänt"
     },
     "delivery_time": {
-     "value": "varierar beroende på mottagarland och mottagarbank",
+     "value": "beror på mottagarland och mottagarbank; ingen garanterad tid",
      "quote": "Hur lång tid det tar innan betalningen är framme beror på mottagarlandet och mottagarbanken.",
      "source": 1,
      "status": "belagt",
@@ -238,23 +236,23 @@
      }
     },
     "recipient_charges": {
-     "value": "Standard: varje part betalar sin egen bank (avgift 50 kr). Alternativ: avsändaren betalar även mottagarbankens avgift (200 kr via internet)",
+     "value": "Standard: varje part betalar sin egen bank; mot 200 SEK kan avsändaren betala även mottagarbankens avgift",
      "quote": "Normalbetalning där mottagande banks avgift betalas av avsändaren 200 SEK",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.58
+      "confidence": 0.82
      }
     },
     "requirements": {
-     "value": "Internetbanken/Mina sidor med BankID eller säkerhetsdosa; tjänsten för återkommande utlandsbetalningar måste vara aktiverad",
-     "quote": "Gör betalningen själv via Mina sidor (krävs att du har aktiverat tjänsten för återkommande utlandsbetalningar). Du behöver BankID eller din säkerhetsdosa för att genomföra betalningen.",
+     "value": "Via internetbanken kräver tjänsten för återkommande utlandsbetalningar aktiverad (annars via Telefonbanken/kontor); BankID eller dosa",
+     "quote": "Gör betalningen själv via Mina sidor (krävs att du har aktiverat tjänsten för återkommande utlandsbetalningar).",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.82
+      "confidence": 0.83
      }
     }
    },
@@ -263,6 +261,7 @@
    "status": "verifierad"
   }
  ],
- "changed_at": "2026-10-19T20:04:28+00:00",
- "source_hash": "2ce04eb494ad3477"
+ "source_hash": "ec7cc36390f534e9",
+ "changed_at": "2026-12-03T04:40:05+00:00",
+ "model": "claude-haiku-5-5"
 }
