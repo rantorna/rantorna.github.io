@@ -7,7 +7,7 @@
   "kind": "sparbank",
   "legal_name": "Lönneberga-Tuna-Vena Sparbank"
  },
- "checked_at": "2026-12-03T03:25:43+00:00",
+ "checked_at": "2026-12-05T03:40:21+00:00",
  "discovered_at": "2026-11-19T03:33:46+00:00",
  "sources": [
   {
@@ -68,7 +68,7 @@
   }
  ],
  "status": "ok",
- "notes": "Endast Placeringskonto Företag är en sparprodukt med sparränta för företag/föreningar i källorna. Företagskonto (0 %) är ett transaktionskonto utan sparränta och Skogskonto (1,45 %) är ett konto för särskilt ändamål, så de är utelämnade. Aktie- och Fondkonto har ingen ränta och är utelämnat. Räntejusteringen (-0,50 procentenheter, från 19 februari) saknar årtal i källan; 0,25 % är konsekvent i alla källor. Insättningsgarantins belopp (1 150 000 kr) är en generell uppgift för banken och gäller inte särskilt för Placeringskonto Företag. Minsta insättning, ränteutbetalningsfrekvens och om kontot kräver andra produkter anges inte i källorna.",
+ "notes": "Endast Placeringskonto Företag (0,45 %) uppfyller kriterierna. Företagskonto (0 %) är ett transaktionskonto utan sparränta och Skogskonto är ett konto för särskilt ändamål, så de utelämnades. Aktie- och Fondkonto har ingen ränta (\"Det är ingen ränta på pengar som finns på kontot\") och utelämnades. Sidan anger ingen bindningstid och ingen minsta- eller högsta insättning; dessa fält är därför null (bindningstid 0 är satt på grund av att kontot anges utan in- och uttagsbegränsningar). Utbetalningsfrekvens för räntan och ett eventuellt datum för räntan saknas i källorna. Räntan visas öppet på sidan. Sidan om räntejusteringar nämner en sänkning med -0,50 procentenheter från 19 februari utan årtal, vilket gör det svårt att avgöra om den aktuella räntan är den senaste.",
  "products": [
   {
    "name": "Placeringskonto Företag",
@@ -76,45 +76,43 @@
    "fields": {
     "product_type": {
      "value": "rörligt sparkonto",
+     "quote": "Räntan beräknas dag för dag. Vid generella ränteändringar på grund av ändrade marknadsräntor följer räntan förändringarna på våra övriga inlåningskonton.",
+     "source": 1,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "contradicts",
+      "confidence": 0.55
+     }
+    },
+    "rate_percent": {
+     "value": 0.45,
+     "quote": "0,45 %",
+     "source": 1,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "contradicts",
+      "confidence": 0.77
+     }
+    },
+    "rate_type": {
+     "value": "rörlig",
      "quote": "Vid generella ränteändringar på grund av ändrade marknadsräntor följer räntan förändringarna på våra övriga inlåningskonton.",
      "source": 1,
      "status": "osäkert",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.49
+      "verdict": "says_nothing",
+      "confidence": 0.24
      }
     },
-    "rate_percent": {
-     "value": 0.25,
-     "quote": "Aktuell ränta 0,25 %",
+    "binding_months": {
+     "value": 0,
+     "quote": "Det finns inga in- och uttagsbegränsningar",
      "source": 1,
      "status": "osäkert",
      "jev": {
-      "verdict": "contradicts",
+      "verdict": "says_nothing",
       "confidence": 0.48
      }
-    },
-    "rate_type": {
-     "value": null,
-     "quote": "Räntan beräknas dag för dag. Vid generella ränteändringar på grund av ändrade marknadsräntor följer räntan förändringarna på våra övriga inlåningskonton.",
-     "source": 1,
-     "status": "stöds inte av källan",
-     "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.88
-     },
-     "claimed": "rörlig"
-    },
-    "binding_months": {
-     "value": null,
-     "quote": "Det finns inga in- och uttagsbegränsningar",
-     "source": 1,
-     "status": "stöds inte av källan",
-     "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.8
-     },
-     "claimed": 0
     },
     "withdrawals": {
      "value": "fria",
@@ -133,13 +131,13 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Inga in- och uttagsbegränsningar. Transaktioner till och från kontot är kostnadsfria.",
+     "value": "Inga in- och uttagsbegränsningar; transaktioner till och från kontot är kostnadsfria.",
      "quote": "Transaktioner till och från kontot är kostnadsfria, omfattas av insättningsgarantin",
      "source": 1,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.04
+      "confidence": 0.3
      }
     },
     "min_deposit_sek": {
@@ -161,30 +159,34 @@
      "status": "okänt"
     },
     "deposit_terms": {
-     "value": "Insättningar, överföringar och uttag sköts via internetbanken; automatiska överföringar till kontot är möjliga.",
+     "value": "Insättningar, överföringar och uttag sköts i internetbanken; automatiska överföringar till kontot är möjliga.",
      "quote": "Du kan ha automatiska överföringar till kontot",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.31
-     }
-    },
-    "eligibility": {
-     "value": "Företag som vill spara ihop till en buffert; kan öppnas i internetbanken eller appen för företag.",
-     "quote": "Kontot är för företag som vill spara ihop till en buffert",
      "source": 1,
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.25
+      "confidence": 0.31
+     }
+    },
+    "eligibility": {
+     "value": "Företag som vill spara ihop till en buffert; öppnas i internetbanken eller appen för företag, och om företaget redan har ett Företagskonto.",
+     "quote": "Om företaget redan har ett Företagskonto kan ni öppna Placeringskonto företag både i internetbanken och I appen för företag.",
+     "source": 1,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "contradicts",
+      "confidence": 0.53
      }
     },
     "requires_other_products": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": true,
+     "quote": "Om företaget redan har ett Företagskonto kan ni öppna Placeringskonto företag både i internetbanken och I appen för företag.",
+     "source": 1,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "contradicts",
+      "confidence": 0.74
+     }
     },
     "intro_rate": {
      "value": null,
@@ -193,19 +195,23 @@
      "status": "okänt"
     },
     "interest_paid": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "Räntan beräknas dag för dag; när den betalas ut anges inte.",
+     "quote": "Räntan beräknas dag för dag.",
+     "source": 1,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "contradicts",
+      "confidence": 0.35
+     }
     },
     "guarantee_country": {
      "value": "SE",
-     "quote": "Lönneberga-Tuna-Vena Sparbanks inlåningskonton omfattas av den statliga insättningsgarantin.",
-     "source": 7,
-     "status": "belagt",
+     "quote": "Kontot omfattas av insättningsgarantin.",
+     "source": 1,
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.49
+      "verdict": "says_nothing",
+      "confidence": 0.7
      }
     },
     "guarantee_amount": {
@@ -227,10 +233,10 @@
    },
    "rate_tiers": [],
    "pending_rate": null,
-   "status": "delvis verifierad"
+   "status": "verifierad"
   }
  ],
- "source_hash": "ac5520dcbb603016",
- "changed_at": "2026-10-21T03:01:03+00:00",
+ "source_hash": "9d595794bc215e71",
+ "changed_at": "2026-12-05T03:40:21+00:00",
  "model": "claude-haiku-5-5"
 }

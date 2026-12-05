@@ -7,7 +7,7 @@
   "kind": "sparbank",
   "legal_name": "Sparbanken i Enköping"
  },
- "checked_at": "2026-12-01T03:39:52+00:00",
+ "checked_at": "2026-12-05T03:38:14+00:00",
  "discovered_at": "2026-11-19T03:26:17+00:00",
  "sources": [
   {
@@ -82,7 +82,7 @@
   }
  ],
  "status": "ok",
- "notes": "Källorna är motsägelsefulla på några punkter: privatsidan för fasträntekonto anger bindning upp till 1 år, medan företagssidan (dok 2) anger upp till fem år; tabellen med 3/6/12 mån är den enda konkreta räntesättningen, så endast dessa tre löptider tagits med. Placeringskonto Företag anges till 0,40 % på produktsidan, men nyhetssidan (dok 6) säger att det \"höjs med 0,25 procent\" utan datum; 0,40 % används. Startdatum för räntorna saknas i stort sett (endast 12 mån har datum 2026-10-05). Mälarkonto: \"Räntan gäller från den 3 oktober\" utan årtal. Skogskonto, skogslikvidkonto, Aktie- och Fondkonto (ingen ränta) och privata produkter som Sparkonto Plus har uteslutits. Insättningsbelopp för företag och villkor för medkontohavare saknas i källorna.",
+ "notes": "Fasträntekonto: räntetabellen (2,25/2,30/2,60 %) finns bara på privatsidan, men sidan anger att fasträntekonto kan öppnas för företag; det finns ingen separat företagsränta. Bindningstider: privatsidan säger upp till ett år, företagssidorna säger upp till fem år, men inga räntor anges för längre löptider, så endast 3, 6 och 12 månader tagits med. Placeringskonto Företag: räntan 0,40 % visas på företagssidorna, men sidan Räntor (företag) anger att den höjs med 0,25 procent utan nytt räntevärde; 0,40 % används. Mälarkonto: ingen bindningstid, rörlighet och ränteform anges inte i källan. Ej medtagna (saknar företagsvillkor/ränta i källorna): Sparkonto Plus, e-sparkonto, Framtidskonto, Sparkapitalkonto, Specialkonto Företag; Skogskonto/Skogslikvidkonto (särskilt ändamål); Företagskonto (0 %, transaktionskonto); Aktie- och Fondkonto (ingen ränta). Räntor för inloggade kunder kan saknas.",
  "products": [
   {
    "name": "Fasträntekonto 3 mån",
@@ -90,12 +90,12 @@
    "fields": {
     "product_type": {
      "value": "fasträntekonto",
-     "quote": "Fasträntekonto – mer information",
+     "quote": "Bind pengarna från tre månader upp till ett år",
      "source": 0,
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.22
+      "confidence": 0.52
      }
     },
     "rate_percent": {
@@ -110,8 +110,8 @@
      "source": 0,
      "status": "osäkert",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.13
+      "verdict": "says_nothing",
+      "confidence": 0.34
      }
     },
     "binding_months": {
@@ -122,12 +122,12 @@
     },
     "withdrawals": {
      "value": "mot avgift",
-     "quote": "Om du tar ut pengar innan bindningstiden är slut tillkommer en avgift.",
+     "quote": "Om du tar ut pengarna i förtid tillkommer en avgift.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.98
+      "confidence": 0.92
      }
     },
     "free_withdrawals_per_year": {
@@ -137,13 +137,13 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Uttag före bindningstidens slut medför avgift baserad på skillnaden mot marknadsräntan.",
-     "quote": "Avgiften är baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
+     "value": "Uttag i förtid mot avgift; avgiften tas först från upplupen ränta, sedan från kapitalet.",
+     "quote": "Avgiften tas i första hand ut från upplupen ränta, men om den inte räcker tas resterande belopp ut ifrån kapitalet.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.97
+      "confidence": 0.96
      }
     },
     "min_deposit_sek": {
@@ -177,7 +177,7 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.46
+      "confidence": 0.16
      }
     },
     "requires_other_products": {
@@ -203,30 +203,35 @@
      }
     },
     "guarantee_country": {
-     "value": "SE",
-     "quote": "Sparbanken i Enköpings inlåningskonton omfattas av den statliga insättningsgarantin.",
-     "source": 1,
-     "status": "belagt",
+     "value": null,
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av insättningsgarantin.",
+     "source": 0,
+     "status": "stöds inte av källan",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.31
-     }
+      "verdict": "says_nothing",
+      "confidence": 0.92
+     },
+     "claimed": "SE"
     },
     "guarantee_amount": {
-     "value": "1 150 000 kr",
-     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut",
+     "value": "1.150.000 kronor",
+     "quote": "upp till 1.150.000 kronor per person och bank/institut",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.74
+      "confidence": 0.72
      }
     },
     "rate_valid_from": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "2026-12-01",
+     "quote": "Ränteerbjudande Fasträntekonto 2026-12-01",
+     "source": 0,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.62
+     }
     }
    },
    "rate_tiers": [],
@@ -239,12 +244,12 @@
    "fields": {
     "product_type": {
      "value": "fasträntekonto",
-     "quote": "Fasträntekonto – mer information",
+     "quote": "Bind pengarna från tre månader upp till ett år",
      "source": 0,
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.13
+      "confidence": 0.44
      }
     },
     "rate_percent": {
@@ -271,12 +276,12 @@
     },
     "withdrawals": {
      "value": "mot avgift",
-     "quote": "Om du tar ut pengar innan bindningstiden är slut tillkommer en avgift.",
+     "quote": "Om du tar ut pengarna i förtid tillkommer en avgift.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.97
+      "confidence": 0.89
      }
     },
     "free_withdrawals_per_year": {
@@ -286,8 +291,8 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Uttag före bindningstidens slut medför avgift baserad på skillnaden mot marknadsräntan.",
-     "quote": "Avgiften är baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
+     "value": "Uttag i förtid mot avgift; avgiften tas först från upplupen ränta, sedan från kapitalet.",
+     "quote": "Avgiften tas i första hand ut från upplupen ränta, men om den inte räcker tas resterande belopp ut ifrån kapitalet.",
      "source": 0,
      "status": "belagt",
      "jev": {
@@ -326,7 +331,7 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.26
+      "confidence": 0.09
      }
     },
     "requires_other_products": {
@@ -352,30 +357,35 @@
      }
     },
     "guarantee_country": {
-     "value": "SE",
-     "quote": "Sparbanken i Enköpings inlåningskonton omfattas av den statliga insättningsgarantin.",
-     "source": 1,
-     "status": "belagt",
+     "value": null,
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av insättningsgarantin.",
+     "source": 0,
+     "status": "stöds inte av källan",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.3
-     }
+      "verdict": "says_nothing",
+      "confidence": 0.94
+     },
+     "claimed": "SE"
     },
     "guarantee_amount": {
-     "value": "1 150 000 kr",
-     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut",
+     "value": "1.150.000 kronor",
+     "quote": "upp till 1.150.000 kronor per person och bank/institut",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.64
+      "confidence": 0.68
      }
     },
     "rate_valid_from": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "2026-12-01",
+     "quote": "Ränteerbjudande Fasträntekonto 2026-12-01",
+     "source": 0,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.76
+     }
     }
    },
    "rate_tiers": [],
@@ -388,17 +398,17 @@
    "fields": {
     "product_type": {
      "value": "fasträntekonto",
-     "quote": "Fasträntekonto – mer information",
+     "quote": "Bind pengarna från tre månader upp till ett år",
      "source": 0,
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.16
+      "confidence": 0.44
      }
     },
     "rate_percent": {
-     "value": 2.4,
-     "quote": "| 12 mån | 2,40% | 2,43% |",
+     "value": 2.6,
+     "quote": "| 12 mån | 2,60% | 2,63% |",
      "source": 0,
      "status": "belagt"
     },
@@ -406,15 +416,15 @@
      "value": "fast",
      "quote": "Fast ränta under bindningstiden",
      "source": 0,
-     "status": "osäkert",
+     "status": "belagt",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.2
+      "verdict": "supports",
+      "confidence": 0.31
      }
     },
     "binding_months": {
      "value": 12,
-     "quote": "| 12 mån | 2,40% | 2,43% |",
+     "quote": "Ränta per 2026-12-01, gäller då du binder på 12 månader.",
      "source": 0,
      "status": "belagt"
     },
@@ -435,8 +445,8 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Uttag före bindningstidens slut medför avgift baserad på skillnaden mot marknadsräntan.",
-     "quote": "Avgiften är baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
+     "value": "Uttag i förtid mot avgift; avgiften tas först från upplupen ränta, sedan från kapitalet.",
+     "quote": "Avgiften tas i första hand ut från upplupen ränta, men om den inte räcker tas resterande belopp ut ifrån kapitalet.",
      "source": 0,
      "status": "belagt",
      "jev": {
@@ -475,7 +485,7 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.34
+      "confidence": 0.24
      }
     },
     "requires_other_products": {
@@ -501,33 +511,34 @@
      }
     },
     "guarantee_country": {
-     "value": "SE",
-     "quote": "Sparbanken i Enköpings inlåningskonton omfattas av den statliga insättningsgarantin.",
-     "source": 1,
-     "status": "osäkert",
+     "value": null,
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av insättningsgarantin.",
+     "source": 0,
+     "status": "stöds inte av källan",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.34
-     }
+      "confidence": 0.92
+     },
+     "claimed": "SE"
     },
     "guarantee_amount": {
-     "value": "1 150 000 kr",
-     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut",
+     "value": "1.150.000 kronor",
+     "quote": "upp till 1.150.000 kronor per person och bank/institut",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.85
+      "confidence": 0.76
      }
     },
     "rate_valid_from": {
-     "value": "2026-10-05",
-     "quote": "Ränta per 2026-10-05, gäller då du binder på 12 månader.",
+     "value": "2026-12-01",
+     "quote": "Ränteerbjudande Fasträntekonto 2026-12-01",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.89
+      "confidence": 0.82
      }
     }
    },
@@ -541,22 +552,22 @@
    "fields": {
     "product_type": {
      "value": "rörligt sparkonto",
-     "quote": "Vid generella ränteändringar på grund av ändrade marknadsräntor följer räntan förändringarna på våra övriga inlåningskonton.",
+     "quote": "Räntan beräknas dag för dag.",
      "source": 4,
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.64
+      "confidence": 0.5
      }
     },
     "rate_percent": {
      "value": 0.4,
-     "quote": "Ränta\n\n0,40 %",
+     "quote": "0,40 %",
      "source": 4,
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.64
+      "confidence": 0.52
      }
     },
     "rate_type": {
@@ -576,7 +587,7 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.35
+      "confidence": 0.38
      }
     },
     "withdrawals": {
@@ -597,12 +608,12 @@
     },
     "withdrawal_terms": {
      "value": "Inga in- och uttagsbegränsningar; transaktioner till och från kontot är kostnadsfria.",
-     "quote": "Transaktioner till och från kontot är kostnadsfria, omfattas av insättningsgarantin",
+     "quote": "Transaktioner till och från kontot är kostnadsfria",
      "source": 4,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.22
+      "confidence": 0.14
      }
     },
     "min_deposit_sek": {
@@ -624,23 +635,23 @@
      "status": "okänt"
     },
     "deposit_terms": {
-     "value": "Automatiska överföringar till kontot kan göras.",
+     "value": "Insättningar och överföringar sköts i internetbanken; automatiska överföringar till kontot kan ställas in.",
      "quote": "Du kan ha automatiska överföringar till kontot",
      "source": 4,
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.1
+      "confidence": 0.19
      }
     },
     "eligibility": {
-     "value": "För företag som vill spara ihop till en buffert; kräver ett Företagskonto",
-     "quote": "Om företaget redan har ett Företagskonto kan ni öppna Placeringskonto företag både i internetbanken och I appen för företag.",
+     "value": "Företag som vill spara ihop till en buffert",
+     "quote": "Kontot är för företag som vill spara ihop till en buffert",
      "source": 4,
      "status": "osäkert",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.14
+      "verdict": "contradicts",
+      "confidence": 0.18
      }
     },
     "requires_other_products": {
@@ -650,7 +661,7 @@
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.6
+      "confidence": 0.44
      }
     },
     "intro_rate": {
@@ -672,18 +683,18 @@
      "status": "stöds inte av källan",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.92
+      "confidence": 0.88
      },
      "claimed": "SE"
     },
     "guarantee_amount": {
-     "value": "1 150 000 kr",
-     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut",
+     "value": "1.150.000 kronor",
+     "quote": "upp till 1.150.000 kronor per person och bank/institut",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.6
+      "confidence": 0.58
      }
     },
     "rate_valid_from": {
@@ -702,13 +713,13 @@
    "flags": [],
    "fields": {
     "product_type": {
-     "value": "rörligt sparkonto",
-     "quote": "Sparkonto för helkunder i Sparbanken i Enköping, kan öppnas av privatperson, företag och förening. Fritt antal uttag.",
+     "value": "annat",
+     "quote": "Sparkonto för helkunder i Sparbanken i Enköping, kan öppnas av privatperson, företag och förening.",
      "source": 5,
      "status": "osäkert",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.34
+      "verdict": "contradicts",
+      "confidence": 0.52
      }
     },
     "rate_percent": {
@@ -718,28 +729,20 @@
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.07
+      "confidence": 0.09
      }
     },
     "rate_type": {
-     "value": "rörlig",
-     "quote": "Ränteändringen gäller inte konton med penningmarknadsrelaterad ränta.",
-     "source": 6,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.67
-     }
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
     },
     "binding_months": {
-     "value": 0,
-     "quote": "Fritt antal uttag.",
-     "source": 5,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.79
-     }
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
     },
     "withdrawals": {
      "value": "fria",
@@ -792,13 +795,13 @@
      "status": "okänt"
     },
     "eligibility": {
-     "value": "Privatperson, företag och förening",
+     "value": "Kan öppnas av företag och förening (sparkonto för helkunder)",
      "quote": "Sparkonto för helkunder i Sparbanken i Enköping, kan öppnas av privatperson, företag och förening.",
      "source": 5,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.58
+      "confidence": 0.5
      }
     },
     "requires_other_products": {
@@ -820,24 +823,21 @@
      "status": "okänt"
     },
     "guarantee_country": {
-     "value": "SE",
-     "quote": "Sparbanken i Enköpings inlåningskonton omfattas av den statliga insättningsgarantin.",
-     "source": 1,
-     "status": "belagt",
+     "value": null,
+     "quote": "Våra sparkonton omfattas av insättningsgarantin.",
+     "source": 2,
+     "status": "stöds inte av källan",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.26
-     }
+      "verdict": "says_nothing",
+      "confidence": 0.94
+     },
+     "claimed": "SE"
     },
     "guarantee_amount": {
-     "value": "1 150 000 kr",
-     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.83
-     }
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
     },
     "rate_valid_from": {
      "value": null,
@@ -848,10 +848,10 @@
    },
    "rate_tiers": [],
    "pending_rate": null,
-   "status": "verifierad"
+   "status": "delvis verifierad"
   }
  ],
- "source_hash": "8006459905ca3df0",
- "changed_at": "2026-11-28T03:28:54+00:00",
+ "source_hash": "1caa4211b3fd4c2a",
+ "changed_at": "2026-12-05T03:38:14+00:00",
  "model": "claude-haiku-5-5"
 }
