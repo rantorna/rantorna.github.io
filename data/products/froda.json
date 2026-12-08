@@ -7,7 +7,7 @@
   "kind": "kreditmarknadsbolag",
   "legal_name": "Froda AB"
  },
- "checked_at": "2026-12-05T01:38:51+00:00",
+ "checked_at": "2026-12-08T01:40:40+00:00",
  "discovered_at": "2026-11-26T01:20:28+00:00",
  "sources": [
   {
@@ -29,7 +29,7 @@
    "title": "Sparkonto | Låt dina pengar växa på Frodas sparkonto med ränta.",
    "kind": "html",
    "via": "http",
-   "chars": 18391
+   "chars": 18432
   },
   {
    "url": "https://www.froda.se/faq/hur-beraknas-rantan-pa-ett-sparkonto-med-bunden-ranta",
@@ -89,61 +89,60 @@
   }
  ],
  "status": "ok",
- "notes": "Räntorna (2,4 % rörlig; 2,45 % / 2,60 % / 2,80 % för 3/6/12 mån) är hämtade från sparkonto-sidan på webben och kan ändras; de framgår inte av villkorsdokumentet, som hänvisar till hemsidan. Villkorsdokumentet (Flex/Fast) och webbsidan (Rörlig/Fast) använder olika namn för samma konton; jag har använt villkorens namn. Bindningstidsbeskrivningen (3, 6 eller 12 månader) kommer från webben. Min- och maxbelopp kommer från supportsidan och FAQ, och maxbeloppet 1 150 000 kr avser total behållning. Uppgiften om att ett svenskt transaktionskonto krävs för insättning har ingen tydlig motsvarighet i fältet requires_other_products, så fältet är lämnat tomt. Ingen intro-ränta angavs.",
+ "notes": "Källorna: villkorsdokumentet (index 0), insättningsgarantidokumentet (1), och sparkontosidan på froda.se (2) samt supportsidan (9). Räntorna står endast på froda.se/sparkonto och saknar datum; de är inte verifierade mot Mina sidor. Sidan visar att räntan för rörligt konto och bundna konton kan ändras; ingen intro-ränta angavs. Namnet varierar: sidan kallar det \"Sparkonto Rörlig\", villkoren \"Froda Sparkonto Flex\". Villkoren säger att Fast-konton vid löptidens slut övergår till Flex, men sidans FAQ säger samma sak. Uttagsavgiften för bundna konton står som 1 % i FAQ men villkoren hänvisar till en prislista på hemsidan. Min. insättning 1 kr gäller enligt supportsidan för alla sparkonton. Sidan anger 1 150 000 kr som högsta belopp; villkoren anger att gränsen följer den statliga garantin. Källa för \"requires_other_products\" är en allmän formulering om att inga tilläggstjänster kan knytas, inte ett direkt krav på annan produkt.",
  "products": [
   {
-   "name": "Froda Sparkonto Flex",
+   "name": "Froda Sparkonto Flex (Sparkonto Rörlig)",
    "flags": [],
    "fields": {
     "product_type": {
-     "value": null,
+     "value": "rörligt sparkonto",
      "quote": "Sparkonto Rörlig\nRörlig ränta, fria uttag, aldrig några avgifter.",
      "source": 2,
-     "status": "stöds inte av källan",
+     "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.89
-     },
-     "claimed": "rörligt sparkonto"
+      "confidence": 0.19
+     }
     },
     "rate_percent": {
      "value": 2.4,
      "quote": "2.4\n%\nRänta - Rörlig",
      "source": 2,
-     "status": "osäkert",
+     "status": "belagt",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.19
+      "verdict": "supports",
+      "confidence": 0.85
      }
     },
     "rate_type": {
      "value": "rörlig",
-     "quote": "Sparkonto Rörlig\nRörlig ränta, fria uttag, aldrig några avgifter.",
+     "quote": "För sparkonton med rörlig ränta kan räntesatsen justeras både upp och ner.",
      "source": 2,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.7
+      "confidence": 0.61
      }
     },
     "binding_months": {
      "value": 0,
-     "quote": "Rörlig ränta, fria uttag, aldrig några avgifter.",
-     "source": 2,
+     "quote": "Froda Sparkonto Flex som är ett konto med rörlig ränta",
+     "source": 0,
      "status": "osäkert",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.7
+      "verdict": "contradicts",
+      "confidence": 0.24
      }
     },
     "withdrawals": {
      "value": "fria",
      "quote": "Rörlig ränta, fria uttag, aldrig några avgifter.",
      "source": 2,
-     "status": "osäkert",
+     "status": "belagt",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.4
+      "verdict": "supports",
+      "confidence": 0.55
      }
     },
     "free_withdrawals_per_year": {
@@ -153,24 +152,21 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Fria uttag utan kostnad; uttag normalt inom 2 bankdagar till uttagskonto. Ingen tidsgräns för första uttaget.",
+     "value": "Fria uttag utan avgift; ingen tidsgräns för första uttaget. Uttag görs till föranmält utbetalningskonto, normalt inom 2 bankdagar.",
      "quote": "För sparkonton med rörlig ränta finns det ingen tidsgräns för när du kan göra ditt första uttag.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.14
+      "confidence": 0.35
      }
     },
     "min_deposit_sek": {
-     "value": 1,
-     "quote": "Minsta beloppet du kan sätta in är 1 kr.",
+     "value": null,
+     "quote": "Minsta beloppet du kan sätt in är 1 kr.",
      "source": 9,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.74
-     }
+     "status": "citat hittades inte",
+     "claimed": 1
     },
     "max_deposit_sek": {
      "value": 1150000,
@@ -179,7 +175,7 @@
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.83
+      "confidence": 0.18
      }
     },
     "monthly_deposit_cap_sek": {
@@ -189,13 +185,13 @@
      "status": "okänt"
     },
     "deposit_terms": {
-     "value": "Obegränsade insättningar på konton med rörlig ränta. Insättning endast i SEK via bankgiro.",
+     "value": "Obegränsade insättningar; endast i SEK.",
      "quote": "Sparkonton med rörlig ränta har obegränsade insättningar.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.52
+      "confidence": 0.74
      }
     },
     "eligibility": {
@@ -205,14 +201,18 @@
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.92
+      "confidence": 0.97
      }
     },
     "requires_other_products": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": false,
+     "quote": "Till sparkontot kan inga tilläggstjänster knytas",
+     "source": 0,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.46
+     }
     },
     "intro_rate": {
      "value": null,
@@ -221,33 +221,33 @@
      "status": "okänt"
     },
     "interest_paid": {
-     "value": "Årsvis, kapitaliseras vid årets slut per 31 december eller när kontot avslutas.",
+     "value": "Kapitaliseras årligen per 31 december eller när kontot avslutas",
      "quote": "Ränta kapitaliseras vid utgången av varje år per den 31 december eller då kontot avslutas.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.91
+      "confidence": 0.8
      }
     },
     "guarantee_country": {
      "value": "SE",
-     "quote": "Alla våra konton omfattas av den statliga insättningsgarantin.",
-     "source": 1,
-     "status": "belagt",
+     "quote": "Sparande hos Froda omfattas av den statliga insättningsgaranti",
+     "source": 2,
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.42
+      "verdict": "says_nothing",
+      "confidence": 0.48
      }
     },
     "guarantee_amount": {
-     "value": "1 150 000 SEK",
-     "quote": "högst enmiljonetthundrafemtiotusen. (1 150 000) svenska kronor.",
-     "source": 1,
+     "value": "1 150 000 kr",
+     "quote": "med ett belopp som motsvarar högst 1 150 000 kr",
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.92
+      "confidence": 0.97
      }
     },
     "rate_valid_from": {
@@ -271,13 +271,13 @@
      "source": 2,
      "status": "osäkert",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.72
+      "verdict": "contradicts",
+      "confidence": 0.44
      }
     },
     "rate_percent": {
-     "value": 2.45,
-     "quote": "2.45\n%\nRänta - 3 mån",
+     "value": 2.5,
+     "quote": "2.50\n%\nRänta - 3 mån",
      "source": 2,
      "status": "belagt"
     },
@@ -314,24 +314,21 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Uttag före löptidens slut mot 1 % avgift av uttagsbeloppet; uttag av hela beloppet avslutar kontot.",
+     "value": "Uttag före löptidens slut mot avgift på 1 % av uttagsbeloppet; kontot avslutas vid uttag.",
      "quote": "Ja, du kan göra uttag från ett sparkonto med bunden ränta är det möjligt mot en avgift på 1 % av uttagsbeloppet.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.83
+      "confidence": 0.49
      }
     },
     "min_deposit_sek": {
-     "value": 1,
-     "quote": "Minsta beloppet du kan sätta in är 1 kr.",
+     "value": null,
+     "quote": "Minsta beloppet du kan sätt in är 1 kr.",
      "source": 9,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.72
-     }
+     "status": "citat hittades inte",
+     "claimed": 1
     },
     "max_deposit_sek": {
      "value": 1150000,
@@ -370,10 +367,14 @@
      }
     },
     "requires_other_products": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": false,
+     "quote": "Till sparkontot kan inga tilläggstjänster knytas",
+     "source": 0,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.5
+     }
     },
     "intro_rate": {
      "value": null,
@@ -382,7 +383,7 @@
      "status": "okänt"
     },
     "interest_paid": {
-     "value": "Vid löptidens slut (förfallodagen) eller när kontot avslutas.",
+     "value": "Vid bindningstidens slut",
      "quote": "Räntan kapitaliseras vid utgången av löptiden (förfallodagen) eller då kontot avslutas i samband med utbetalning.",
      "source": 0,
      "status": "belagt",
@@ -393,22 +394,22 @@
     },
     "guarantee_country": {
      "value": "SE",
-     "quote": "Alla våra konton omfattas av den statliga insättningsgarantin.",
-     "source": 1,
-     "status": "belagt",
+     "quote": "Sparande hos Froda omfattas av den statliga insättningsgaranti",
+     "source": 2,
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.58
+      "verdict": "says_nothing",
+      "confidence": 0.34
      }
     },
     "guarantee_amount": {
-     "value": "1 150 000 SEK",
-     "quote": "högst enmiljonetthundrafemtiotusen. (1 150 000) svenska kronor.",
-     "source": 1,
+     "value": "1 150 000 kr",
+     "quote": "med ett belopp som motsvarar högst 1 150 000 kr",
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.91
+      "confidence": 0.92
      }
     },
     "rate_valid_from": {
@@ -432,13 +433,13 @@
      "source": 2,
      "status": "osäkert",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.7
+      "verdict": "contradicts",
+      "confidence": 0.4
      }
     },
     "rate_percent": {
-     "value": 2.6,
-     "quote": "2.60\n%\nRänta - 6 mån",
+     "value": 2.65,
+     "quote": "2.65\n%\nRänta - 6 mån",
      "source": 2,
      "status": "belagt"
     },
@@ -475,24 +476,21 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Uttag före löptidens slut mot 1 % avgift av uttagsbeloppet; uttag av hela beloppet avslutar kontot.",
+     "value": "Uttag före löptidens slut mot avgift på 1 % av uttagsbeloppet; kontot avslutas vid uttag.",
      "quote": "Ja, du kan göra uttag från ett sparkonto med bunden ränta är det möjligt mot en avgift på 1 % av uttagsbeloppet.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.79
+      "confidence": 0.35
      }
     },
     "min_deposit_sek": {
-     "value": 1,
-     "quote": "Minsta beloppet du kan sätta in är 1 kr.",
+     "value": null,
+     "quote": "Minsta beloppet du kan sätt in är 1 kr.",
      "source": 9,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.8
-     }
+     "status": "citat hittades inte",
+     "claimed": 1
     },
     "max_deposit_sek": {
      "value": 1150000,
@@ -531,10 +529,14 @@
      }
     },
     "requires_other_products": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": false,
+     "quote": "Till sparkontot kan inga tilläggstjänster knytas",
+     "source": 0,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.56
+     }
     },
     "intro_rate": {
      "value": null,
@@ -543,7 +545,7 @@
      "status": "okänt"
     },
     "interest_paid": {
-     "value": "Vid löptidens slut (förfallodagen) eller när kontot avslutas.",
+     "value": "Vid bindningstidens slut",
      "quote": "Räntan kapitaliseras vid utgången av löptiden (förfallodagen) eller då kontot avslutas i samband med utbetalning.",
      "source": 0,
      "status": "belagt",
@@ -554,22 +556,22 @@
     },
     "guarantee_country": {
      "value": "SE",
-     "quote": "Alla våra konton omfattas av den statliga insättningsgarantin.",
-     "source": 1,
-     "status": "belagt",
+     "quote": "Sparande hos Froda omfattas av den statliga insättningsgaranti",
+     "source": 2,
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.62
+      "verdict": "says_nothing",
+      "confidence": 0.31
      }
     },
     "guarantee_amount": {
-     "value": "1 150 000 SEK",
-     "quote": "högst enmiljonetthundrafemtiotusen. (1 150 000) svenska kronor.",
-     "source": 1,
+     "value": "1 150 000 kr",
+     "quote": "med ett belopp som motsvarar högst 1 150 000 kr",
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.94
+      "confidence": 0.92
      }
     },
     "rate_valid_from": {
@@ -593,13 +595,13 @@
      "source": 2,
      "status": "osäkert",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.73
+      "verdict": "contradicts",
+      "confidence": 0.52
      }
     },
     "rate_percent": {
-     "value": 2.8,
-     "quote": "2.80\n%\nRänta - 12 mån",
+     "value": 2.9,
+     "quote": "2.90\n%\nRänta - 12 mån",
      "source": 2,
      "status": "belagt"
     },
@@ -636,24 +638,21 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Uttag före löptidens slut mot 1 % avgift av uttagsbeloppet; uttag av hela beloppet avslutar kontot.",
+     "value": "Uttag före löptidens slut mot avgift på 1 % av uttagsbeloppet; kontot avslutas vid uttag.",
      "quote": "Ja, du kan göra uttag från ett sparkonto med bunden ränta är det möjligt mot en avgift på 1 % av uttagsbeloppet.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.85
+      "confidence": 0.43
      }
     },
     "min_deposit_sek": {
-     "value": 1,
-     "quote": "Minsta beloppet du kan sätta in är 1 kr.",
+     "value": null,
+     "quote": "Minsta beloppet du kan sätt in är 1 kr.",
      "source": 9,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.73
-     }
+     "status": "citat hittades inte",
+     "claimed": 1
     },
     "max_deposit_sek": {
      "value": 1150000,
@@ -692,10 +691,14 @@
      }
     },
     "requires_other_products": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": false,
+     "quote": "Till sparkontot kan inga tilläggstjänster knytas",
+     "source": 0,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.53
+     }
     },
     "intro_rate": {
      "value": null,
@@ -704,29 +707,29 @@
      "status": "okänt"
     },
     "interest_paid": {
-     "value": "Vid löptidens slut (förfallodagen) eller när kontot avslutas.",
+     "value": "Vid bindningstidens slut",
      "quote": "Räntan kapitaliseras vid utgången av löptiden (förfallodagen) eller då kontot avslutas i samband med utbetalning.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.96
+      "confidence": 0.94
      }
     },
     "guarantee_country": {
      "value": "SE",
-     "quote": "Alla våra konton omfattas av den statliga insättningsgarantin.",
-     "source": 1,
-     "status": "belagt",
+     "quote": "Sparande hos Froda omfattas av den statliga insättningsgaranti",
+     "source": 2,
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.52
+      "verdict": "says_nothing",
+      "confidence": 0.38
      }
     },
     "guarantee_amount": {
-     "value": "1 150 000 SEK",
-     "quote": "högst enmiljonetthundrafemtiotusen. (1 150 000) svenska kronor.",
-     "source": 1,
+     "value": "1 150 000 kr",
+     "quote": "med ett belopp som motsvarar högst 1 150 000 kr",
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
@@ -745,7 +748,7 @@
    "status": "verifierad"
   }
  ],
- "source_hash": "c78eab66e0c7406b",
- "changed_at": "2026-11-26T01:20:28+00:00",
+ "source_hash": "0784a26e78e69897",
+ "changed_at": "2026-12-08T01:40:40+00:00",
  "model": "claude-haiku-5-5"
 }
