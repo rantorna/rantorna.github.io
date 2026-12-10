@@ -7,7 +7,7 @@
   "kind": "storbank",
   "legal_name": "Svenska Handelsbanken AB"
  },
- "checked_at": "2026-12-08T03:03:45+00:00",
+ "checked_at": "2026-12-10T03:07:49+00:00",
  "discovered_at": "2026-11-17T18:49:18+00:00",
  "sources": [
   {
@@ -15,7 +15,7 @@
    "title": "Bolåneräntor – Aktuella snitträntor & listränta | Handelsbanken",
    "kind": "html",
    "via": "browser",
-   "chars": 8877
+   "chars": 8891
   },
   {
    "url": "https://www.handelsbanken.se/sv/privat/privat/bolan/bolanerantor",
@@ -29,7 +29,7 @@
    "title": "Bolåneräntor – Aktuella snitträntor & listränta | Handelsbanken",
    "kind": "html",
    "via": "browser",
-   "chars": 8877
+   "chars": 8891
   },
   {
    "url": "https://www.handelsbanken.se/sv/privat/bolan/bolanerantor/individuell-ranta",
@@ -50,7 +50,7 @@
    "title": "Bolån – räkna på bolån & ansök | Handelsbanken",
    "kind": "html",
    "via": "http",
-   "chars": 13022
+   "chars": 13025
   },
   {
    "url": "https://www.handelsbanken.se/sv/privat/bolan/gront-bolan",
@@ -68,7 +68,7 @@
   }
  ],
  "status": "ok",
- "notes": "Snitträntorna i tabellen på källa 0 saknar angiven månad (dokumentet visar ingen vald månad), så avg_rate_month är null. Källa 6 anger snittränta för september 2026 och avviker för 1 år (3,12 %) och 2 år (3,48 %); tabellen i källa 0 användes eftersom den är bolåneräntesidan. Listräntorna gäller som \"aktuella just nu\". Ingen belåningsgradsprissättning eller rate_tiers publiceras; räntan är individuell. Effektiv ränta (2,78 %) gäller ett räkneexempel för snittränta, inte listräntan, och har inte använts. Behörighet, rabatter utöver Grönt bolån och krav på andra produkter saknas i källorna. Max belåningsgrad 90 % hämtad från FAQ på källa 6.",
+ "notes": "Listräntor och snitträntor hämtade från tabellen på bolåneräntesidan (dokument 0). Snitträntan avser november 2026, den senast redovisade månaden enligt månadsväljaren och dokument 5. Den individuella räntan sätts av rådgivare utifrån ekonomi och belåningsgrad; ingen belåningsgradstabell publicerades. Grönt bolån ger 0,10 procentenheter lägre ränta men kräver energiklass A eller certifiering och att man har bolån hos banken. Effektiv ränta för listräntan och ränta per belåningsgrad saknas. Sidorna i dokument 1, 4 och 7 var felsidor (404) och användes inte. Exemplet med 2,75 % i räkneexemplet är en historisk snittränta för juni 2026 och har inte använts.",
  "products": [
   {
    "name": "3 mån",
@@ -76,37 +76,41 @@
    "fields": {
     "loan_category": {
      "value": "vanligt bolån",
-     "quote": "Bolåneräntor – våra aktuella räntor för bolån",
-     "source": 0,
+     "quote": "Hitta hem med personligt bolån.",
+     "source": 5,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.46
+      "confidence": 0.62
      }
     },
     "binding_months": {
      "value": 3,
-     "quote": "| 3 månader | 4,19 % | 2,70 % |",
+     "quote": "| 3 månader | 4,19 % | 2,79 % |",
      "source": 0,
      "status": "belagt"
     },
     "rate_percent": {
      "value": 4.19,
-     "quote": "| 3 månader | 4,19 % | 2,70 % |",
+     "quote": "| 3 månader | 4,19 % | 2,79 % |",
      "source": 0,
      "status": "belagt"
     },
     "avg_rate_percent": {
-     "value": 2.7,
-     "quote": "| 3 månader | 4,19 % | 2,70 % |",
+     "value": 2.79,
+     "quote": "| 3 månader | 4,19 % | 2,79 % |",
      "source": 0,
      "status": "belagt"
     },
     "avg_rate_month": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "2026-11",
+     "quote": "Snittränta (november 2026):",
+     "source": 5,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.86
+     }
     },
     "effective_rate_percent": {
      "value": null,
@@ -121,23 +125,23 @@
      "status": "okänt"
     },
     "ltv_pricing": {
-     "value": "Räntan sätts individuellt utifrån ekonomi och belåningsgrad; ingen belåningsgradsprissättning publicerad",
+     "value": "Räntan sätts individuellt utifrån ekonomi och belåningsgrad; ingen belåningsgradstabell publicerad.",
      "quote": "Vi sätter din ränta utifrån din ekonomi och belåningsgrad, men du kan själv påverka den.",
      "source": 0,
-     "status": "osäkert",
+     "status": "belagt",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.2
+      "verdict": "supports",
+      "confidence": 0.76
      }
     },
     "discounts": {
-     "value": "Grönt bolån: extra ränterabatt 0,10 procentenheter",
+     "value": "Grönt bolån: 0,10 procentenheter lägre ränta",
      "quote": "med extra ränterabatt på 0,10 procentenheter.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.52
+      "confidence": 0.56
      }
     },
     "requires_other_products": {
@@ -157,10 +161,14 @@
      }
     },
     "eligibility": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "Villa, bostadsrätt eller fritidshus",
+     "quote": "Bostaden kan vara en villa, ett fritidshus eller en bostadsrätt.",
+     "source": 6,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.31
+     }
     }
    },
    "rate_tiers": [],
@@ -173,37 +181,41 @@
    "fields": {
     "loan_category": {
      "value": "vanligt bolån",
-     "quote": "Bolåneräntor – våra aktuella räntor för bolån",
-     "source": 0,
+     "quote": "Hitta hem med personligt bolån.",
+     "source": 5,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.56
+      "confidence": 0.61
      }
     },
     "binding_months": {
      "value": 12,
-     "quote": "| 1 år | 3,69 % | 3,17 % |",
+     "quote": "| 1 år | 3,69 % | 3,24 % |",
      "source": 0,
      "status": "belagt"
     },
     "rate_percent": {
      "value": 3.69,
-     "quote": "| 1 år | 3,69 % | 3,17 % |",
+     "quote": "| 1 år | 3,69 % | 3,24 % |",
      "source": 0,
      "status": "belagt"
     },
     "avg_rate_percent": {
-     "value": 3.17,
-     "quote": "| 1 år | 3,69 % | 3,17 % |",
+     "value": 3.24,
+     "quote": "| 1 år | 3,69 % | 3,24 % |",
      "source": 0,
      "status": "belagt"
     },
     "avg_rate_month": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "2026-11",
+     "quote": "Snittränta (november 2026):",
+     "source": 5,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.97
+     }
     },
     "effective_rate_percent": {
      "value": null,
@@ -218,23 +230,23 @@
      "status": "okänt"
     },
     "ltv_pricing": {
-     "value": "Räntan sätts individuellt utifrån ekonomi och belåningsgrad; ingen belåningsgradsprissättning publicerad",
+     "value": "Räntan sätts individuellt utifrån ekonomi och belåningsgrad; ingen belåningsgradstabell publicerad.",
      "quote": "Vi sätter din ränta utifrån din ekonomi och belåningsgrad, men du kan själv påverka den.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.37
+      "confidence": 0.83
      }
     },
     "discounts": {
-     "value": "Grönt bolån: extra ränterabatt 0,10 procentenheter",
+     "value": "Grönt bolån: 0,10 procentenheter lägre ränta",
      "quote": "med extra ränterabatt på 0,10 procentenheter.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.66
+      "confidence": 0.7
      }
     },
     "requires_other_products": {
@@ -254,10 +266,14 @@
      }
     },
     "eligibility": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "Villa, bostadsrätt eller fritidshus",
+     "quote": "Bostaden kan vara en villa, ett fritidshus eller en bostadsrätt.",
+     "source": 6,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.35
+     }
     }
    },
    "rate_tiers": [],
@@ -270,37 +286,41 @@
    "fields": {
     "loan_category": {
      "value": "vanligt bolån",
-     "quote": "Bolåneräntor – våra aktuella räntor för bolån",
-     "source": 0,
+     "quote": "Hitta hem med personligt bolån.",
+     "source": 5,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.46
+      "confidence": 0.67
      }
     },
     "binding_months": {
      "value": 24,
-     "quote": "| 2 år | 3,94 % | 3,50 % |",
+     "quote": "| 2 år | 3,94 % | 3,48 % |",
      "source": 0,
      "status": "belagt"
     },
     "rate_percent": {
      "value": 3.94,
-     "quote": "| 2 år | 3,94 % | 3,50 % |",
+     "quote": "| 2 år | 3,94 % | 3,48 % |",
      "source": 0,
      "status": "belagt"
     },
     "avg_rate_percent": {
-     "value": 3.5,
-     "quote": "| 2 år | 3,94 % | 3,50 % |",
+     "value": 3.48,
+     "quote": "| 2 år | 3,94 % | 3,48 % |",
      "source": 0,
      "status": "belagt"
     },
     "avg_rate_month": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "2026-11",
+     "quote": "Snittränta (november 2026):",
+     "source": 5,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.98
+     }
     },
     "effective_rate_percent": {
      "value": null,
@@ -315,23 +335,23 @@
      "status": "okänt"
     },
     "ltv_pricing": {
-     "value": "Räntan sätts individuellt utifrån ekonomi och belåningsgrad; ingen belåningsgradsprissättning publicerad",
+     "value": "Räntan sätts individuellt utifrån ekonomi och belåningsgrad; ingen belåningsgradstabell publicerad.",
      "quote": "Vi sätter din ränta utifrån din ekonomi och belåningsgrad, men du kan själv påverka den.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.26
+      "confidence": 0.82
      }
     },
     "discounts": {
-     "value": "Grönt bolån: extra ränterabatt 0,10 procentenheter",
+     "value": "Grönt bolån: 0,10 procentenheter lägre ränta",
      "quote": "med extra ränterabatt på 0,10 procentenheter.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.66
+      "confidence": 0.61
      }
     },
     "requires_other_products": {
@@ -351,10 +371,14 @@
      }
     },
     "eligibility": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "Villa, bostadsrätt eller fritidshus",
+     "quote": "Bostaden kan vara en villa, ett fritidshus eller en bostadsrätt.",
+     "source": 6,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.31
+     }
     }
    },
    "rate_tiers": [],
@@ -367,37 +391,41 @@
    "fields": {
     "loan_category": {
      "value": "vanligt bolån",
-     "quote": "Bolåneräntor – våra aktuella räntor för bolån",
-     "source": 0,
+     "quote": "Hitta hem med personligt bolån.",
+     "source": 5,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.58
+      "confidence": 0.62
      }
     },
     "binding_months": {
      "value": 36,
-     "quote": "| 3 år | 3,99 % | 3,50 % |",
+     "quote": "| 3 år | 3,99 % | 3,49 % |",
      "source": 0,
      "status": "belagt"
     },
     "rate_percent": {
      "value": 3.99,
-     "quote": "| 3 år | 3,99 % | 3,50 % |",
+     "quote": "| 3 år | 3,99 % | 3,49 % |",
      "source": 0,
      "status": "belagt"
     },
     "avg_rate_percent": {
-     "value": 3.5,
-     "quote": "| 3 år | 3,99 % | 3,50 % |",
+     "value": 3.49,
+     "quote": "| 3 år | 3,99 % | 3,49 % |",
      "source": 0,
      "status": "belagt"
     },
     "avg_rate_month": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "2026-11",
+     "quote": "Snittränta (november 2026):",
+     "source": 5,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.28
+     }
     },
     "effective_rate_percent": {
      "value": null,
@@ -412,23 +440,23 @@
      "status": "okänt"
     },
     "ltv_pricing": {
-     "value": "Räntan sätts individuellt utifrån ekonomi och belåningsgrad; ingen belåningsgradsprissättning publicerad",
+     "value": "Räntan sätts individuellt utifrån ekonomi och belåningsgrad; ingen belåningsgradstabell publicerad.",
      "quote": "Vi sätter din ränta utifrån din ekonomi och belåningsgrad, men du kan själv påverka den.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.31
+      "confidence": 0.7
      }
     },
     "discounts": {
-     "value": "Grönt bolån: extra ränterabatt 0,10 procentenheter",
+     "value": "Grönt bolån: 0,10 procentenheter lägre ränta",
      "quote": "med extra ränterabatt på 0,10 procentenheter.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.68
+      "confidence": 0.4
      }
     },
     "requires_other_products": {
@@ -448,10 +476,14 @@
      }
     },
     "eligibility": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "Villa, bostadsrätt eller fritidshus",
+     "quote": "Bostaden kan vara en villa, ett fritidshus eller en bostadsrätt.",
+     "source": 6,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.35
+     }
     }
    },
    "rate_tiers": [],
@@ -464,37 +496,41 @@
    "fields": {
     "loan_category": {
      "value": "vanligt bolån",
-     "quote": "Bolåneräntor – våra aktuella räntor för bolån",
-     "source": 0,
+     "quote": "Hitta hem med personligt bolån.",
+     "source": 5,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.46
+      "confidence": 0.74
      }
     },
     "binding_months": {
      "value": 60,
-     "quote": "| 5 år | 4,19 % | 4,00 % |",
+     "quote": "| 5 år | 4,19 % | 3,92 % |",
      "source": 0,
      "status": "belagt"
     },
     "rate_percent": {
      "value": 4.19,
-     "quote": "| 5 år | 4,19 % | 4,00 % |",
+     "quote": "| 5 år | 4,19 % | 3,92 % |",
      "source": 0,
      "status": "belagt"
     },
     "avg_rate_percent": {
-     "value": 4.0,
-     "quote": "| 5 år | 4,19 % | 4,00 % |",
+     "value": 3.92,
+     "quote": "| 5 år | 4,19 % | 3,92 % |",
      "source": 0,
      "status": "belagt"
     },
     "avg_rate_month": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "2026-11",
+     "quote": "Snittränta (november 2026):",
+     "source": 5,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.22
+     }
     },
     "effective_rate_percent": {
      "value": null,
@@ -509,23 +545,23 @@
      "status": "okänt"
     },
     "ltv_pricing": {
-     "value": "Räntan sätts individuellt utifrån ekonomi och belåningsgrad; ingen belåningsgradsprissättning publicerad",
+     "value": "Räntan sätts individuellt utifrån ekonomi och belåningsgrad; ingen belåningsgradstabell publicerad.",
      "quote": "Vi sätter din ränta utifrån din ekonomi och belåningsgrad, men du kan själv påverka den.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.4
+      "confidence": 0.76
      }
     },
     "discounts": {
-     "value": "Grönt bolån: extra ränterabatt 0,10 procentenheter",
+     "value": "Grönt bolån: 0,10 procentenheter lägre ränta",
      "quote": "med extra ränterabatt på 0,10 procentenheter.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.62
+      "confidence": 0.53
      }
     },
     "requires_other_products": {
@@ -545,10 +581,14 @@
      }
     },
     "eligibility": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "Villa, bostadsrätt eller fritidshus",
+     "quote": "Bostaden kan vara en villa, ett fritidshus eller en bostadsrätt.",
+     "source": 6,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.3
+     }
     }
    },
    "rate_tiers": [],
@@ -561,37 +601,41 @@
    "fields": {
     "loan_category": {
      "value": "vanligt bolån",
-     "quote": "Bolåneräntor – våra aktuella räntor för bolån",
-     "source": 0,
+     "quote": "Hitta hem med personligt bolån.",
+     "source": 5,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.43
+      "confidence": 0.77
      }
     },
     "binding_months": {
      "value": 96,
-     "quote": "| 8 år | 4,35 % | 4,08 % |",
+     "quote": "| 8 år | 4,35 % | 4,21 % |",
      "source": 0,
      "status": "belagt"
     },
     "rate_percent": {
      "value": 4.35,
-     "quote": "| 8 år | 4,35 % | 4,08 % |",
+     "quote": "| 8 år | 4,35 % | 4,21 % |",
      "source": 0,
      "status": "belagt"
     },
     "avg_rate_percent": {
-     "value": 4.08,
-     "quote": "| 8 år | 4,35 % | 4,08 % |",
+     "value": 4.21,
+     "quote": "| 8 år | 4,35 % | 4,21 % |",
      "source": 0,
      "status": "belagt"
     },
     "avg_rate_month": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "2026-11",
+     "quote": "Snittränta (november 2026):",
+     "source": 5,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.25
+     }
     },
     "effective_rate_percent": {
      "value": null,
@@ -606,23 +650,23 @@
      "status": "okänt"
     },
     "ltv_pricing": {
-     "value": "Räntan sätts individuellt utifrån ekonomi och belåningsgrad; ingen belåningsgradsprissättning publicerad",
+     "value": "Räntan sätts individuellt utifrån ekonomi och belåningsgrad; ingen belåningsgradstabell publicerad.",
      "quote": "Vi sätter din ränta utifrån din ekonomi och belåningsgrad, men du kan själv påverka den.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.31
+      "confidence": 0.67
      }
     },
     "discounts": {
-     "value": "Grönt bolån: extra ränterabatt 0,10 procentenheter",
+     "value": "Grönt bolån: 0,10 procentenheter lägre ränta",
      "quote": "med extra ränterabatt på 0,10 procentenheter.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.62
+      "confidence": 0.55
      }
     },
     "requires_other_products": {
@@ -642,10 +686,14 @@
      }
     },
     "eligibility": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "Villa, bostadsrätt eller fritidshus",
+     "quote": "Bostaden kan vara en villa, ett fritidshus eller en bostadsrätt.",
+     "source": 6,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.24
+     }
     }
    },
    "rate_tiers": [],
@@ -658,37 +706,41 @@
    "fields": {
     "loan_category": {
      "value": "vanligt bolån",
-     "quote": "Bolåneräntor – våra aktuella räntor för bolån",
-     "source": 0,
+     "quote": "Hitta hem med personligt bolån.",
+     "source": 5,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.61
+      "confidence": 0.72
      }
     },
     "binding_months": {
      "value": 120,
-     "quote": "| 10 år | 4,40 % | 4,28 % |",
+     "quote": "| 10 år | 4,40 % | 4,24 % |",
      "source": 0,
      "status": "belagt"
     },
     "rate_percent": {
      "value": 4.4,
-     "quote": "| 10 år | 4,40 % | 4,28 % |",
+     "quote": "| 10 år | 4,40 % | 4,24 % |",
      "source": 0,
      "status": "belagt"
     },
     "avg_rate_percent": {
-     "value": 4.28,
-     "quote": "| 10 år | 4,40 % | 4,28 % |",
+     "value": 4.24,
+     "quote": "| 10 år | 4,40 % | 4,24 % |",
      "source": 0,
      "status": "belagt"
     },
     "avg_rate_month": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "2026-11",
+     "quote": "Snittränta (november 2026):",
+     "source": 5,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.48
+     }
     },
     "effective_rate_percent": {
      "value": null,
@@ -703,23 +755,23 @@
      "status": "okänt"
     },
     "ltv_pricing": {
-     "value": "Räntan sätts individuellt utifrån ekonomi och belåningsgrad; ingen belåningsgradsprissättning publicerad",
+     "value": "Räntan sätts individuellt utifrån ekonomi och belåningsgrad; ingen belåningsgradstabell publicerad.",
      "quote": "Vi sätter din ränta utifrån din ekonomi och belåningsgrad, men du kan själv påverka den.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.43
+      "confidence": 0.73
      }
     },
     "discounts": {
-     "value": "Grönt bolån: extra ränterabatt 0,10 procentenheter",
+     "value": "Grönt bolån: 0,10 procentenheter lägre ränta",
      "quote": "med extra ränterabatt på 0,10 procentenheter.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.66
+      "confidence": 0.58
      }
     },
     "requires_other_products": {
@@ -739,10 +791,14 @@
      }
     },
     "eligibility": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "Villa, bostadsrätt eller fritidshus",
+     "quote": "Bostaden kan vara en villa, ett fritidshus eller en bostadsrätt.",
+     "source": 6,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.18
+     }
     }
    },
    "rate_tiers": [],
@@ -750,7 +806,7 @@
    "status": "verifierad"
   }
  ],
- "source_hash": "f5670fe44ed23845",
- "changed_at": "2026-11-10T02:44:47+00:00",
+ "source_hash": "775841c43547ef3c",
+ "changed_at": "2026-12-10T03:07:49+00:00",
  "model": "claude-haiku-5-5"
 }
