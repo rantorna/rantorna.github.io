@@ -7,8 +7,8 @@
   "kind": "nischbank",
   "legal_name": "Lea Bank AB"
  },
- "checked_at": "2026-12-12T01:32:56+00:00",
- "discovered_at": "2026-11-17T01:15:27+00:00",
+ "checked_at": "2026-12-15T01:37:25+00:00",
+ "discovered_at": "2026-12-15T01:37:25+00:00",
  "sources": [
   {
    "url": "https://www.leabank.se/kundservice/priser",
@@ -32,18 +32,25 @@
    "chars": 10757
   },
   {
-   "url": "https://deposit.leabank.se/sparkontoplus",
-   "title": "Spara | Lea Bank",
-   "kind": "html",
-   "via": "http",
-   "chars": 1362
-  },
-  {
    "url": "https://www.leabank.se/spara/sparkonto",
    "title": "Sparkonto | Lea Bank",
    "kind": "html",
    "via": "http",
    "chars": 10043
+  },
+  {
+   "url": "https://www.leabank.se/spara",
+   "title": "Spara | Bra ränta på sparandet | Lea Bank",
+   "kind": "html",
+   "via": "http",
+   "chars": 10316
+  },
+  {
+   "url": "https://deposit.leabank.se/sparkontoplus",
+   "title": "Spara | Lea Bank",
+   "kind": "html",
+   "via": "http",
+   "chars": 1362
   },
   {
    "url": "https://deposit.leabank.se/sparkonto",
@@ -61,20 +68,20 @@
   }
  ],
  "status": "ok",
- "notes": "Källorna anger ingen minimi- eller maxinsättning, inget antal fria uttag och ingen uttrycklig uppgift om att kontona kan öppnas utan andra produkter, så dessa fält är null. Bindningstid 0 för Sparkonto Plus är inte uttryckligen angiven utan bygger på allmän uppsägningsrätt i villkoren (punkt 18.2). Sparkonto Plus anges som 'sparkonto med uttagsbegränsning' eftersom utbetalning sker 31 dagar efter begäran; uttaget i sig är avgiftsfritt. Källorna säger att räntan kapitaliseras varje månad (villkor 6.5) och att den betalas ut varje kalendermånad (FAQ). Dessa stämmer med varandra i praktiken. Uppgiften om intro-ränta saknas. Sparkonto Plus räntan är 2,45 % och Sparkonto 2,35 %, enligt flera sidor. Räntan visas öppet utan inloggning.",
+ "notes": "Sidorna anger 2,45 % respektive 2,35 % som effektiv ränta (\"eff. ränta\"/\"effektiv ränta\"), medan tabellen \"Ränta på insättningar\" anger samma tal utan att skilja nominell ränta; värdena har tagits som angivna. Ingen minimi- eller maxinsättning, startdatum för räntan eller krav på andra produkter angavs i källorna. Dokument 5 och 6 är ansökningsformulär och användes inte för villkor. Sparkonto Plus uttagsvillkor (31 dagars utbetalning) kan tolkas olika; markerat som \"mot avgift\" eftersom omedelbart uttag kostar 2 %.",
  "products": [
   {
    "name": "Sparkonto Plus",
    "flags": [],
    "fields": {
     "product_type": {
-     "value": "sparkonto med uttagsbegränsning",
-     "quote": "Fria uttag, men utbetalning 31 dagar från begäran.",
+     "value": "rörligt sparkonto",
+     "quote": "Sparkonto Plus är ett sparkonto som passar dig som inte är beroende av att kunna ta ut pengar samma dag.",
      "source": 2,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.46
+      "confidence": 0.67
      }
     },
     "rate_percent": {
@@ -90,7 +97,7 @@
     "rate_type": {
      "value": "rörlig",
      "quote": "Ja, sparkonto hos Lea Bank har rörlig ränta som justeras utifrån marknadssituationen.",
-     "source": 1,
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
@@ -99,22 +106,22 @@
     },
     "binding_months": {
      "value": 0,
-     "quote": "Kontohavaren kan när som helst säga upp Sparkonto till upphörande",
-     "source": 6,
+     "quote": "Fria uttag, men utbetalning 31 dagar från begäran.",
+     "source": 2,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.34
+      "confidence": 0.61
      }
     },
     "withdrawals": {
-     "value": "fria",
-     "quote": "Fria uttag, men utbetalning 31 dagar från begäran.",
+     "value": "mot avgift",
+     "quote": "Vid omedelbar utbetalning beräknas en uttagsavgift på 2% av uttaget belopp",
      "source": 2,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.42
+      "verdict": "contradicts",
+      "confidence": 0.55
      }
     },
     "free_withdrawals_per_year": {
@@ -124,13 +131,13 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Utbetalning 31 dagar efter begäran. Vid omedelbar utbetalning tas 2 % uttagsavgift. Inga fasta avgifter.",
-     "quote": "Vid omedelbar utbetalning beräknas en uttagsavgift på 2% av uttaget belopp",
-     "source": 0,
+     "value": "Utbetalning 31 dagar från begäran. Omedelbar utbetalning ger uttagsavgift 2 % av uttaget belopp.",
+     "quote": "Pengarna överförs automatiskt 31 dagar efter att uttaget registrerats.",
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.92
+      "confidence": 0.53
      }
     },
     "min_deposit_sek": {
@@ -152,23 +159,19 @@
      "status": "okänt"
     },
     "deposit_terms": {
-     "value": "Insättning till kontonummer som visas efter öppnande; ingen maxgräns angiven.",
-     "quote": "Efter att ditt sparkonto har öppnats, får du ett e-postmeddelande med information om var du loggar in på nätbanken och hittar ditt nyskapade kontonummer.",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.43
-     }
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
     },
     "eligibility": {
-     "value": "Myndig, minst 18 år, svenskt personnummer, folkbokförd i Sverige, svenskt bankkonto och BankID. Endast privatpersoner.",
+     "value": "Myndig, minst 18 år, svenskt personnummer, folkbokförd i Sverige, svenskt bankkonto; legitimering med BankID.",
      "quote": "För att öppna ett sparkonto måste du vara myndig, ha ett svenskt personnummer, vara folkbokförd i Sverige, ha ett svenskt bankkonto för insättning och uttag, och vara minst 18 år.",
-     "source": 1,
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.96
+      "confidence": 0.98
      }
     },
     "requires_other_products": {
@@ -184,9 +187,9 @@
      "status": "okänt"
     },
     "interest_paid": {
-     "value": "månadsvis",
-     "quote": "Ränta som överförs till ditt konto varje månad.",
-     "source": 0,
+     "value": "Varje månad",
+     "quote": "Räntan överförs till ditt konto varje månad",
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
@@ -196,7 +199,7 @@
     "guarantee_country": {
      "value": "SE",
      "quote": "Ditt sparande omfattas av den svenska statliga insättningsgarantin",
-     "source": 1,
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
@@ -204,13 +207,13 @@
      }
     },
     "guarantee_amount": {
-     "value": "1 150 000 kr",
+     "value": "1 150 000 kr per kundrelation",
      "quote": "Insättningar upp till SEK 1 150 000 per kundrelation täcks av insättningsgarantin.",
-     "source": 1,
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.82
+      "confidence": 1.0
      }
     },
     "rate_valid_from": {
@@ -230,28 +233,28 @@
    "fields": {
     "product_type": {
      "value": "rörligt sparkonto",
-     "quote": "Ja, våra sparkonton har rörlig ränta som justeras utifrån marknadssituationen.",
-     "source": 4,
+     "quote": "Sparkonto är ett konto som passar dig som vill ha en säker och förutsägbar placering av sitt sparande till en bra ränta, utan tillhörande avgifter eller bindningstider.",
+     "source": 3,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.25
+      "confidence": 0.7
      }
     },
     "rate_percent": {
      "value": 2.35,
-     "quote": "Få 2,35 % effektiv ränta. Fria uttag. Ingen bindningstid.",
-     "source": 4,
-     "status": "belagt",
+     "quote": "Nu får du 2,35% effektiv ränta från första kronan.",
+     "source": 3,
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.4
+      "verdict": "says_nothing",
+      "confidence": 0.64
      }
     },
     "rate_type": {
      "value": "rörlig",
      "quote": "Ja, våra sparkonton har rörlig ränta som justeras utifrån marknadssituationen.",
-     "source": 4,
+     "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
@@ -261,7 +264,7 @@
     "binding_months": {
      "value": 0,
      "quote": "utan tillhörande avgifter eller bindningstider",
-     "source": 1,
+     "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
@@ -271,7 +274,7 @@
     "withdrawals": {
      "value": "fria",
      "quote": "Inga avgifter, uttagsgränser eller bindningstider.",
-     "source": 4,
+     "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
@@ -285,13 +288,13 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Uttag när som helst via Mina Sidor, utan avgift och utan bindningstid. Pengarna framme inom tre bankdagar.",
+     "value": "Inga avgifter, uttagsgränser eller bindningstider. Pengarna finns på mottagarkontot inom tre bankdagar.",
      "quote": "Pengarna finns på mottagarkontot inom tre bankdagar.",
-     "source": 1,
+     "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.64
+      "confidence": 0.91
      }
     },
     "min_deposit_sek": {
@@ -313,23 +316,19 @@
      "status": "okänt"
     },
     "deposit_terms": {
-     "value": "Insättning till bankgironummer med unikt OCR-nummer; ingen maxgräns angiven.",
-     "quote": "Insättningarna gör du till ett bankgironummer och ditt unika OCR-nummer.",
-     "source": 4,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 1.0
-     }
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
     },
     "eligibility": {
-     "value": "Myndig, minst 18 år, svenskt personnummer, folkbokförd i Sverige, svenskt bankkonto och BankID. Endast privatpersoner.",
+     "value": "Myndig, minst 18 år, svenskt personnummer, folkbokförd i Sverige, svenskt bankkonto; legitimering med BankID.",
      "quote": "För att öppna ett sparkonto måste du vara myndig, ha ett svenskt personnummer, vara folkbokförd i Sverige, ha ett svenskt bankkonto för insättning och uttag, och vara minst 18 år.",
-     "source": 1,
+     "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.96
+      "confidence": 0.98
      }
     },
     "requires_other_products": {
@@ -345,29 +344,29 @@
      "status": "okänt"
     },
     "interest_paid": {
-     "value": "månadsvis",
+     "value": "Varje månad",
      "quote": "Räntan sätts in på ditt konto varje månad.",
-     "source": 1,
+     "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.98
+      "confidence": 0.97
      }
     },
     "guarantee_country": {
      "value": "SE",
-     "quote": "Våra sparkonton omfattas av den statliga insättningsgarantin enligt beslut av Riksgälden.",
-     "source": 1,
+     "quote": "Ditt sparande omfattas av den svenska statliga insättningsgarantin",
+     "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.76
+      "confidence": 0.85
      }
     },
     "guarantee_amount": {
-     "value": "1 150 000 kr",
+     "value": "1 150 000 kr per kundrelation",
      "quote": "Insättningar upp till SEK 1 150 000 per kundrelation täcks av insättningsgarantin.",
-     "source": 1,
+     "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
@@ -386,7 +385,7 @@
    "status": "verifierad"
   }
  ],
- "source_hash": "e4bd774dc39a8dfb",
- "changed_at": "2026-11-10T01:52:54+00:00",
+ "source_hash": "1a700114c6613414",
+ "changed_at": "2026-12-15T01:37:25+00:00",
  "model": "claude-haiku-5-5"
 }
