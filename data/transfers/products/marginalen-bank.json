@@ -7,7 +7,7 @@
   "kind": "nischbank",
   "legal_name": "Marginalen Bank Bankaktiebolag"
  },
- "checked_at": "2026-12-15T04:45:46+00:00",
+ "checked_at": "2026-12-17T04:41:23+00:00",
  "discovered_at": "2026-11-19T04:44:49+00:00",
  "sources": [
   {
@@ -22,41 +22,41 @@
    "title": "Avgående utlandsbetalningar | Marginalen",
    "kind": "html",
    "via": "browser",
-   "chars": 5825
+   "chars": 5803
   },
   {
    "url": "https://www.marginalen.se/privat/kundservice/vanliga-fragor/betalningar-och-overforingar/?filter1=386",
    "title": "Betalningar och överföringar",
    "kind": "html",
    "via": "browser",
-   "chars": 37171
+   "chars": 37149
   }
  ],
  "status": "ok",
- "notes": "Marginalen Bank är inte SEPA-ansluten och kan varken skicka eller ta emot SEPA-betalningar (\"Vi är inte anslutna till SEPA i dagsläget\"); raden EU-betalning (0 kr) avser EUR till EU/EES och Schweiz, skickade som normalbetalning via SWIFT. Tillägg för utlandsbetalning i tredjelandsvaluta: 50 kr (källa 0: \"Utlandsbetalning i tredjelandsvaluta, tilläggsavgift*** 50 kronor\"). Avgående utlandsbetalningar beställs via digital blankett, inte i internetbanken. Ingen växelkurspåslag angivet. Ankommande utlandsbetalningar: EU-betalning 0 kr, övriga 60 kr (ej med som produkt). Ingen betaltjänst-produkt. Prislistan gäller Lönekonto; företagspriser och kontorsärenden utelämnade.",
+ "notes": "Marginalen Bank erbjuder inga betaltjänst-överföringar (Wise-liknande) i denna källa; produkten 'betaltjänstens egen överföring' är därför utelämnad. Kontorsbetalningar och företagspriser är inte med. Växelkursens påslag anges inte i källorna (fx_markup_percent och uses_mid_rate är null). Leveranstid anges bara kvalitativt ('svår att ge ett exakt svar'), därför null. Tilläggsavgift 50 kr för tredjelandsvaluta (källa 0) gäller betalning utanför EU i annan valuta än mottagarlandets; banken säger att avgående betalningar alltid sker i mottagarlandets valuta, så den bör normalt inte tillkomma – osäkert. Ankommande: EU/EES-betalning i EUR eller SEK 0 kr, övriga ankommande 60 kr. Banken uppger att den inte kan ta emot/skicka betalningar till konton som endast är SEPA-anslutna (källa 1), vilket bör beaktas för SEPA-produkten. Gäller prislistan från 2025-06-01.",
  "products": [
   {
-   "name": "EU-betalning (EUR till EU/EES och Schweiz)",
+   "name": "EU-betalning i EUR (SEPA-betalning till EU/EES och Schweiz)",
    "flags": [],
    "fields": {
     "provider_type": {
      "value": "bank",
-     "quote": "Marginalen Bank",
+     "quote": "Marginalen Bank Bankaktiebolag",
      "source": 0,
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.26
+      "confidence": 0.35
      }
     },
     "payment_type": {
      "value": "SEPA-betalning",
-     "quote": "** Betalning i EUR som skickas till länder inom EU/EES samt Schweiz",
+     "quote": "EU-betalning** 0 kronor",
      "source": 0,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.68
+      "confidence": 0.14
      }
     },
     "fee_fixed_sek": {
@@ -66,7 +66,7 @@
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.85
+      "confidence": 0.72
      }
     },
     "fee_percent": {
@@ -106,14 +106,10 @@
      "status": "okänt"
     },
     "delivery_time": {
-     "value": "svårt att ge exakt svar; beror på hantering hos Marginalen och mottagande bank",
-     "quote": "Tidpunkten när mottagaren har pengarna på sitt konto är svår att ge ett exakt svar på",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.56
-     }
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
     },
     "recipient_charges": {
      "value": null,
@@ -122,13 +118,13 @@
      "status": "okänt"
     },
     "requirements": {
-     "value": "Lönekonto eller I'm Yours-konto; Marginalen är inte SEPA-ansluten",
+     "value": "Lönekonto eller I'm Yours-konto (transaktionskonto)",
      "quote": "Om du som privatperson önskar utföra en utlandsbetalning, måste du ha ett transaktionskonto, dvs ett Lönekonto eller ett I’m Yours-konto.",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.25
+      "confidence": 0.61
      }
     }
    },
@@ -137,29 +133,28 @@
    "status": "verifierad"
   },
   {
-   "name": "Utlandsbetalning, övriga",
+   "name": "Utlandsbetalning, övriga avgående (övriga valutor/länder)",
    "flags": [],
    "fields": {
     "provider_type": {
      "value": "bank",
-     "quote": "Marginalen Bank",
+     "quote": "Marginalen Bank Bankaktiebolag",
      "source": 0,
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.33
+      "confidence": 0.16
      }
     },
     "payment_type": {
-     "value": null,
+     "value": "utlandsbetalning",
      "quote": "Övriga avgående utlandsbetalningar 100 kronor",
      "source": 0,
-     "status": "stöds inte av källan",
+     "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.82
-     },
-     "claimed": "utlandsbetalning"
+      "confidence": 0.53
+     }
     },
     "fee_fixed_sek": {
      "value": 100,
@@ -168,7 +163,7 @@
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.31
+      "confidence": 0.8
      }
     },
     "fee_percent": {
@@ -208,14 +203,10 @@
      "status": "okänt"
     },
     "delivery_time": {
-     "value": "svårt att ge exakt svar; beror på hantering hos Marginalen och mottagande bank",
-     "quote": "Tidpunkten när mottagaren har pengarna på sitt konto är svår att ge ett exakt svar på",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.92
-     }
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
     },
     "recipient_charges": {
      "value": null,
@@ -224,13 +215,13 @@
      "status": "okänt"
     },
     "requirements": {
-     "value": "Lönekonto eller I'm Yours-konto; beställs via digital blankett",
-     "quote": "Om du som privatperson önskar utföra en utlandsbetalning, måste du ha ett transaktionskonto, dvs ett Lönekonto eller ett I’m Yours-konto.",
+     "value": "Lönekonto eller I'm Yours-konto (transaktionskonto); betalningen skickas alltid i mottagarlandets valuta",
+     "quote": "Avgående utlandsbetalningar skickas alltid i mottagarlandets valuta.",
      "source": 1,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.38
+      "verdict": "says_nothing",
+      "confidence": 0.22
      }
     }
    },
@@ -239,7 +230,7 @@
    "status": "verifierad"
   }
  ],
- "source_hash": "6dd8ca472ad095d5",
- "changed_at": "2026-11-17T20:52:03+00:00",
+ "source_hash": "08a88a222427a62f",
+ "changed_at": "2026-12-17T04:41:23+00:00",
  "model": "claude-haiku-5-5"
 }

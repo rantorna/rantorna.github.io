@@ -7,7 +7,7 @@
   "kind": "sparbank",
   "legal_name": "Mjöbäcks Sparbank"
  },
- "checked_at": "2026-12-15T01:19:51+00:00",
+ "checked_at": "2026-12-17T01:21:17+00:00",
  "discovered_at": "2026-11-24T01:27:12+00:00",
  "sources": [
   {
@@ -68,7 +68,7 @@
   }
  ],
  "status": "ok",
- "notes": "Ej medtagna: Kapitalkonto (källa 0 anger 'Endast till privatperson. (ej för nyöppning)', alltså inte längre öppet för nya kunder), Skogskonto (konto för särskilt ändamål), samt Privatkonto, Ungdomskonto och Sparbankskonto (betalkonton med 0,00 %). Sparkonto Plus: räntan för exakt 100 000 kr är ospecificerad i källan (gränsen anges både som 'upp till 100 000 kr' och 'mellan 100 000 - 250 000 kr'); här används 1,00 %. Insättningsgarantins belopp: källorna 1 och 5 anger 1 150 000 kr, men källorna 6 (Skogskonto) och 7 (Förmånskonto) anger 1 050 000 kr; 1 150 000 kr används. Fasträntekontots räntetabell är märkt 'aktuella räntor 2026-12-14'. Räntor för e-sparkonto, Sparkonto Plus och Förmånskonto anges inte som rörliga eller fasta i källorna, så rate_type är null. Förmånskonto: 'helkund' har tolkats som kundvillkor och inte som krav på annan produkt.",
+ "notes": "Kapitalkonto (ej för nyöppning) utelämnat eftersom det inte längre säljs. Betalkonton (Privatkonto, Ungdomskonto, Sparbankskonto), Skogskonto, Placeringskonto företag, depå/ISK och företagskonton utelämnade enligt reglerna. Fasträntekontots räntetabell är märkt \"aktuella räntor 2026-12-16\" och saknar startdatum; effektiv ränta saknas för 3 och 6 mån. Insättningsgarantibeloppet anges som 1 150 000 kr på de flesta sidor men som 1 050 000 kr på Förmånskontosidan (och Skogskonto); värdet 1 150 000 kr används eftersom det förekommer på de mest aktuella sidorna. Sparkonto Plus: 100 000 kr ligger i gränsen mellan två trappsteg; används 1,00 %. Räntan för fasträntekontot finns i tabellen och kräver inte inloggning. Förmånskontot: 1,50 % gäller som angiven ränta; \"helkund\" är ett kundvillkor och har inte tolkats som annan produkt.",
  "products": [
   {
    "name": "Fasträntekonto 3 mån",
@@ -76,12 +76,12 @@
    "fields": {
     "product_type": {
      "value": "fasträntekonto",
-     "quote": "Fasträntekonto\n\nAktuell ränta\n\nRäntan beror på bindningstiden",
+     "quote": "Fasträntekonto – aktuella räntor 2026-12-16",
      "source": 4,
      "status": "osäkert",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.79
+      "verdict": "contradicts",
+      "confidence": 0.56
      }
     },
     "rate_percent": {
@@ -102,7 +102,7 @@
     },
     "binding_months": {
      "value": 3,
-     "quote": "| 3 mån | 1,95 % | |",
+     "quote": "Bind pengarna från tre månader upp till fem år",
      "source": 4,
      "status": "belagt"
     },
@@ -123,14 +123,11 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Uttag före förfall mot avgift baserad på ränteskillnad mot marknadsränta",
-     "quote": "Om du tar ut pengar innan bindningstiden är slut tillkommer en avgift.",
+     "value": null,
+     "quote": "Avgiften baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
      "source": 4,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.96
-     }
+     "status": "citat hittades inte",
+     "claimed": "Uttag i förtid mot avgift baserad på skillnaden mot marknadsräntan."
     },
     "min_deposit_sek": {
      "value": 5000,
@@ -161,13 +158,13 @@
      "status": "okänt"
     },
     "eligibility": {
-     "value": "Öppnas via kontakt med banken",
+     "value": "Öppnas via kontor (kontakta banken)",
      "quote": "Kontakta oss för att öppna fasträntekonto",
      "source": 4,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.7
+      "verdict": "says_nothing",
+      "confidence": 0.56
      }
     },
     "requires_other_products": {
@@ -183,13 +180,13 @@
      "status": "okänt"
     },
     "interest_paid": {
-     "value": "vid bindningstidens slut (hela räntan betalas ut på slutförfallodagen)",
+     "value": "Vid bindningstidens slut",
      "quote": "Räntan på Fasträntekonto beräknas också utifrån att hela räntan betalas ut på slutförfallodagen.",
      "source": 4,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 1.0
+      "confidence": 0.96
      }
     },
     "guarantee_country": {
@@ -204,23 +201,19 @@
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "Du som kontohavare har rätt till ersättning för din sammanlagda kontobehållning i banken med ett belopp om högst 1 150 000 kr.",
-     "source": 1,
+     "quote": "Varje kontohavare har rätt till ersättning för sin sammanlagda kontobehållning i banken med ett belopp om högst 1 150 000 kr.",
+     "source": 5,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.6
+      "confidence": 0.8
      }
     },
     "rate_valid_from": {
-     "value": "2026-12-14",
-     "quote": "Fasträntekonto – aktuella räntor 2026-12-14",
-     "source": 4,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.83
-     }
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
     }
    },
    "rate_tiers": [],
@@ -233,12 +226,12 @@
    "fields": {
     "product_type": {
      "value": "fasträntekonto",
-     "quote": "Fasträntekonto\n\nAktuell ränta\n\nRäntan beror på bindningstiden",
+     "quote": "Fasträntekonto – aktuella räntor 2026-12-16",
      "source": 4,
      "status": "osäkert",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.77
+      "verdict": "contradicts",
+      "confidence": 0.58
      }
     },
     "rate_percent": {
@@ -280,14 +273,11 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Uttag före förfall mot avgift baserad på ränteskillnad mot marknadsränta",
-     "quote": "Om du tar ut pengar innan bindningstiden är slut tillkommer en avgift.",
+     "value": null,
+     "quote": "Avgiften baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
      "source": 4,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.92
-     }
+     "status": "citat hittades inte",
+     "claimed": "Uttag i förtid mot avgift baserad på skillnaden mot marknadsräntan."
     },
     "min_deposit_sek": {
      "value": 5000,
@@ -318,13 +308,13 @@
      "status": "okänt"
     },
     "eligibility": {
-     "value": "Öppnas via kontakt med banken",
+     "value": "Öppnas via kontor (kontakta banken)",
      "quote": "Kontakta oss för att öppna fasträntekonto",
      "source": 4,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.86
+      "verdict": "says_nothing",
+      "confidence": 0.61
      }
     },
     "requires_other_products": {
@@ -340,13 +330,13 @@
      "status": "okänt"
     },
     "interest_paid": {
-     "value": "vid bindningstidens slut (hela räntan betalas ut på slutförfallodagen)",
+     "value": "Vid bindningstidens slut",
      "quote": "Räntan på Fasträntekonto beräknas också utifrån att hela räntan betalas ut på slutförfallodagen.",
      "source": 4,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.98
+      "confidence": 0.96
      }
     },
     "guarantee_country": {
@@ -361,23 +351,19 @@
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "Du som kontohavare har rätt till ersättning för din sammanlagda kontobehållning i banken med ett belopp om högst 1 150 000 kr.",
-     "source": 1,
+     "quote": "Varje kontohavare har rätt till ersättning för sin sammanlagda kontobehållning i banken med ett belopp om högst 1 150 000 kr.",
+     "source": 5,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.72
+      "confidence": 0.85
      }
     },
     "rate_valid_from": {
-     "value": "2026-12-14",
-     "quote": "Fasträntekonto – aktuella räntor 2026-12-14",
-     "source": 4,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.83
-     }
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
     }
    },
    "rate_tiers": [],
@@ -390,12 +376,12 @@
    "fields": {
     "product_type": {
      "value": "fasträntekonto",
-     "quote": "Fasträntekonto\n\nAktuell ränta\n\nRäntan beror på bindningstiden",
+     "quote": "Fasträntekonto – aktuella räntor 2026-12-16",
      "source": 4,
      "status": "osäkert",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.67
+      "verdict": "contradicts",
+      "confidence": 0.62
      }
     },
     "rate_percent": {
@@ -411,7 +397,7 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.56
+      "confidence": 0.43
      }
     },
     "binding_months": {
@@ -437,14 +423,11 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Uttag före förfall mot avgift baserad på ränteskillnad mot marknadsränta",
-     "quote": "Om du tar ut pengar innan bindningstiden är slut tillkommer en avgift.",
+     "value": null,
+     "quote": "Avgiften baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
      "source": 4,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.96
-     }
+     "status": "citat hittades inte",
+     "claimed": "Uttag i förtid mot avgift baserad på skillnaden mot marknadsräntan."
     },
     "min_deposit_sek": {
      "value": 5000,
@@ -475,13 +458,13 @@
      "status": "okänt"
     },
     "eligibility": {
-     "value": "Öppnas via kontakt med banken",
+     "value": "Öppnas via kontor (kontakta banken)",
      "quote": "Kontakta oss för att öppna fasträntekonto",
      "source": 4,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.62
+      "verdict": "says_nothing",
+      "confidence": 0.58
      }
     },
     "requires_other_products": {
@@ -497,13 +480,13 @@
      "status": "okänt"
     },
     "interest_paid": {
-     "value": "vid bindningstidens slut (hela räntan betalas ut på slutförfallodagen)",
+     "value": "Vid bindningstidens slut",
      "quote": "Räntan på Fasträntekonto beräknas också utifrån att hela räntan betalas ut på slutförfallodagen.",
      "source": 4,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 1.0
+      "confidence": 0.97
      }
     },
     "guarantee_country": {
@@ -518,23 +501,19 @@
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "Du som kontohavare har rätt till ersättning för din sammanlagda kontobehållning i banken med ett belopp om högst 1 150 000 kr.",
-     "source": 1,
+     "quote": "Varje kontohavare har rätt till ersättning för sin sammanlagda kontobehållning i banken med ett belopp om högst 1 150 000 kr.",
+     "source": 5,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.73
+      "confidence": 0.88
      }
     },
     "rate_valid_from": {
-     "value": "2026-12-14",
-     "quote": "Fasträntekonto – aktuella räntor 2026-12-14",
-     "source": 4,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.66
-     }
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
     }
    },
    "rate_tiers": [],
@@ -547,17 +526,17 @@
    "fields": {
     "product_type": {
      "value": "fasträntekonto",
-     "quote": "Fasträntekonto\n\nAktuell ränta\n\nRäntan beror på bindningstiden",
+     "quote": "Fasträntekonto – aktuella räntor 2026-12-16",
      "source": 4,
      "status": "osäkert",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.68
+      "verdict": "contradicts",
+      "confidence": 0.61
      }
     },
     "rate_percent": {
-     "value": 2.31,
-     "quote": "| 1,5 år | 2,31 % | 2,33 % |",
+     "value": 2.29,
+     "quote": "| 1,5 år | 2,29 % | 2,31 % |",
      "source": 4,
      "status": "belagt"
     },
@@ -573,7 +552,7 @@
     },
     "binding_months": {
      "value": 18,
-     "quote": "| 1,5 år | 2,31 % | 2,33 % |",
+     "quote": "| 1,5 år | 2,29 % | 2,31 % |",
      "source": 4,
      "status": "belagt"
     },
@@ -594,14 +573,11 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Uttag före förfall mot avgift baserad på ränteskillnad mot marknadsränta",
-     "quote": "Om du tar ut pengar innan bindningstiden är slut tillkommer en avgift.",
+     "value": null,
+     "quote": "Avgiften baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
      "source": 4,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.92
-     }
+     "status": "citat hittades inte",
+     "claimed": "Uttag i förtid mot avgift baserad på skillnaden mot marknadsräntan."
     },
     "min_deposit_sek": {
      "value": 5000,
@@ -632,13 +608,13 @@
      "status": "okänt"
     },
     "eligibility": {
-     "value": "Öppnas via kontakt med banken",
+     "value": "Öppnas via kontor (kontakta banken)",
      "quote": "Kontakta oss för att öppna fasträntekonto",
      "source": 4,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.86
+      "verdict": "says_nothing",
+      "confidence": 0.48
      }
     },
     "requires_other_products": {
@@ -654,13 +630,13 @@
      "status": "okänt"
     },
     "interest_paid": {
-     "value": "vid bindningstidens slut (hela räntan betalas ut på slutförfallodagen)",
+     "value": "Vid bindningstidens slut",
      "quote": "Räntan på Fasträntekonto beräknas också utifrån att hela räntan betalas ut på slutförfallodagen.",
      "source": 4,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 1.0
+      "confidence": 0.97
      }
     },
     "guarantee_country": {
@@ -675,23 +651,19 @@
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "Du som kontohavare har rätt till ersättning för din sammanlagda kontobehållning i banken med ett belopp om högst 1 150 000 kr.",
-     "source": 1,
+     "quote": "Varje kontohavare har rätt till ersättning för sin sammanlagda kontobehållning i banken med ett belopp om högst 1 150 000 kr.",
+     "source": 5,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.64
+      "confidence": 0.82
      }
     },
     "rate_valid_from": {
-     "value": "2026-12-14",
-     "quote": "Fasträntekonto – aktuella räntor 2026-12-14",
-     "source": 4,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.86
-     }
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
     }
    },
    "rate_tiers": [],
@@ -704,17 +676,17 @@
    "fields": {
     "product_type": {
      "value": "fasträntekonto",
-     "quote": "Fasträntekonto\n\nAktuell ränta\n\nRäntan beror på bindningstiden",
+     "quote": "Fasträntekonto – aktuella räntor 2026-12-16",
      "source": 4,
      "status": "osäkert",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.67
+      "verdict": "contradicts",
+      "confidence": 0.55
      }
     },
     "rate_percent": {
-     "value": 2.36,
-     "quote": "| 2 år | 2,36 % | 2,37 % |",
+     "value": 2.34,
+     "quote": "| 2 år | 2,34 % | 2,35 % |",
      "source": 4,
      "status": "belagt"
     },
@@ -725,12 +697,12 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.66
+      "confidence": 0.43
      }
     },
     "binding_months": {
      "value": 24,
-     "quote": "| 2 år | 2,36 % | 2,37 % |",
+     "quote": "| 2 år | 2,34 % | 2,35 % |",
      "source": 4,
      "status": "belagt"
     },
@@ -751,14 +723,11 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Uttag före förfall mot avgift baserad på ränteskillnad mot marknadsränta",
-     "quote": "Om du tar ut pengar innan bindningstiden är slut tillkommer en avgift.",
+     "value": null,
+     "quote": "Avgiften baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
      "source": 4,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.94
-     }
+     "status": "citat hittades inte",
+     "claimed": "Uttag i förtid mot avgift baserad på skillnaden mot marknadsräntan."
     },
     "min_deposit_sek": {
      "value": 5000,
@@ -789,13 +758,13 @@
      "status": "okänt"
     },
     "eligibility": {
-     "value": "Öppnas via kontakt med banken",
+     "value": "Öppnas via kontor (kontakta banken)",
      "quote": "Kontakta oss för att öppna fasträntekonto",
      "source": 4,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.6
+      "verdict": "says_nothing",
+      "confidence": 0.56
      }
     },
     "requires_other_products": {
@@ -811,13 +780,13 @@
      "status": "okänt"
     },
     "interest_paid": {
-     "value": "vid bindningstidens slut (hela räntan betalas ut på slutförfallodagen)",
+     "value": "Vid bindningstidens slut",
      "quote": "Räntan på Fasträntekonto beräknas också utifrån att hela räntan betalas ut på slutförfallodagen.",
      "source": 4,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 1.0
+      "confidence": 0.97
      }
     },
     "guarantee_country": {
@@ -832,23 +801,19 @@
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "Du som kontohavare har rätt till ersättning för din sammanlagda kontobehållning i banken med ett belopp om högst 1 150 000 kr.",
-     "source": 1,
+     "quote": "Varje kontohavare har rätt till ersättning för sin sammanlagda kontobehållning i banken med ett belopp om högst 1 150 000 kr.",
+     "source": 5,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.62
+      "confidence": 0.8
      }
     },
     "rate_valid_from": {
-     "value": "2026-12-14",
-     "quote": "Fasträntekonto – aktuella räntor 2026-12-14",
-     "source": 4,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.7
-     }
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
     }
    },
    "rate_tiers": [],
@@ -861,17 +826,17 @@
    "fields": {
     "product_type": {
      "value": "fasträntekonto",
-     "quote": "Fasträntekonto\n\nAktuell ränta\n\nRäntan beror på bindningstiden",
+     "quote": "Fasträntekonto – aktuella räntor 2026-12-16",
      "source": 4,
      "status": "osäkert",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.74
+      "verdict": "contradicts",
+      "confidence": 0.52
      }
     },
     "rate_percent": {
-     "value": 2.39,
-     "quote": "| 3 år | 2,39 % | 2,37 % |",
+     "value": 2.37,
+     "quote": "| 3 år | 2,37 % | 2,35 % |",
      "source": 4,
      "status": "belagt"
     },
@@ -887,7 +852,7 @@
     },
     "binding_months": {
      "value": 36,
-     "quote": "| 3 år | 2,39 % | 2,37 % |",
+     "quote": "Bind pengarna från tre månader upp till fem år",
      "source": 4,
      "status": "belagt"
     },
@@ -908,14 +873,11 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Uttag före förfall mot avgift baserad på ränteskillnad mot marknadsränta",
-     "quote": "Om du tar ut pengar innan bindningstiden är slut tillkommer en avgift.",
+     "value": null,
+     "quote": "Avgiften baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
      "source": 4,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.94
-     }
+     "status": "citat hittades inte",
+     "claimed": "Uttag i förtid mot avgift baserad på skillnaden mot marknadsräntan."
     },
     "min_deposit_sek": {
      "value": 5000,
@@ -946,13 +908,13 @@
      "status": "okänt"
     },
     "eligibility": {
-     "value": "Öppnas via kontakt med banken",
+     "value": "Öppnas via kontor (kontakta banken)",
      "quote": "Kontakta oss för att öppna fasträntekonto",
      "source": 4,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.82
+      "verdict": "says_nothing",
+      "confidence": 0.6
      }
     },
     "requires_other_products": {
@@ -968,13 +930,13 @@
      "status": "okänt"
     },
     "interest_paid": {
-     "value": "vid bindningstidens slut (hela räntan betalas ut på slutförfallodagen)",
+     "value": "Vid bindningstidens slut",
      "quote": "Räntan på Fasträntekonto beräknas också utifrån att hela räntan betalas ut på slutförfallodagen.",
      "source": 4,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 1.0
+      "confidence": 0.97
      }
     },
     "guarantee_country": {
@@ -989,23 +951,19 @@
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "Du som kontohavare har rätt till ersättning för din sammanlagda kontobehållning i banken med ett belopp om högst 1 150 000 kr.",
-     "source": 1,
+     "quote": "Varje kontohavare har rätt till ersättning för sin sammanlagda kontobehållning i banken med ett belopp om högst 1 150 000 kr.",
+     "source": 5,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.74
+      "confidence": 0.86
      }
     },
     "rate_valid_from": {
-     "value": "2026-12-14",
-     "quote": "Fasträntekonto – aktuella räntor 2026-12-14",
-     "source": 4,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.89
-     }
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
     }
    },
    "rate_tiers": [],
@@ -1018,17 +976,17 @@
    "fields": {
     "product_type": {
      "value": "fasträntekonto",
-     "quote": "Fasträntekonto\n\nAktuell ränta\n\nRäntan beror på bindningstiden",
+     "quote": "Fasträntekonto – aktuella räntor 2026-12-16",
      "source": 4,
      "status": "osäkert",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.74
+      "verdict": "contradicts",
+      "confidence": 0.6
      }
     },
     "rate_percent": {
-     "value": 2.41,
-     "quote": "| 4 år | 2,41 % | 2,36 % |",
+     "value": 2.4,
+     "quote": "| 4 år | 2,40 % | 2,35 % |",
      "source": 4,
      "status": "belagt"
     },
@@ -1039,12 +997,12 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.58
+      "confidence": 0.44
      }
     },
     "binding_months": {
      "value": 48,
-     "quote": "| 4 år | 2,41 % | 2,36 % |",
+     "quote": "| 4 år | 2,40 % | 2,35 % |",
      "source": 4,
      "status": "belagt"
     },
@@ -1065,14 +1023,11 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Uttag före förfall mot avgift baserad på ränteskillnad mot marknadsränta",
-     "quote": "Om du tar ut pengar innan bindningstiden är slut tillkommer en avgift.",
+     "value": null,
+     "quote": "Avgiften baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
      "source": 4,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.94
-     }
+     "status": "citat hittades inte",
+     "claimed": "Uttag i förtid mot avgift baserad på skillnaden mot marknadsräntan."
     },
     "min_deposit_sek": {
      "value": 5000,
@@ -1103,13 +1058,13 @@
      "status": "okänt"
     },
     "eligibility": {
-     "value": "Öppnas via kontakt med banken",
+     "value": "Öppnas via kontor (kontakta banken)",
      "quote": "Kontakta oss för att öppna fasträntekonto",
      "source": 4,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.66
+      "verdict": "says_nothing",
+      "confidence": 0.53
      }
     },
     "requires_other_products": {
@@ -1125,13 +1080,13 @@
      "status": "okänt"
     },
     "interest_paid": {
-     "value": "vid bindningstidens slut (hela räntan betalas ut på slutförfallodagen)",
+     "value": "Vid bindningstidens slut",
      "quote": "Räntan på Fasträntekonto beräknas också utifrån att hela räntan betalas ut på slutförfallodagen.",
      "source": 4,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.98
+      "confidence": 0.97
      }
     },
     "guarantee_country": {
@@ -1146,23 +1101,19 @@
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "Du som kontohavare har rätt till ersättning för din sammanlagda kontobehållning i banken med ett belopp om högst 1 150 000 kr.",
-     "source": 1,
+     "quote": "Varje kontohavare har rätt till ersättning för sin sammanlagda kontobehållning i banken med ett belopp om högst 1 150 000 kr.",
+     "source": 5,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.58
+      "confidence": 0.85
      }
     },
     "rate_valid_from": {
-     "value": "2026-12-14",
-     "quote": "Fasträntekonto – aktuella räntor 2026-12-14",
-     "source": 4,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.72
-     }
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
     }
    },
    "rate_tiers": [],
@@ -1175,17 +1126,17 @@
    "fields": {
     "product_type": {
      "value": "fasträntekonto",
-     "quote": "Fasträntekonto\n\nAktuell ränta\n\nRäntan beror på bindningstiden",
+     "quote": "Fasträntekonto – aktuella räntor 2026-12-16",
      "source": 4,
      "status": "osäkert",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.66
+      "verdict": "contradicts",
+      "confidence": 0.6
      }
     },
     "rate_percent": {
-     "value": 2.44,
-     "quote": "| 5 år | 2,44 % | 2,36 % |",
+     "value": 2.43,
+     "quote": "| 5 år | 2,43 % | 2,35 % |",
      "source": 4,
      "status": "belagt"
     },
@@ -1196,12 +1147,12 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.6
+      "confidence": 0.52
      }
     },
     "binding_months": {
      "value": 60,
-     "quote": "| 5 år | 2,44 % | 2,36 % |",
+     "quote": "Bind pengarna från tre månader upp till fem år",
      "source": 4,
      "status": "belagt"
     },
@@ -1222,14 +1173,11 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Uttag före förfall mot avgift baserad på ränteskillnad mot marknadsränta",
-     "quote": "Om du tar ut pengar innan bindningstiden är slut tillkommer en avgift.",
+     "value": null,
+     "quote": "Avgiften baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
      "source": 4,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.96
-     }
+     "status": "citat hittades inte",
+     "claimed": "Uttag i förtid mot avgift baserad på skillnaden mot marknadsräntan."
     },
     "min_deposit_sek": {
      "value": 5000,
@@ -1260,13 +1208,13 @@
      "status": "okänt"
     },
     "eligibility": {
-     "value": "Öppnas via kontakt med banken",
+     "value": "Öppnas via kontor (kontakta banken)",
      "quote": "Kontakta oss för att öppna fasträntekonto",
      "source": 4,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.67
+      "verdict": "says_nothing",
+      "confidence": 0.62
      }
     },
     "requires_other_products": {
@@ -1282,13 +1230,13 @@
      "status": "okänt"
     },
     "interest_paid": {
-     "value": "vid bindningstidens slut (hela räntan betalas ut på slutförfallodagen)",
+     "value": "Vid bindningstidens slut",
      "quote": "Räntan på Fasträntekonto beräknas också utifrån att hela räntan betalas ut på slutförfallodagen.",
      "source": 4,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 1.0
+      "confidence": 0.97
      }
     },
     "guarantee_country": {
@@ -1303,23 +1251,19 @@
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "Du som kontohavare har rätt till ersättning för din sammanlagda kontobehållning i banken med ett belopp om högst 1 150 000 kr.",
-     "source": 1,
+     "quote": "Varje kontohavare har rätt till ersättning för sin sammanlagda kontobehållning i banken med ett belopp om högst 1 150 000 kr.",
+     "source": 5,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.66
+      "confidence": 0.86
      }
     },
     "rate_valid_from": {
-     "value": "2026-12-14",
-     "quote": "Fasträntekonto – aktuella räntor 2026-12-14",
-     "source": 4,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.58
-     }
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
     }
    },
    "rate_tiers": [],
@@ -1332,48 +1276,53 @@
    "fields": {
     "product_type": {
      "value": "rörligt sparkonto",
-     "quote": "Aktuell ränta Sparkonto Plus",
+     "quote": "Fria uttag med fördröjning på tre kalenderdagar, vilket ger extra skydd mot bedragare",
      "source": 3,
      "status": "osäkert",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.79
+      "verdict": "contradicts",
+      "confidence": 0.19
      }
     },
     "rate_percent": {
      "value": 1.0,
-     "quote": "Vid saldo upp till 100 000 kr\n\n1,00 %",
+     "quote": "Vid saldo upp till 100 000 kr 1,00 %",
      "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.49
+      "confidence": 0.98
      }
     },
     "rate_type": {
      "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "quote": "Vid saldo upp till 100 000 kr 1,00 %",
+     "source": 3,
+     "status": "stöds inte av källan",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.97
+     },
+     "claimed": "rörlig"
     },
     "binding_months": {
      "value": 0,
-     "quote": "Bindningstid\n\nIngen - fria uttag",
+     "quote": "Bindningstid Ingen - fria uttag",
      "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.86
+      "confidence": 0.94
      }
     },
     "withdrawals": {
      "value": "fria",
-     "quote": "Fria uttag med fördröjning på tre kalenderdagar, vilket ger extra skydd mot bedragare.",
+     "quote": "Du kan ta ut pengarna när du vill utan kostnad.",
      "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.86
+      "confidence": 0.24
      }
     },
     "free_withdrawals_per_year": {
@@ -1383,23 +1332,23 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Fria uttag med tre kalenderdagars fördröjning till eget konto; inga avgifter",
-     "quote": "Du kan ta ut pengarna när du vill utan kostnad.",
+     "value": "Fria uttag med tre kalenderdagars fördröjning till eget konto i banken.",
+     "quote": "När du gör en överföring i internetbanken eller appen tar det tre kalenderdagar innan överföringen genomförs.",
      "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.96
+      "confidence": 0.97
      }
     },
     "min_deposit_sek": {
      "value": 0,
-     "quote": "Minsta insättning\n\n0 kr",
+     "quote": "Minsta insättning 0 kr",
      "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.86
+      "confidence": 0.97
      }
     },
     "max_deposit_sek": {
@@ -1421,20 +1370,25 @@
      "status": "okänt"
     },
     "eligibility": {
-     "value": "Kan öppnas själv i internetbanken eller appen; ingen åldersgräns",
-     "quote": "Du kan enkelt öppna kontot själv i internetbanken eller appen.",
+     "value": "Öppnas själv i internetbanken eller appen; ingen åldersgräns",
+     "quote": "Ja, det finns ingen åldersgräns på kontot.",
      "source": 3,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.73
+      "verdict": "says_nothing",
+      "confidence": 0.22
      }
     },
     "requires_other_products": {
      "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "quote": "Eftersom det är ett sparkonto går det inte att koppla till exempel autogiro, Swish eller bankkort till kontot.",
+     "source": 3,
+     "status": "stöds inte av källan",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.91
+     },
+     "claimed": false
     },
     "intro_rate": {
      "value": null,
@@ -1460,12 +1414,12 @@
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "Du som kontohavare har rätt till ersättning för din sammanlagda kontobehållning i banken med ett belopp om högst 1 150 000 kr.",
-     "source": 1,
+     "quote": "Varje kontohavare har rätt till ersättning för sin sammanlagda kontobehållning i banken med ett belopp om högst 1 150 000 kr.",
+     "source": 5,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.82
+      "confidence": 0.96
      }
     },
     "rate_valid_from": {
@@ -1480,7 +1434,7 @@
      "min_sek": 0,
      "max_sek": 100000,
      "rate_percent": 1.0,
-     "quote": "Vid saldo upp till 100 000 kr\n\n1,00 %",
+     "quote": "Vid saldo upp till 100 000 kr 1,00 %",
      "source": 3,
      "status": "belagt"
     },
@@ -1488,7 +1442,7 @@
      "min_sek": 100000,
      "max_sek": 250000,
      "rate_percent": 1.5,
-     "quote": "Vid saldo mellan 100 000 - 250 000 kr\n\n1,50 %",
+     "quote": "Vid saldo mellan 100 000 - 250 000 kr 1,50 %",
      "source": 3,
      "status": "belagt"
     },
@@ -1496,7 +1450,7 @@
      "min_sek": 250000,
      "max_sek": null,
      "rate_percent": 1.5,
-     "quote": "Vid saldo över 250 000 kr\n\n1,50 %",
+     "quote": "Vid saldo över 250 000 kr 1,50 %",
      "source": 3,
      "status": "belagt"
     }
@@ -1510,38 +1464,42 @@
    "fields": {
     "product_type": {
      "value": "rörligt sparkonto",
-     "quote": "Aktuell ränta\n\n0,25 %",
+     "quote": "Aktuell ränta 0,25 %",
      "source": 2,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.52
+      "confidence": 0.66
      }
     },
     "rate_percent": {
      "value": 0.25,
-     "quote": "Ränta e-sparkonto\n\nAktuell ränta\n\n0,25 %",
+     "quote": "Aktuell ränta\n\n0,25 %",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.67
+      "confidence": 0.8
      }
     },
     "rate_type": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "rörlig",
+     "quote": "Aktuell ränta 0,25 %",
+     "source": 2,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.77
+     }
     },
     "binding_months": {
      "value": 0,
-     "quote": "Bindningstid\n\nIngen, fria uttag.",
+     "quote": "Bindningstid Ingen, fria uttag.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.88
+      "confidence": 0.96
      }
     },
     "withdrawals": {
@@ -1561,23 +1519,23 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Fria uttag; avslut av kontot sker via bankkontor",
+     "value": "Fria uttag. Avslut sker via bankkontor.",
      "quote": "Du behöver kontakta ett bankkontor för att avsluta ett e-sparkonto.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.96
+      "confidence": 0.64
      }
     },
     "min_deposit_sek": {
      "value": 0,
-     "quote": "Minsta insättning\n\n0 kr",
+     "quote": "Minsta insättning 0 kr",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.88
+      "confidence": 0.97
      }
     },
     "max_deposit_sek": {
@@ -1593,10 +1551,14 @@
      "status": "okänt"
     },
     "deposit_terms": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "Enkelt att sätta in eller ta ut pengar; månadssparande möjligt",
+     "quote": "Du kan enkelt skapa ett månadssparande till ditt konto.",
+     "source": 2,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.67
+     }
     },
     "eligibility": {
      "value": "Öppnas i internetbanken eller appen med säkerhetsdosa eller Mobilt BankID; max tre e-sparkonton",
@@ -1610,9 +1572,14 @@
     },
     "requires_other_products": {
      "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "quote": "Du kan inte koppla bank- och betalkort till ditt e-sparkonto.",
+     "source": 2,
+     "status": "stöds inte av källan",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.52
+     },
+     "claimed": false
     },
     "intro_rate": {
      "value": null,
@@ -1628,22 +1595,22 @@
     },
     "guarantee_country": {
      "value": "SE",
-     "quote": "Alla våra sparkonton omfattas av insättningsgarantin",
+     "quote": "Bankens konton omfattas av den statliga insättningsgarantin enligt beslut av Riksgälden.",
      "source": 1,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.31
+      "verdict": "says_nothing",
+      "confidence": 0.52
      }
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "Du som kontohavare har rätt till ersättning för din sammanlagda kontobehållning i banken med ett belopp om högst 1 150 000 kr.",
-     "source": 1,
+     "quote": "Varje kontohavare har rätt till ersättning för sin sammanlagda kontobehållning i banken med ett belopp om högst 1 150 000 kr.",
+     "source": 5,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.77
+      "confidence": 0.86
      }
     },
     "rate_valid_from": {
@@ -1668,7 +1635,7 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.61
+      "confidence": 0.64
      }
     },
     "rate_percent": {
@@ -1683,9 +1650,14 @@
     },
     "rate_type": {
      "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "quote": "Ränta beräknas dag för dag.",
+     "source": 7,
+     "status": "stöds inte av källan",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.94
+     },
+     "claimed": "rörlig"
     },
     "binding_months": {
      "value": 0,
@@ -1718,13 +1690,13 @@
      }
     },
     "withdrawal_terms": {
-     "value": "Fyra fria uttag per år; därefter 1,5 % av uttaget, minst 20 kr",
+     "value": "4 fria uttag per år; därefter 1,5 % av uttaget, minst 20 kr.",
      "quote": "Varje uttag därefter 1,5 % på uttaget belopp, dock minst 20 kronor.",
      "source": 7,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.96
+      "confidence": 0.98
      }
     },
     "min_deposit_sek": {
@@ -1750,19 +1722,23 @@
      "status": "okänt"
     },
     "deposit_terms": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "Regelbundet sparande via automatiska överföringar",
+     "quote": "Enkelt att spara regelbundet genom automatiska överföringar till ditt Förmånskonto",
+     "source": 7,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 1.0
+     }
     },
     "eligibility": {
-     "value": "Endast helkund",
+     "value": "Endast för helkunder",
      "quote": "För att öppna förmånskonto behöver du vara helkund.",
      "source": 7,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.92
+      "confidence": 1.0
      }
     },
     "requires_other_products": {
@@ -1790,19 +1766,18 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.55
+      "confidence": 0.46
      }
     },
     "guarantee_amount": {
-     "value": null,
-     "quote": "Du som kontohavare har rätt till ersättning för din sammanlagda kontobehållning i banken med ett belopp om högst 1 150 000 kr.",
-     "source": 1,
-     "status": "motsägs av källan",
+     "value": "1 050 000 kr",
+     "quote": "Du som kontohavare har rätt till ersättning för din sammanlagda kontobehållning i banken med ett belopp om högst 1 050 000 kr.",
+     "source": 7,
+     "status": "belagt",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.82
-     },
-     "claimed": "1 150 000 kr"
+      "verdict": "supports",
+      "confidence": 0.97
+     }
     },
     "rate_valid_from": {
      "value": null,
@@ -1816,7 +1791,7 @@
    "status": "verifierad"
   }
  ],
- "source_hash": "dce8de39f5727129",
- "changed_at": "2026-12-15T01:19:51+00:00",
+ "source_hash": "c34f2cbd8379c166",
+ "changed_at": "2026-12-17T01:21:17+00:00",
  "model": "claude-haiku-5-5"
 }

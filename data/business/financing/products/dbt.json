@@ -7,15 +7,15 @@
   "kind": "kreditmarknadsbolag",
   "legal_name": "NOBA Bank Group AB (publ)"
  },
- "checked_at": "2026-12-15T03:46:37+00:00",
- "discovered_at": "2026-11-26T03:50:58+00:00",
+ "checked_at": "2026-12-17T03:44:47+00:00",
+ "discovered_at": "2026-12-17T03:44:47+00:00",
  "sources": [
   {
-   "url": "https://www.dbt.se/foretagslan/aktiebolag",
-   "title": "Företagslån för aktiebolag - Flexibel finansiering till AB | DBT",
+   "url": "https://www.dbt.se/foretagslan",
+   "title": "Företagslån - låna pengar till företag | DBT",
    "kind": "html",
    "via": "http",
-   "chars": 4485
+   "chars": 2785
   },
   {
    "url": "https://www.dbt.se/foretagslan",
@@ -82,65 +82,61 @@
   }
  ],
  "status": "ok",
- "notes": "Företagslån 5–150 MSEK med upp till 7 års löptid och upp till 24 månaders amorteringsfrihet gäller även likviditetslån, förvärvslån, tillväxtlån och refinansiering (samma villkorstabell på DBT:s sidor). Upp till 80 % av köpeskillingen vid förvärv. Källan 'Från 4,5 %' är en räntemarginal ovanpå STIBOR, och slutlig ränta bestäms individuellt; ingen effektiv ränta publicerad. Källa 0 anger att Tillväxtlånet gäller 3–35 MSEK, vilket strider mot 5–150 MSEK på övriga sidor; ej upptaget separat. Företagskredit 3–10 MSEK nämns endast i ett dokument, utan villkor för löptid, ränta eller säkerhet. Nystartade företag verkar inte omfattas, men detta anges inte uttryckligen. Ansökan sker via kontakt med specialist.",
+ "notes": "Endast DBTs företagslån är extraherat; likviditetslån, tillväxtlån, förvärvslån, refinansiering och tillgångsbaserat lån är samma produkt med samma villkor på undersidor (volym 5–150 MSEK, upp till 7 års löptid, amorteringsfritt upp till 24 månader, belåning vid förvärv upp till 80 % av köpeskillingen). Räntemarginal 'från 4,5 %' anges som marginal över STIBOR i ett dokument, därför ingen rate_from_percent. Utbetalningstid anges inte. Antal månader i drift anges inte. Ingen effektiv ränta eller månadsavgift publiceras. Ränta, amortering och säkerheter sätts individuellt, kontakt krävs.",
  "products": [
   {
-   "name": "DBTs företagslån",
+   "name": "DBT Företagslån",
    "flags": [],
    "fields": {
     "product_type": {
      "value": "företagslån",
-     "quote": "Lånevolym från 5-150 miljoner kr",
+     "quote": "Företagslån – lån för företag utifrån ert behov",
      "source": 0,
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.38
+      "confidence": 0.37
      }
     },
     "min_amount_sek": {
      "value": null,
-     "quote": "Lånevolym från 5-150 miljoner kr",
-     "source": 0,
+     "quote": "5–150 miljoner kr",
+     "source": 2,
      "status": "talet finns inte i citatet",
      "claimed": 5000000
     },
     "max_amount_sek": {
      "value": null,
-     "quote": "Lånevolym från 5-150 miljoner kr",
-     "source": 0,
+     "quote": "5–150 miljoner kr",
+     "source": 2,
      "status": "talet finns inte i citatet",
      "claimed": 150000000
     },
     "term_min_months": {
      "value": 12,
-     "quote": "Löptid 1-7 år",
+     "quote": "1-7 år",
      "source": 2,
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.64
+      "confidence": 0.25
      }
     },
     "term_max_months": {
      "value": 84,
-     "quote": "Löptid upp till 7 år",
+     "quote": "Upp till 7 års löptid",
      "source": 0,
      "status": "osäkert",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.61
+      "verdict": "contradicts",
+      "confidence": 0.35
      }
     },
     "rate_from_percent": {
-     "value": 4.5,
-     "quote": "Från 4,5% + STIBOR",
-     "source": 2,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.07
-     }
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
     },
     "monthly_fee_percent": {
      "value": null,
@@ -155,25 +151,24 @@
      "status": "okänt"
     },
     "cost_terms": {
-     "value": "Räntemarginal från 4,5 % + STIBOR; ränta bestäms individuellt efter intern bedömning",
-     "quote": "Varje ansökan behandlas individuellt och den ränta som ett företag erhåller bestäms baserat på våra interna bedömningar",
+     "value": "Räntemarginal från 4,5 % + STIBOR; ränta sätts individuellt utifrån ekonomi, löptid och säkerheter",
+     "quote": "Från 4,5% + STIBOR",
+     "source": 2,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "contradicts",
+      "confidence": 0.22
+     }
+    },
+    "accepts_new_companies": {
+     "value": false,
+     "quote": "Företaget ska ha reviderat bokslut, löpande bokföring samt vara lönsamt eller visa en tydligt positiv utveckling.",
      "source": 0,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.4
+      "confidence": 0.18
      }
-    },
-    "accepts_new_companies": {
-     "value": null,
-     "quote": "Företaget ska ha reviderat bokslut, löpande bokföring samt vara lönsamt eller visa en tydligt positiv utveckling.",
-     "source": 1,
-     "status": "stöds inte av källan",
-     "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.76
-     },
-     "claimed": false
     },
     "min_months_in_business": {
      "value": null,
@@ -184,183 +179,54 @@
     "min_turnover_sek": {
      "value": null,
      "quote": "med en omsättning från 20 miljoner kronor",
-     "source": 1,
+     "source": 0,
      "status": "talet finns inte i citatet",
      "claimed": 20000000
     },
     "personal_guarantee": {
      "value": false,
      "quote": "Personlig borgen är inget generellt krav.",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.79
-     }
-    },
-    "collateral": {
-     "value": "Företagsinteckning som standard, normalt 1:1 mot skuld; aktiepant eller fastighetspant vid behov",
-     "quote": "Flexibelt med företagsinteckning som standard, normalt 1:1 mot skuld.",
-     "source": 2,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.67
-     }
-    },
-    "payout_speed": {
-     "value": "ca 5 arbetsdagar till kreditbeslut (utbetalningstid ej angiven)",
-     "quote": "Från att vi har mottagit er ansökan eller haft ett första möte tar det ca 5 arbetsdagar tills ni har ett kreditbeslut från oss.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.22
+      "confidence": 0.8
      }
+    },
+    "collateral": {
+     "value": "Företagsinteckning som standard; aktiepant, fastighetspant eller andra tillgångar vid behov",
+     "quote": "Flexibelt med företagsinteckning som standard",
+     "source": 3,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.62
+     }
+    },
+    "payout_speed": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
     },
     "company_forms": {
      "value": "aktiebolag",
      "quote": "DBT vänder sig till svenska aktiebolag inom en rad olika branscher",
-     "source": 1,
+     "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.61
+      "confidence": 0.52
      }
     },
     "requirements": {
-     "value": "Svenskt aktiebolag med omsättning från 20 MSEK, reviderat bokslut och löpande bokföring, lönsamt eller tydligt positiv trend",
+     "value": "Reviderat bokslut och löpande bokföring; lönsamt eller tydligt positiv utveckling; omsättning från 20 MSEK",
      "quote": "Företaget ska ha reviderat bokslut, löpande bokföring samt vara lönsamt eller visa en tydligt positiv utveckling.",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.16
-     }
-    }
-   },
-   "rate_tiers": [],
-   "pending_rate": null,
-   "status": "verifierad"
-  },
-  {
-   "name": "Företagskredit",
-   "flags": [],
-   "fields": {
-    "product_type": {
-     "value": "checkkredit/rörelsekredit",
-     "quote": "Företagskrediten är en fördelaktig finansiering för företag med löpande utgifter och kortsiktigt likviditetsbehov.",
      "source": 0,
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.58
-     }
-    },
-    "min_amount_sek": {
-     "value": null,
-     "quote": "Vi erbjuder företagskredit på 3–10 miljoner kronor.",
-     "source": 0,
-     "status": "talet finns inte i citatet",
-     "claimed": 3000000
-    },
-    "max_amount_sek": {
-     "value": null,
-     "quote": "Vi erbjuder företagskredit på 3–10 miljoner kronor.",
-     "source": 0,
-     "status": "talet finns inte i citatet",
-     "claimed": 10000000
-    },
-    "term_min_months": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "term_max_months": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "rate_from_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "monthly_fee_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "effective_rate_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "cost_terms": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "accepts_new_companies": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "min_months_in_business": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "min_turnover_sek": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "personal_guarantee": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "collateral": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "payout_speed": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "company_forms": {
-     "value": "aktiebolag",
-     "quote": "För att kunna göra en ansökan för företagslån hos oss på DBT Capital behöver du ha ett aktiebolag som är aktivt och registrerat i Sverige.",
-     "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.42
-     }
-    },
-    "requirements": {
-     "value": "Aktivt och registrerat aktiebolag i Sverige; registrerat bokslut hos Bolagsverket är positivt",
-     "quote": "Det är positivt om det finns ett bokslut registrerat hos Bolagsverket.",
-     "source": 0,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.26
+      "confidence": 0.4
      }
     }
    },
@@ -369,7 +235,7 @@
    "status": "verifierad"
   }
  ],
- "source_hash": "0ba5aa28af788fc2",
- "changed_at": "2026-11-21T03:53:05+00:00",
+ "source_hash": "fceab8c6bf42c5de",
+ "changed_at": "2026-12-17T03:44:47+00:00",
  "model": "claude-haiku-5-5"
 }

@@ -7,7 +7,7 @@
   "kind": "sparbank",
   "legal_name": "Sparbanken Sjuhärad AB (publ)"
  },
- "checked_at": "2026-12-15T01:17:22+00:00",
+ "checked_at": "2026-12-17T01:18:18+00:00",
  "discovered_at": "2026-11-24T01:21:12+00:00",
  "sources": [
   {
@@ -68,7 +68,7 @@
   }
  ],
  "status": "ok",
- "notes": "Källorna visar olika datum: fasträntetabellen är daterad 2026-12-14, övriga räntor 2026-11-25. e-sparkonto visar både 0,25 % (äldre värde, källa 3) och 0,50 % (2026-11-25); 0,50 % används. Trappans gräns är \"upp till 100.000 kronor\" respektive \"från 100.000 kronor\"; 100 000 kr i rate_percent anges därför till 1,00 %. Ränteutbetalningsfrekvens saknas för rörliga konton. Ej med: Privatkonto och Ungdomskonto (0 % ränta, transaktionskonton), ISK (uttryckligen exkluderat), samt skogskonton (uttryckligen exkluderade). Fasträntekontots ränta visas i tabell på källa 2; källa 1 anger endast \"Räntan beror på bindningstiden\". Kampanj- och insättningsvillkor för fasträntekonto saknas i källorna.",
+ "notes": "Fasträntekonto: en produkt per bindningstid (3 mån–5 år), räntor från tabellen daterad 2026-12-16 (källa 2). Övriga konton anges med ränta daterad 2026-11-25. e-sparkonto: källa 3 visar både 0,25 % (utan datum) och 0,50 % (2026-11-25); den daterade används. Sjuhäradskonto och 3dgr: räntan 1,00 % gäller från 100 000 kr; för 100 000 kr angavs rate_percent 1,00. Ej med: Privatkonto (0,00 %) och Ungdomskonto (0,00 %, daterat 2025-07-03) eftersom de är transaktionskonton, inte sparkonton; ISK samt skogskonton (Skogskonto, Skogslikvidkonto, Skogsskadekonto) är uteslutna enligt reglerna. Sidorna anger inte om räntan kräver andra produkter, ålder eller om räntan kapitaliseras för rörliga konton; dessa fält lämnas tomma. Garantibeloppet 1 150 000 kr hämtas från den generella insättningsgarantisidan (källa 6).",
  "products": [
   {
    "name": "Fasträntekonto 3 mån",
@@ -76,12 +76,12 @@
    "fields": {
     "product_type": {
      "value": "fasträntekonto",
-     "quote": "Fasträntekonto – aktuella räntor 2026-12-14",
+     "quote": "Bind pengarna från tre månader upp till fem år",
      "source": 2,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.1
+      "confidence": 0.34
      }
     },
     "rate_percent": {
@@ -97,7 +97,7 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.34
+      "confidence": 0.19
      }
     },
     "binding_months": {
@@ -123,13 +123,13 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Uttag i förtid ger avgift baserad på skillnaden mot marknadsräntan; ränteskillnadsersättning vid förtidsuttag.",
-     "quote": "Avgiften är baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
+     "value": "Förtida uttag ger avgift; ränteskillnadsersättning vid uttag före förfall.",
+     "quote": "Om pengarna tas ut före slutförfallodagen utgår en ränteskillnadsersättning som beräknas på den marknadsränta som gäller på avslutsdagen, fram till slutförfallodagen.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.85
+      "confidence": 0.96
      }
     },
     "min_deposit_sek": {
@@ -161,10 +161,14 @@
      "status": "okänt"
     },
     "eligibility": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "Privatpersoner; gemensamt konto kräver öppning via kontor",
+     "quote": "Om du vill att en annan person ska ha tillgång till kontot, det vill säga ha en medkontohavare, så behöver du öppna fasträntekontot via ett kontor.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.73
+     }
     },
     "requires_other_products": {
      "value": null,
@@ -179,43 +183,44 @@
      "status": "okänt"
     },
     "interest_paid": {
-     "value": "vid bindningstidens slut (hela räntan betalas ut på slutförfallodagen)",
+     "value": "Hela räntan betalas ut på slutförfallodagen",
      "quote": "Räntan på Fasträntekonto beräknas också utifrån att hela räntan betalas ut på slutförfallodagen.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.94
+      "confidence": 1.0
      }
     },
     "guarantee_country": {
-     "value": "SE",
-     "quote": "Sparbanken Sjuhärads inlåningskonton omfattas av den statliga insättningsgarantin.",
-     "source": 6,
-     "status": "belagt",
+     "value": null,
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av insättningsgarantin.",
+     "source": 2,
+     "status": "stöds inte av källan",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.42
-     }
+      "verdict": "says_nothing",
+      "confidence": 0.94
+     },
+     "claimed": "SE"
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "upp till 1.150.000 kronor per person och bank/institut",
+     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut.",
      "source": 6,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.79
+      "confidence": 0.74
      }
     },
     "rate_valid_from": {
-     "value": "2026-12-14",
-     "quote": "Fasträntekonto – aktuella räntor 2026-12-14",
+     "value": "2026-12-16",
+     "quote": "Fasträntekonto – aktuella räntor 2026-12-16",
      "source": 2,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.64
+      "verdict": "says_nothing",
+      "confidence": 0.31
      }
     }
    },
@@ -229,12 +234,12 @@
    "fields": {
     "product_type": {
      "value": "fasträntekonto",
-     "quote": "Fasträntekonto – aktuella räntor 2026-12-14",
+     "quote": "Bind pengarna från tre månader upp till fem år",
      "source": 2,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.25
+      "confidence": 0.4
      }
     },
     "rate_percent": {
@@ -250,7 +255,7 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.6
+      "confidence": 0.38
      }
     },
     "binding_months": {
@@ -276,13 +281,13 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Uttag i förtid ger avgift baserad på skillnaden mot marknadsräntan; ränteskillnadsersättning vid förtidsuttag.",
-     "quote": "Avgiften är baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
+     "value": "Förtida uttag ger avgift; ränteskillnadsersättning vid uttag före förfall.",
+     "quote": "Om pengarna tas ut före slutförfallodagen utgår en ränteskillnadsersättning som beräknas på den marknadsränta som gäller på avslutsdagen, fram till slutförfallodagen.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.85
+      "confidence": 0.96
      }
     },
     "min_deposit_sek": {
@@ -314,10 +319,14 @@
      "status": "okänt"
     },
     "eligibility": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "Privatpersoner; gemensamt konto kräver öppning via kontor",
+     "quote": "Om du vill att en annan person ska ha tillgång till kontot, det vill säga ha en medkontohavare, så behöver du öppna fasträntekontot via ett kontor.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.61
+     }
     },
     "requires_other_products": {
      "value": null,
@@ -332,43 +341,44 @@
      "status": "okänt"
     },
     "interest_paid": {
-     "value": "vid bindningstidens slut (hela räntan betalas ut på slutförfallodagen)",
+     "value": "Hela räntan betalas ut på slutförfallodagen",
      "quote": "Räntan på Fasträntekonto beräknas också utifrån att hela räntan betalas ut på slutförfallodagen.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.94
+      "confidence": 0.98
      }
     },
     "guarantee_country": {
-     "value": "SE",
-     "quote": "Sparbanken Sjuhärads inlåningskonton omfattas av den statliga insättningsgarantin.",
-     "source": 6,
-     "status": "belagt",
+     "value": null,
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av insättningsgarantin.",
+     "source": 2,
+     "status": "stöds inte av källan",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.38
-     }
+      "verdict": "says_nothing",
+      "confidence": 0.96
+     },
+     "claimed": "SE"
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "upp till 1.150.000 kronor per person och bank/institut",
+     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut.",
      "source": 6,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.8
+      "confidence": 0.72
      }
     },
     "rate_valid_from": {
-     "value": "2026-12-14",
-     "quote": "Fasträntekonto – aktuella räntor 2026-12-14",
+     "value": "2026-12-16",
+     "quote": "Fasträntekonto – aktuella räntor 2026-12-16",
      "source": 2,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.67
+      "verdict": "says_nothing",
+      "confidence": 0.35
      }
     }
    },
@@ -382,12 +392,12 @@
    "fields": {
     "product_type": {
      "value": "fasträntekonto",
-     "quote": "Fasträntekonto – aktuella räntor 2026-12-14",
+     "quote": "Bind pengarna från tre månader upp till fem år",
      "source": 2,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.22
+      "confidence": 0.38
      }
     },
     "rate_percent": {
@@ -403,7 +413,7 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.37
+      "confidence": 0.14
      }
     },
     "binding_months": {
@@ -429,13 +439,13 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Uttag i förtid ger avgift baserad på skillnaden mot marknadsräntan; ränteskillnadsersättning vid förtidsuttag.",
-     "quote": "Avgiften är baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
+     "value": "Förtida uttag ger avgift; ränteskillnadsersättning vid uttag före förfall.",
+     "quote": "Om pengarna tas ut före slutförfallodagen utgår en ränteskillnadsersättning som beräknas på den marknadsränta som gäller på avslutsdagen, fram till slutförfallodagen.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.89
+      "confidence": 0.96
      }
     },
     "min_deposit_sek": {
@@ -467,10 +477,14 @@
      "status": "okänt"
     },
     "eligibility": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "Privatpersoner; gemensamt konto kräver öppning via kontor",
+     "quote": "Om du vill att en annan person ska ha tillgång till kontot, det vill säga ha en medkontohavare, så behöver du öppna fasträntekontot via ett kontor.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.64
+     }
     },
     "requires_other_products": {
      "value": null,
@@ -485,43 +499,44 @@
      "status": "okänt"
     },
     "interest_paid": {
-     "value": "vid bindningstidens slut (hela räntan betalas ut på slutförfallodagen)",
+     "value": "Hela räntan betalas ut på slutförfallodagen",
      "quote": "Räntan på Fasträntekonto beräknas också utifrån att hela räntan betalas ut på slutförfallodagen.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.98
+      "confidence": 1.0
      }
     },
     "guarantee_country": {
-     "value": "SE",
-     "quote": "Sparbanken Sjuhärads inlåningskonton omfattas av den statliga insättningsgarantin.",
-     "source": 6,
-     "status": "belagt",
+     "value": null,
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av insättningsgarantin.",
+     "source": 2,
+     "status": "stöds inte av källan",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.3
-     }
+      "verdict": "says_nothing",
+      "confidence": 0.96
+     },
+     "claimed": "SE"
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "upp till 1.150.000 kronor per person och bank/institut",
+     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut.",
      "source": 6,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.86
+      "confidence": 0.74
      }
     },
     "rate_valid_from": {
-     "value": "2026-12-14",
-     "quote": "Fasträntekonto – aktuella räntor 2026-12-14",
+     "value": "2026-12-16",
+     "quote": "Fasträntekonto – aktuella räntor 2026-12-16",
      "source": 2,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.6
+      "verdict": "says_nothing",
+      "confidence": 0.28
      }
     }
    },
@@ -530,22 +545,22 @@
    "status": "verifierad"
   },
   {
-   "name": "Fasträntekonto 1,5 år",
+   "name": "Fasträntekonto 18 mån",
    "flags": [],
    "fields": {
     "product_type": {
      "value": "fasträntekonto",
-     "quote": "Fasträntekonto – aktuella räntor 2026-12-14",
+     "quote": "Bind pengarna från tre månader upp till fem år",
      "source": 2,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.19
+      "confidence": 0.48
      }
     },
     "rate_percent": {
-     "value": 2.31,
-     "quote": "1,5 år | 2,31 % | 2,33 %",
+     "value": 2.29,
+     "quote": "1,5 år | 2,29 % | 2,31 %",
      "source": 2,
      "status": "belagt"
     },
@@ -556,12 +571,12 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.38
+      "confidence": 0.1
      }
     },
     "binding_months": {
      "value": 18,
-     "quote": "1,5 år | 2,31 % | 2,33 %",
+     "quote": "1,5 år | 2,29 % | 2,31 %",
      "source": 2,
      "status": "belagt"
     },
@@ -572,7 +587,7 @@
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.92
+      "confidence": 0.86
      }
     },
     "free_withdrawals_per_year": {
@@ -582,13 +597,13 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Uttag i förtid ger avgift baserad på skillnaden mot marknadsräntan; ränteskillnadsersättning vid förtidsuttag.",
-     "quote": "Avgiften är baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
+     "value": "Förtida uttag ger avgift; ränteskillnadsersättning vid uttag före förfall.",
+     "quote": "Om pengarna tas ut före slutförfallodagen utgår en ränteskillnadsersättning som beräknas på den marknadsränta som gäller på avslutsdagen, fram till slutförfallodagen.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.86
+      "confidence": 0.92
      }
     },
     "min_deposit_sek": {
@@ -598,7 +613,7 @@
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.96
+      "confidence": 0.79
      }
     },
     "max_deposit_sek": {
@@ -620,10 +635,14 @@
      "status": "okänt"
     },
     "eligibility": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "Privatpersoner; gemensamt konto kräver öppning via kontor",
+     "quote": "Om du vill att en annan person ska ha tillgång till kontot, det vill säga ha en medkontohavare, så behöver du öppna fasträntekontot via ett kontor.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.43
+     }
     },
     "requires_other_products": {
      "value": null,
@@ -638,7 +657,7 @@
      "status": "okänt"
     },
     "interest_paid": {
-     "value": "vid bindningstidens slut (hela räntan betalas ut på slutförfallodagen)",
+     "value": "Hela räntan betalas ut på slutförfallodagen",
      "quote": "Räntan på Fasträntekonto beräknas också utifrån att hela räntan betalas ut på slutförfallodagen.",
      "source": 2,
      "status": "belagt",
@@ -648,33 +667,34 @@
      }
     },
     "guarantee_country": {
-     "value": "SE",
-     "quote": "Sparbanken Sjuhärads inlåningskonton omfattas av den statliga insättningsgarantin.",
-     "source": 6,
-     "status": "belagt",
+     "value": null,
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av insättningsgarantin.",
+     "source": 2,
+     "status": "stöds inte av källan",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.38
-     }
+      "verdict": "says_nothing",
+      "confidence": 0.96
+     },
+     "claimed": "SE"
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "upp till 1.150.000 kronor per person och bank/institut",
+     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut.",
      "source": 6,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.88
+      "confidence": 0.7
      }
     },
     "rate_valid_from": {
-     "value": "2026-12-14",
-     "quote": "Fasträntekonto – aktuella räntor 2026-12-14",
+     "value": "2026-12-16",
+     "quote": "Fasträntekonto – aktuella räntor 2026-12-16",
      "source": 2,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.6
+      "verdict": "says_nothing",
+      "confidence": 0.31
      }
     }
    },
@@ -688,17 +708,17 @@
    "fields": {
     "product_type": {
      "value": "fasträntekonto",
-     "quote": "Fasträntekonto – aktuella räntor 2026-12-14",
+     "quote": "Bind pengarna från tre månader upp till fem år",
      "source": 2,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.18
+      "confidence": 0.4
      }
     },
     "rate_percent": {
-     "value": 2.36,
-     "quote": "2 år | 2,36 % | 2,37 %",
+     "value": 2.34,
+     "quote": "2 år | 2,34 % | 2,35 %",
      "source": 2,
      "status": "belagt"
     },
@@ -709,12 +729,12 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.26
+      "confidence": 0.28
      }
     },
     "binding_months": {
      "value": 24,
-     "quote": "2 år | 2,36 % | 2,37 %",
+     "quote": "2 år | 2,34 % | 2,35 %",
      "source": 2,
      "status": "belagt"
     },
@@ -735,13 +755,13 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Uttag i förtid ger avgift baserad på skillnaden mot marknadsräntan; ränteskillnadsersättning vid förtidsuttag.",
-     "quote": "Avgiften är baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
+     "value": "Förtida uttag ger avgift; ränteskillnadsersättning vid uttag före förfall.",
+     "quote": "Om pengarna tas ut före slutförfallodagen utgår en ränteskillnadsersättning som beräknas på den marknadsränta som gäller på avslutsdagen, fram till slutförfallodagen.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.91
+      "confidence": 0.94
      }
     },
     "min_deposit_sek": {
@@ -773,10 +793,14 @@
      "status": "okänt"
     },
     "eligibility": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "Privatpersoner; gemensamt konto kräver öppning via kontor",
+     "quote": "Om du vill att en annan person ska ha tillgång till kontot, det vill säga ha en medkontohavare, så behöver du öppna fasträntekontot via ett kontor.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.58
+     }
     },
     "requires_other_products": {
      "value": null,
@@ -791,43 +815,44 @@
      "status": "okänt"
     },
     "interest_paid": {
-     "value": "vid bindningstidens slut (hela räntan betalas ut på slutförfallodagen)",
+     "value": "Hela räntan betalas ut på slutförfallodagen",
      "quote": "Räntan på Fasträntekonto beräknas också utifrån att hela räntan betalas ut på slutförfallodagen.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.97
+      "confidence": 1.0
      }
     },
     "guarantee_country": {
-     "value": "SE",
-     "quote": "Sparbanken Sjuhärads inlåningskonton omfattas av den statliga insättningsgarantin.",
-     "source": 6,
-     "status": "belagt",
+     "value": null,
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av insättningsgarantin.",
+     "source": 2,
+     "status": "stöds inte av källan",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.35
-     }
+      "verdict": "says_nothing",
+      "confidence": 0.96
+     },
+     "claimed": "SE"
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "upp till 1.150.000 kronor per person och bank/institut",
+     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut.",
      "source": 6,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.83
+      "confidence": 0.67
      }
     },
     "rate_valid_from": {
-     "value": "2026-12-14",
-     "quote": "Fasträntekonto – aktuella räntor 2026-12-14",
+     "value": "2026-12-16",
+     "quote": "Fasträntekonto – aktuella räntor 2026-12-16",
      "source": 2,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.68
+      "verdict": "says_nothing",
+      "confidence": 0.33
      }
     }
    },
@@ -841,17 +866,17 @@
    "fields": {
     "product_type": {
      "value": "fasträntekonto",
-     "quote": "Fasträntekonto – aktuella räntor 2026-12-14",
+     "quote": "Bind pengarna från tre månader upp till fem år",
      "source": 2,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.18
+      "confidence": 0.43
      }
     },
     "rate_percent": {
-     "value": 2.39,
-     "quote": "3 år | 2,39 % | 2,37 %",
+     "value": 2.37,
+     "quote": "3 år | 2,37 % | 2,35 %",
      "source": 2,
      "status": "belagt"
     },
@@ -862,12 +887,12 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.33
+      "confidence": 0.18
      }
     },
     "binding_months": {
      "value": 36,
-     "quote": "3 år | 2,39 % | 2,37 %",
+     "quote": "3 år | 2,37 % | 2,35 %",
      "source": 2,
      "status": "belagt"
     },
@@ -888,13 +913,13 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Uttag i förtid ger avgift baserad på skillnaden mot marknadsräntan; ränteskillnadsersättning vid förtidsuttag.",
-     "quote": "Avgiften är baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
+     "value": "Förtida uttag ger avgift; ränteskillnadsersättning vid uttag före förfall.",
+     "quote": "Om pengarna tas ut före slutförfallodagen utgår en ränteskillnadsersättning som beräknas på den marknadsränta som gäller på avslutsdagen, fram till slutförfallodagen.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.91
+      "confidence": 0.92
      }
     },
     "min_deposit_sek": {
@@ -926,10 +951,14 @@
      "status": "okänt"
     },
     "eligibility": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "Privatpersoner; gemensamt konto kräver öppning via kontor",
+     "quote": "Om du vill att en annan person ska ha tillgång till kontot, det vill säga ha en medkontohavare, så behöver du öppna fasträntekontot via ett kontor.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.67
+     }
     },
     "requires_other_products": {
      "value": null,
@@ -944,43 +973,44 @@
      "status": "okänt"
     },
     "interest_paid": {
-     "value": "vid bindningstidens slut (hela räntan betalas ut på slutförfallodagen)",
+     "value": "Hela räntan betalas ut på slutförfallodagen",
      "quote": "Räntan på Fasträntekonto beräknas också utifrån att hela räntan betalas ut på slutförfallodagen.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.98
+      "confidence": 1.0
      }
     },
     "guarantee_country": {
-     "value": "SE",
-     "quote": "Sparbanken Sjuhärads inlåningskonton omfattas av den statliga insättningsgarantin.",
-     "source": 6,
-     "status": "belagt",
+     "value": null,
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av insättningsgarantin.",
+     "source": 2,
+     "status": "stöds inte av källan",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.43
-     }
+      "verdict": "says_nothing",
+      "confidence": 0.94
+     },
+     "claimed": "SE"
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "upp till 1.150.000 kronor per person och bank/institut",
+     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut.",
      "source": 6,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.82
+      "confidence": 0.73
      }
     },
     "rate_valid_from": {
-     "value": "2026-12-14",
-     "quote": "Fasträntekonto – aktuella räntor 2026-12-14",
+     "value": "2026-12-16",
+     "quote": "Fasträntekonto – aktuella räntor 2026-12-16",
      "source": 2,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.62
+      "verdict": "says_nothing",
+      "confidence": 0.38
      }
     }
    },
@@ -994,17 +1024,17 @@
    "fields": {
     "product_type": {
      "value": "fasträntekonto",
-     "quote": "Fasträntekonto – aktuella räntor 2026-12-14",
+     "quote": "Bind pengarna från tre månader upp till fem år",
      "source": 2,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.24
+      "confidence": 0.3
      }
     },
     "rate_percent": {
-     "value": 2.41,
-     "quote": "4 år | 2,41 % | 2,36 %",
+     "value": 2.4,
+     "quote": "4 år | 2,40 % | 2,35 %",
      "source": 2,
      "status": "belagt"
     },
@@ -1015,12 +1045,12 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.4
+      "confidence": 0.22
      }
     },
     "binding_months": {
      "value": 48,
-     "quote": "4 år | 2,41 % | 2,36 %",
+     "quote": "4 år | 2,40 % | 2,35 %",
      "source": 2,
      "status": "belagt"
     },
@@ -1041,13 +1071,13 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Uttag i förtid ger avgift baserad på skillnaden mot marknadsräntan; ränteskillnadsersättning vid förtidsuttag.",
-     "quote": "Avgiften är baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
+     "value": "Förtida uttag ger avgift; ränteskillnadsersättning vid uttag före förfall.",
+     "quote": "Om pengarna tas ut före slutförfallodagen utgår en ränteskillnadsersättning som beräknas på den marknadsränta som gäller på avslutsdagen, fram till slutförfallodagen.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.86
+      "confidence": 0.94
      }
     },
     "min_deposit_sek": {
@@ -1079,10 +1109,14 @@
      "status": "okänt"
     },
     "eligibility": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "Privatpersoner; gemensamt konto kräver öppning via kontor",
+     "quote": "Om du vill att en annan person ska ha tillgång till kontot, det vill säga ha en medkontohavare, så behöver du öppna fasträntekontot via ett kontor.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.61
+     }
     },
     "requires_other_products": {
      "value": null,
@@ -1097,7 +1131,7 @@
      "status": "okänt"
     },
     "interest_paid": {
-     "value": "vid bindningstidens slut (hela räntan betalas ut på slutförfallodagen)",
+     "value": "Hela räntan betalas ut på slutförfallodagen",
      "quote": "Räntan på Fasträntekonto beräknas också utifrån att hela räntan betalas ut på slutförfallodagen.",
      "source": 2,
      "status": "belagt",
@@ -1107,33 +1141,34 @@
      }
     },
     "guarantee_country": {
-     "value": "SE",
-     "quote": "Sparbanken Sjuhärads inlåningskonton omfattas av den statliga insättningsgarantin.",
-     "source": 6,
-     "status": "belagt",
+     "value": null,
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av insättningsgarantin.",
+     "source": 2,
+     "status": "stöds inte av källan",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.33
-     }
+      "verdict": "says_nothing",
+      "confidence": 0.97
+     },
+     "claimed": "SE"
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "upp till 1.150.000 kronor per person och bank/institut",
+     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut.",
      "source": 6,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.83
+      "confidence": 0.67
      }
     },
     "rate_valid_from": {
-     "value": "2026-12-14",
-     "quote": "Fasträntekonto – aktuella räntor 2026-12-14",
+     "value": "2026-12-16",
+     "quote": "Fasträntekonto – aktuella räntor 2026-12-16",
      "source": 2,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.72
+      "verdict": "says_nothing",
+      "confidence": 0.33
      }
     }
    },
@@ -1147,17 +1182,17 @@
    "fields": {
     "product_type": {
      "value": "fasträntekonto",
-     "quote": "Fasträntekonto – aktuella räntor 2026-12-14",
+     "quote": "Bind pengarna från tre månader upp till fem år",
      "source": 2,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.14
+      "confidence": 0.37
      }
     },
     "rate_percent": {
-     "value": 2.44,
-     "quote": "5 år | 2,44 % | 2,36 %",
+     "value": 2.43,
+     "quote": "5 år | 2,43 % | 2,35 %",
      "source": 2,
      "status": "belagt"
     },
@@ -1168,12 +1203,12 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.25
+      "confidence": 0.3
      }
     },
     "binding_months": {
      "value": 60,
-     "quote": "5 år | 2,44 % | 2,36 %",
+     "quote": "5 år | 2,43 % | 2,35 %",
      "source": 2,
      "status": "belagt"
     },
@@ -1194,13 +1229,13 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Uttag i förtid ger avgift baserad på skillnaden mot marknadsräntan; ränteskillnadsersättning vid förtidsuttag.",
-     "quote": "Avgiften är baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
+     "value": "Förtida uttag ger avgift; ränteskillnadsersättning vid uttag före förfall.",
+     "quote": "Om pengarna tas ut före slutförfallodagen utgår en ränteskillnadsersättning som beräknas på den marknadsränta som gäller på avslutsdagen, fram till slutförfallodagen.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.91
+      "confidence": 0.96
      }
     },
     "min_deposit_sek": {
@@ -1232,10 +1267,14 @@
      "status": "okänt"
     },
     "eligibility": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "Privatpersoner; gemensamt konto kräver öppning via kontor",
+     "quote": "Om du vill att en annan person ska ha tillgång till kontot, det vill säga ha en medkontohavare, så behöver du öppna fasträntekontot via ett kontor.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.66
+     }
     },
     "requires_other_products": {
      "value": null,
@@ -1250,43 +1289,44 @@
      "status": "okänt"
     },
     "interest_paid": {
-     "value": "vid bindningstidens slut (hela räntan betalas ut på slutförfallodagen)",
+     "value": "Hela räntan betalas ut på slutförfallodagen",
      "quote": "Räntan på Fasträntekonto beräknas också utifrån att hela räntan betalas ut på slutförfallodagen.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.97
+      "confidence": 1.0
      }
     },
     "guarantee_country": {
-     "value": "SE",
-     "quote": "Sparbanken Sjuhärads inlåningskonton omfattas av den statliga insättningsgarantin.",
-     "source": 6,
-     "status": "belagt",
+     "value": null,
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av insättningsgarantin.",
+     "source": 2,
+     "status": "stöds inte av källan",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.42
-     }
+      "verdict": "says_nothing",
+      "confidence": 0.92
+     },
+     "claimed": "SE"
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "upp till 1.150.000 kronor per person och bank/institut",
+     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut.",
      "source": 6,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.82
+      "confidence": 0.7
      }
     },
     "rate_valid_from": {
-     "value": "2026-12-14",
-     "quote": "Fasträntekonto – aktuella räntor 2026-12-14",
+     "value": "2026-12-16",
+     "quote": "Fasträntekonto – aktuella räntor 2026-12-16",
      "source": 2,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.6
+      "verdict": "says_nothing",
+      "confidence": 0.24
      }
     }
    },
@@ -1305,7 +1345,7 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.66
+      "confidence": 0.72
      }
     },
     "rate_percent": {
@@ -1320,12 +1360,12 @@
     },
     "rate_type": {
      "value": null,
-     "quote": "Aktuell ränta\n\n0,50 % (2026-11-25)",
+     "quote": "Aktuell ränta",
      "source": 3,
      "status": "stöds inte av källan",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.92
+      "confidence": 0.91
      },
      "claimed": "rörlig"
     },
@@ -1356,13 +1396,13 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Fria uttag; pengarna finns tillgängliga när du behöver dem. Avslut sker via bankkontor.",
-     "quote": "Du behöver kontakta ett bankkontor för att avsluta ett e-sparkonto.",
+     "value": "Fria uttag; kontot kan inte kopplas till bank- eller betalkort.",
+     "quote": "Du kan inte koppla bank- och betalkort till ditt e-sparkonto.",
      "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.96
+      "confidence": 0.66
      }
     },
     "min_deposit_sek": {
@@ -1388,17 +1428,13 @@
      "status": "okänt"
     },
     "deposit_terms": {
-     "value": "Enkelt att sätta in eller ta ut pengar; månadssparande kan skapas till kontot.",
-     "quote": "Du kan enkelt skapa ett månadssparande till ditt konto.",
-     "source": 3,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.98
-     }
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
     },
     "eligibility": {
-     "value": "Öppnas i internetbank eller app med säkerhetsdosa eller Mobilt BankID; max tre e-sparkonton per person öppnas själv.",
+     "value": "Öppnas i internetbanken eller appen med säkerhetsdosa eller Mobilt BankID; max tre konton",
      "quote": "Du behöver vara inloggad med säkerhetsdosa eller Mobilt BankID.",
      "source": 3,
      "status": "belagt",
@@ -1426,23 +1462,24 @@
      "status": "okänt"
     },
     "guarantee_country": {
-     "value": "SE",
-     "quote": "Sparbanken Sjuhärads inlåningskonton omfattas av den statliga insättningsgarantin.",
-     "source": 6,
-     "status": "belagt",
+     "value": null,
+     "quote": "Kontot omfattas av insättningsgarantin",
+     "source": 3,
+     "status": "stöds inte av källan",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.28
-     }
+      "verdict": "says_nothing",
+      "confidence": 0.98
+     },
+     "claimed": "SE"
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "upp till 1.150.000 kronor per person och bank/institut",
+     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut.",
      "source": 6,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.67
+      "confidence": 0.58
      }
     },
     "rate_valid_from": {
@@ -1471,7 +1508,7 @@
      "status": "stöds inte av källan",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.85
+      "confidence": 0.86
      },
      "claimed": "rörligt sparkonto"
     },
@@ -1482,17 +1519,17 @@
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.43
+      "confidence": 0.22
      }
     },
     "rate_type": {
      "value": null,
-     "quote": "Aktuell ränta (från 100.000 kronor från första kronan)",
+     "quote": "Aktuell ränta (upp till 100.000 kronor)",
      "source": 5,
      "status": "stöds inte av källan",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.88
+      "confidence": 0.89
      },
      "claimed": "rörlig"
     },
@@ -1523,7 +1560,7 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Fria uttag; kontot kan inte kopplas till bankkort eller automatiska lånebetalningar.",
+     "value": "Fria uttag; kan inte kopplas till bankkort eller automatiska lånebetalningar.",
      "quote": "Eftersom kontot är ett sparkonto kan du inte ansluta till exempel bankkort och automatiska lånebetalningar till kontot.",
      "source": 5,
      "status": "belagt",
@@ -1555,23 +1592,23 @@
      "status": "okänt"
     },
     "deposit_terms": {
-     "value": "Spara regelbundet genom automatisk överföring till kontot.",
+     "value": "Insättning kostar 0 kr; automatisk överföring möjlig för månadssparande",
      "quote": "Spara regelbundet genom att lägga in automatisk överföring till kontot",
      "source": 5,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.52
+      "verdict": "says_nothing",
+      "confidence": 0.3
      }
     },
     "eligibility": {
-     "value": "Öppnas på bankkontor eller via Kundcenter Personlig service.",
+     "value": "Öppnas på bankkontor eller via Kundcenter Personlig service",
      "quote": "Du måste besöka ett av våra bankkontor eller ringa Kundcenter Personlig service för att öppna ett Sjuhäradskonto.",
      "source": 5,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.34
+      "confidence": 0.49
      }
     },
     "requires_other_products": {
@@ -1593,40 +1630,41 @@
      "status": "okänt"
     },
     "guarantee_country": {
-     "value": "SE",
-     "quote": "Sparbanken Sjuhärads inlåningskonton omfattas av den statliga insättningsgarantin.",
-     "source": 6,
-     "status": "belagt",
+     "value": null,
+     "quote": "Kontot omfattas av insättningsgarantin",
+     "source": 5,
+     "status": "stöds inte av källan",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.43
-     }
+      "verdict": "says_nothing",
+      "confidence": 0.83
+     },
+     "claimed": "SE"
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "upp till 1.150.000 kronor per person och bank/institut",
+     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut.",
      "source": 6,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.97
+      "confidence": 0.64
      }
     },
     "rate_valid_from": {
      "value": "2026-11-25",
-     "quote": "1,00 % (2026-11-25)",
+     "quote": "0,50 % (2026-11-25)",
      "source": 5,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.73
+      "confidence": 0.52
      }
     }
    },
    "rate_tiers": [
     {
      "min_sek": 0,
-     "max_sek": 99999,
+     "max_sek": 100000,
      "rate_percent": 0.5,
      "quote": "0,50 % (2026-11-25)",
      "source": 5,
@@ -1654,8 +1692,8 @@
      "source": 4,
      "status": "osäkert",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.28
+      "verdict": "says_nothing",
+      "confidence": 0.3
      }
     },
     "rate_percent": {
@@ -1675,7 +1713,7 @@
      "status": "stöds inte av källan",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.97
+      "confidence": 0.89
      },
      "claimed": "rörlig"
     },
@@ -1706,13 +1744,13 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Fria uttag med tre kalenderdagars fördröjning; överföringar endast till egna konton i banken.",
+     "value": "Fria uttag med tre kalenderdagars fördröjning; endast överföringar till egna konton i banken.",
      "quote": "Du kan bara göra överföringar från Sjuhäradskonto 3dgr till dina egna konton i banken.",
      "source": 4,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.94
+      "confidence": 0.97
      }
     },
     "min_deposit_sek": {
@@ -1744,13 +1782,13 @@
      "status": "okänt"
     },
     "eligibility": {
-     "value": "Öppnas själv i internetbank eller app; ingen åldersgräns.",
-     "quote": "Du kan enkelt öppna kontot själv i internetbanken eller appen.",
+     "value": "Öppnas själv i internetbanken eller appen; ingen åldersgräns",
+     "quote": "Ja, det finns ingen åldersgräns på kontot.",
      "source": 4,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.5
+      "confidence": 0.83
      }
     },
     "requires_other_products": {
@@ -1772,23 +1810,24 @@
      "status": "okänt"
     },
     "guarantee_country": {
-     "value": "SE",
-     "quote": "Sparbanken Sjuhärads inlåningskonton omfattas av den statliga insättningsgarantin.",
-     "source": 6,
-     "status": "belagt",
+     "value": null,
+     "quote": "Omfattas av insättningsgarantin",
+     "source": 4,
+     "status": "stöds inte av källan",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.35
-     }
+      "verdict": "says_nothing",
+      "confidence": 0.94
+     },
+     "claimed": "SE"
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "upp till 1.150.000 kronor per person och bank/institut",
+     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut.",
      "source": 6,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.55
+      "confidence": 0.61
      }
     },
     "rate_valid_from": {
@@ -1805,7 +1844,7 @@
    "rate_tiers": [
     {
      "min_sek": 0,
-     "max_sek": 99999,
+     "max_sek": 100000,
      "rate_percent": 0.5,
      "quote": "0,50 % (2026-11-25)",
      "source": 4,
@@ -1824,7 +1863,7 @@
    "status": "verifierad"
   }
  ],
- "source_hash": "e647c735a1763926",
- "changed_at": "2026-12-15T01:17:22+00:00",
+ "source_hash": "570bb9d135fdd991",
+ "changed_at": "2026-12-17T01:18:18+00:00",
  "model": "claude-haiku-5-5"
 }
