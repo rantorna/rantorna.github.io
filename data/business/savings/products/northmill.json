@@ -7,7 +7,7 @@
   "kind": "nischbank",
   "legal_name": "Northmill Bank AB"
  },
- "checked_at": "2026-12-15T03:35:34+00:00",
+ "checked_at": "2026-12-19T03:31:54+00:00",
  "discovered_at": "2026-11-21T03:33:25+00:00",
  "sources": [
   {
@@ -96,20 +96,20 @@
   }
  ],
  "status": "ok",
- "notes": "Källorna är motsägelsefulla på flera punkter: (1) Fasträntekonto-sidan (källa 0) anger \"Upp till 2,90 %\" i fast ränta men tabellen visar 3,35 % för 12 mån; tabellen har använts. (2) Fasträntesidan är en generell privatsida med växling Privat/Företag; räntorna anges inte uttryckligen för företag, men allmänna villkoren (källa 1) tillåter juridiska personer och kräver ett rörligt sparkonto först. (3) Produktvillkoren för sparkonto företag version 2024-06-01 (källa 2, max 5 000 000 kr) verkar vara ersatta av version 2026-11 (källa 8, max 10 000 000 kr), som använts. (4) Källa 8 anger \"Uppläggningsavgift 4 995 kronor per konto för kund som är förening\", vilket inte gäller för företag. (5) Ingen uppgift om uttagsregler vid förtida uttag för fasträntekonton i källorna, och inte heller bindningstidens räntekapitalisering. (6) Ingen uppgift om rörlig ränta för fasträntekonton är \"rate_valid_from\" eller om kampanjränta.",
+ "notes": "Källorna för fasträntekontona (dokument 0) är den allmänna privatsidan; ingen uppgift om att räntorna gäller företag, men de allmänna villkoren (dokument 1) gäller även juridiska personer. Räntan för fasträntekonton är därför osäker för företag/föreningar. Sparkonto företag: produktvillkoren version 2026-11 (dok 8) anger tak 10 000 000 kr; den äldre versionen 2024-06-01 (dok 2) anger 5 000 000 kr och används inte. Ränta 2 % från företagssidan (dok 3). Förening: uppläggningsavgift 4 995 kr per konto (dok 8). Produktvillkor för fasträntekonton med avgifter vid förtida uttag saknas i källorna. Insättningsgaranti gäller 1 050 000 kr per insättare enligt allmänna villkor.",
  "products": [
   {
-   "name": "Sparkonto företag (rörlig ränta)",
+   "name": "Sparkonto företag",
    "flags": [],
    "fields": {
     "product_type": {
      "value": "rörligt sparkonto",
-     "quote": "Rörlig ränta 2 %",
-     "source": 3,
+     "quote": "Produktvillkor för Sparkonto företag Version 2026-11 ... med rörlig ränta utan bindningstid",
+     "source": 8,
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.43
+      "confidence": 0.61
      }
     },
     "rate_percent": {
@@ -119,34 +119,37 @@
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.7
+      "confidence": 0.74
      }
     },
     "rate_type": {
      "value": "rörlig",
      "quote": "Ränta Rörlig, för vid var tid aktuell ränta se northmill.com/se.",
-     "source": 2,
+     "source": 8,
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.48
+      "confidence": 0.4
      }
     },
     "binding_months": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "saknar belägg",
-     "claimed": 0
+     "value": 0,
+     "quote": "med rörlig ränta utan bindningstid som en näringsidkare",
+     "source": 8,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "contradicts",
+      "confidence": 0.53
+     }
     },
     "withdrawals": {
      "value": "fria",
      "quote": "Antal uttag per år Obegränsat",
-     "source": 2,
+     "source": 8,
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.46
+      "confidence": 0.49
      }
     },
     "free_withdrawals_per_year": {
@@ -156,21 +159,24 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Obegränsat antal uttag, lägsta uttagsbelopp 1 krona. Inga avgifter för uttag. Uttag online kräver BankID.",
-     "quote": "Avgifter uttag Inga",
+     "value": "Obegränsade uttag och insättningar; 4 995 kr per tillfälle vid fysiskt besök på kontor",
+     "quote": "Övriga avgifter 4 995 kronor per tillfälle vid fysiskt besök på bankens kontor.",
      "source": 8,
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.48
+      "confidence": 0.53
      }
     },
     "min_deposit_sek": {
-     "value": null,
+     "value": 1,
      "quote": "Lägsta insättningsbelopp 1 krona",
-     "source": 2,
-     "status": "talet finns inte i citatet",
-     "claimed": 0
+     "source": 8,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "contradicts",
+      "confidence": 0.49
+     }
     },
     "max_deposit_sek": {
      "value": 10000000,
@@ -179,7 +185,7 @@
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.33
+      "confidence": 0.38
      }
     },
     "monthly_deposit_cap_sek": {
@@ -189,31 +195,30 @@
      "status": "okänt"
     },
     "deposit_terms": {
-     "value": "Obegränsat antal insättningar, lägsta insättningsbelopp 1 krona, inga avgifter för insättningar.",
+     "value": "Obegränsat antal insättningar, lägsta insättning 1 krona",
      "quote": "Antal insättningar per år Obegränsat",
-     "source": 2,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.43
-     }
-    },
-    "eligibility": {
-     "value": "Företag (näringsidkare) som har ett sparkonto i banken; uppläggningsavgift gäller för förening.",
-     "quote": "Dessa produktvillkor gäller för sparkonto företag i Northmill Bank AB",
      "source": 8,
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.55
+      "confidence": 0.5
+     }
+    },
+    "eligibility": {
+     "value": "Näringsidkare med sparkonto hos Northmill; förening omfattas enligt avgiftsraden",
+     "quote": "med rörlig ränta utan bindningstid som en näringsidkare (“kunden”) har i banken",
+     "source": 8,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "contradicts",
+      "confidence": 0.68
      }
     },
     "requires_other_products": {
      "value": null,
      "quote": null,
      "source": null,
-     "status": "saknar belägg",
-     "claimed": false
+     "status": "okänt"
     },
     "intro_rate": {
      "value": null,
@@ -222,33 +227,33 @@
      "status": "okänt"
     },
     "interest_paid": {
-     "value": "Kapitaliseras den 31 december varje år och vid avslutande av sparkontot",
+     "value": "Kapitaliseras årsvis 31 december och vid avslutande av kontot",
      "quote": "Upplupen ränta kapitaliseras den 31 december varje år och vid avslutande av sparkontot.",
-     "source": 2,
+     "source": 8,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.31
+      "confidence": 0.26
      }
     },
     "guarantee_country": {
      "value": "SE",
-     "quote": "Sparkonton i Northmill omfattas av statlig insättningsgaranti enligt beslut av Riksgälden.",
-     "source": 1,
+     "quote": "Ja, enligt beslut av Riksgälden.",
+     "source": 8,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.2
+      "confidence": 0.1
      }
     },
     "guarantee_amount": {
-     "value": "1 050 000 kronor",
-     "quote": "Garantin ersätter högst 1 050 000 kronor av det tillgodohavande som kunden har på sparkonton i Northmill oavsett antalet konton.",
+     "value": "1 050 000 kr",
+     "quote": "Garantin ersätter högst 1 050 000 kronor",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.3
+      "confidence": 0.31
      }
     },
     "rate_valid_from": {
@@ -260,7 +265,7 @@
    },
    "rate_tiers": [],
    "pending_rate": null,
-   "status": "delvis verifierad"
+   "status": "verifierad"
   },
   {
    "name": "Fasträntekonto 3 mån",
@@ -268,33 +273,33 @@
    "fields": {
     "product_type": {
      "value": "fasträntekonto",
-     "quote": "3 månader med fast årsränta",
+     "quote": "3 månader med fast årsränta 3,20 %",
      "source": 0,
-     "status": "osäkert",
+     "status": "belagt",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.34
+      "verdict": "supports",
+      "confidence": 0.76
      }
     },
     "rate_percent": {
-     "value": 2.95,
-     "quote": "3 månader med fast årsränta\n2,95 %",
+     "value": 3.2,
+     "quote": "3 månader med fast årsränta 3,20 %",
      "source": 0,
      "status": "belagt"
     },
     "rate_type": {
      "value": "fast",
-     "quote": "Du får fast ränta under bindningstiden",
+     "quote": "3 månader med fast årsränta 3,20 %",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.94
+      "confidence": 1.0
      }
     },
     "binding_months": {
      "value": 3,
-     "quote": "3 månader med fast årsränta",
+     "quote": "Bestäm hur länge du vill spara med fast ränta, 3- 24 månader.",
      "source": 0,
      "status": "belagt"
     },
@@ -311,10 +316,14 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "Utbetalning endast till rörligt sparkonto hos Northmill vid bindningstidens slut eller förtida uttag",
+     "quote": "Northmill överför vid bindningstidens utgång eller vid förtida uttag hela tillgodohavandet",
+     "source": 1,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.94
+     }
     },
     "min_deposit_sek": {
      "value": 5000,
@@ -339,23 +348,23 @@
      "status": "okänt"
     },
     "deposit_terms": {
-     "value": "Insättningar endast genom överföring från ett rörligt sparkonto hos Northmill.",
+     "value": "Insättning endast genom överföring från befintligt rörligt sparkonto hos Northmill",
      "quote": "Insättningar på sparkonton med fast ränta under en bindningstid kan endast göras genom överföring från ett av kunden hos Northmill innehaft sparkonto med rörlig ränta utan bindningstid.",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.89
+      "confidence": 0.94
      }
     },
     "eligibility": {
-     "value": "Fysisk eller juridisk person (konsument eller näringsidkare) som har ett rörligt sparkonto hos Northmill.",
-     "quote": "sparkonton som en fysisk eller juridisk person, i egenskap av konsument eller näringsidkare",
+     "value": "Kräver befintligt rörligt sparkonto hos Northmill",
+     "quote": "För att öppna ett sparkonto med fast ränta under en bindningstid krävs att kunden innehar ett sparkonto med rörlig ränta utan bindningstid hos Northmill.",
      "source": 1,
-     "status": "osäkert",
+     "status": "belagt",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.25
+      "verdict": "supports",
+      "confidence": 0.91
      }
     },
     "requires_other_products": {
@@ -382,22 +391,22 @@
     },
     "guarantee_country": {
      "value": "SE",
-     "quote": "Sparkonton i Northmill omfattas av statlig insättningsgaranti enligt beslut av Riksgälden.",
+     "quote": "Samtliga typer av sparkonton i Northmill omfattas av statlig insättningsgaranti enligt beslut av Riksgälden.",
      "source": 1,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.33
+      "verdict": "says_nothing",
+      "confidence": 0.26
      }
     },
     "guarantee_amount": {
-     "value": "1 050 000 kronor",
-     "quote": "Garantin ersätter högst 1 050 000 kronor av det tillgodohavande som kunden har på sparkonton i Northmill oavsett antalet konton.",
+     "value": "1 050 000 kr",
+     "quote": "Garantin ersätter högst 1 050 000 kronor",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.8
+      "confidence": 0.89
      }
     },
     "rate_valid_from": {
@@ -417,33 +426,33 @@
    "fields": {
     "product_type": {
      "value": "fasträntekonto",
-     "quote": "6 månader med fast årsränta",
+     "quote": "6 månader med fast årsränta 3,16 %",
      "source": 0,
-     "status": "osäkert",
+     "status": "belagt",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.28
+      "verdict": "supports",
+      "confidence": 0.82
      }
     },
     "rate_percent": {
-     "value": 3.1,
-     "quote": "6 månader med fast årsränta\n3,10 %",
+     "value": 3.16,
+     "quote": "6 månader med fast årsränta 3,16 %",
      "source": 0,
      "status": "belagt"
     },
     "rate_type": {
      "value": "fast",
-     "quote": "Du får fast ränta under bindningstiden",
+     "quote": "6 månader med fast årsränta 3,16 %",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.92
+      "confidence": 1.0
      }
     },
     "binding_months": {
      "value": 6,
-     "quote": "6 månader med fast årsränta",
+     "quote": "6 månader med fast årsränta 3,16 %",
      "source": 0,
      "status": "belagt"
     },
@@ -460,10 +469,14 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "Utbetalning endast till rörligt sparkonto hos Northmill vid bindningstidens slut eller förtida uttag",
+     "quote": "Northmill överför vid bindningstidens utgång eller vid förtida uttag hela tillgodohavandet",
+     "source": 1,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.94
+     }
     },
     "min_deposit_sek": {
      "value": 5000,
@@ -488,23 +501,23 @@
      "status": "okänt"
     },
     "deposit_terms": {
-     "value": "Insättningar endast genom överföring från ett rörligt sparkonto hos Northmill.",
+     "value": "Insättning endast genom överföring från befintligt rörligt sparkonto hos Northmill",
      "quote": "Insättningar på sparkonton med fast ränta under en bindningstid kan endast göras genom överföring från ett av kunden hos Northmill innehaft sparkonto med rörlig ränta utan bindningstid.",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.94
+      "confidence": 0.97
      }
     },
     "eligibility": {
-     "value": "Fysisk eller juridisk person (konsument eller näringsidkare) som har ett rörligt sparkonto hos Northmill.",
-     "quote": "sparkonton som en fysisk eller juridisk person, i egenskap av konsument eller näringsidkare",
+     "value": "Kräver befintligt rörligt sparkonto hos Northmill",
+     "quote": "För att öppna ett sparkonto med fast ränta under en bindningstid krävs att kunden innehar ett sparkonto med rörlig ränta utan bindningstid hos Northmill.",
      "source": 1,
-     "status": "osäkert",
+     "status": "belagt",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.18
+      "verdict": "supports",
+      "confidence": 0.91
      }
     },
     "requires_other_products": {
@@ -531,22 +544,22 @@
     },
     "guarantee_country": {
      "value": "SE",
-     "quote": "Sparkonton i Northmill omfattas av statlig insättningsgaranti enligt beslut av Riksgälden.",
+     "quote": "Samtliga typer av sparkonton i Northmill omfattas av statlig insättningsgaranti enligt beslut av Riksgälden.",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.3
+      "confidence": 0.26
      }
     },
     "guarantee_amount": {
-     "value": "1 050 000 kronor",
-     "quote": "Garantin ersätter högst 1 050 000 kronor av det tillgodohavande som kunden har på sparkonton i Northmill oavsett antalet konton.",
+     "value": "1 050 000 kr",
+     "quote": "Garantin ersätter högst 1 050 000 kronor",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.8
+      "confidence": 0.89
      }
     },
     "rate_valid_from": {
@@ -566,33 +579,33 @@
    "fields": {
     "product_type": {
      "value": "fasträntekonto",
-     "quote": "12 månader med fast årsränta",
+     "quote": "12 månader med fast årsränta 3,40 %",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.94
+      "confidence": 0.85
      }
     },
     "rate_percent": {
-     "value": 3.35,
-     "quote": "12 månader med fast årsränta\n3,35 %",
+     "value": 3.4,
+     "quote": "12 månader med fast årsränta 3,40 %",
      "source": 0,
      "status": "belagt"
     },
     "rate_type": {
      "value": "fast",
-     "quote": "Du får fast ränta under bindningstiden",
+     "quote": "12 månader med fast årsränta 3,40 %",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.97
+      "confidence": 1.0
      }
     },
     "binding_months": {
      "value": 12,
-     "quote": "12 månader med fast årsränta",
+     "quote": "12 månader med fast årsränta 3,40 %",
      "source": 0,
      "status": "belagt"
     },
@@ -609,10 +622,14 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "Utbetalning endast till rörligt sparkonto hos Northmill vid bindningstidens slut eller förtida uttag",
+     "quote": "Northmill överför vid bindningstidens utgång eller vid förtida uttag hela tillgodohavandet",
+     "source": 1,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.96
+     }
     },
     "min_deposit_sek": {
      "value": 5000,
@@ -637,23 +654,23 @@
      "status": "okänt"
     },
     "deposit_terms": {
-     "value": "Insättningar endast genom överföring från ett rörligt sparkonto hos Northmill.",
+     "value": "Insättning endast genom överföring från befintligt rörligt sparkonto hos Northmill",
      "quote": "Insättningar på sparkonton med fast ränta under en bindningstid kan endast göras genom överföring från ett av kunden hos Northmill innehaft sparkonto med rörlig ränta utan bindningstid.",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.92
+      "confidence": 0.98
      }
     },
     "eligibility": {
-     "value": "Fysisk eller juridisk person (konsument eller näringsidkare) som har ett rörligt sparkonto hos Northmill.",
-     "quote": "sparkonton som en fysisk eller juridisk person, i egenskap av konsument eller näringsidkare",
+     "value": "Kräver befintligt rörligt sparkonto hos Northmill",
+     "quote": "För att öppna ett sparkonto med fast ränta under en bindningstid krävs att kunden innehar ett sparkonto med rörlig ränta utan bindningstid hos Northmill.",
      "source": 1,
-     "status": "osäkert",
+     "status": "belagt",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.2
+      "verdict": "supports",
+      "confidence": 0.94
      }
     },
     "requires_other_products": {
@@ -680,22 +697,22 @@
     },
     "guarantee_country": {
      "value": "SE",
-     "quote": "Sparkonton i Northmill omfattas av statlig insättningsgaranti enligt beslut av Riksgälden.",
+     "quote": "Samtliga typer av sparkonton i Northmill omfattas av statlig insättningsgaranti enligt beslut av Riksgälden.",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.33
+      "confidence": 0.34
      }
     },
     "guarantee_amount": {
-     "value": "1 050 000 kronor",
-     "quote": "Garantin ersätter högst 1 050 000 kronor av det tillgodohavande som kunden har på sparkonton i Northmill oavsett antalet konton.",
+     "value": "1 050 000 kr",
+     "quote": "Garantin ersätter högst 1 050 000 kronor",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.83
+      "confidence": 0.91
      }
     },
     "rate_valid_from": {
@@ -715,33 +732,33 @@
    "fields": {
     "product_type": {
      "value": "fasträntekonto",
-     "quote": "24 månader med fast årsränta",
+     "quote": "24 månader med fast årsränta 3,30 %",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.66
+      "confidence": 0.77
      }
     },
     "rate_percent": {
      "value": 3.3,
-     "quote": "24 månader med fast årsränta\n3,30 %",
+     "quote": "24 månader med fast årsränta 3,30 %",
      "source": 0,
      "status": "belagt"
     },
     "rate_type": {
      "value": "fast",
-     "quote": "Du får fast ränta under bindningstiden",
+     "quote": "24 månader med fast årsränta 3,30 %",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.97
+      "confidence": 1.0
      }
     },
     "binding_months": {
      "value": 24,
-     "quote": "24 månader med fast årsränta",
+     "quote": "24 månader med fast årsränta 3,30 %",
      "source": 0,
      "status": "belagt"
     },
@@ -758,10 +775,14 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "Utbetalning endast till rörligt sparkonto hos Northmill vid bindningstidens slut eller förtida uttag",
+     "quote": "Northmill överför vid bindningstidens utgång eller vid förtida uttag hela tillgodohavandet",
+     "source": 1,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.96
+     }
     },
     "min_deposit_sek": {
      "value": 5000,
@@ -786,23 +807,23 @@
      "status": "okänt"
     },
     "deposit_terms": {
-     "value": "Insättningar endast genom överföring från ett rörligt sparkonto hos Northmill.",
+     "value": "Insättning endast genom överföring från befintligt rörligt sparkonto hos Northmill",
      "quote": "Insättningar på sparkonton med fast ränta under en bindningstid kan endast göras genom överföring från ett av kunden hos Northmill innehaft sparkonto med rörlig ränta utan bindningstid.",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.92
+      "confidence": 0.98
      }
     },
     "eligibility": {
-     "value": "Fysisk eller juridisk person (konsument eller näringsidkare) som har ett rörligt sparkonto hos Northmill.",
-     "quote": "sparkonton som en fysisk eller juridisk person, i egenskap av konsument eller näringsidkare",
+     "value": "Kräver befintligt rörligt sparkonto hos Northmill",
+     "quote": "För att öppna ett sparkonto med fast ränta under en bindningstid krävs att kunden innehar ett sparkonto med rörlig ränta utan bindningstid hos Northmill.",
      "source": 1,
-     "status": "osäkert",
+     "status": "belagt",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.16
+      "verdict": "supports",
+      "confidence": 0.96
      }
     },
     "requires_other_products": {
@@ -829,22 +850,22 @@
     },
     "guarantee_country": {
      "value": "SE",
-     "quote": "Sparkonton i Northmill omfattas av statlig insättningsgaranti enligt beslut av Riksgälden.",
+     "quote": "Samtliga typer av sparkonton i Northmill omfattas av statlig insättningsgaranti enligt beslut av Riksgälden.",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.28
+      "confidence": 0.3
      }
     },
     "guarantee_amount": {
-     "value": "1 050 000 kronor",
-     "quote": "Garantin ersätter högst 1 050 000 kronor av det tillgodohavande som kunden har på sparkonton i Northmill oavsett antalet konton.",
+     "value": "1 050 000 kr",
+     "quote": "Garantin ersätter högst 1 050 000 kronor",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.79
+      "confidence": 0.91
      }
     },
     "rate_valid_from": {
@@ -859,7 +880,7 @@
    "status": "delvis verifierad"
   }
  ],
- "source_hash": "c85b678c196cb0af",
- "changed_at": "2026-12-01T03:26:04+00:00",
+ "source_hash": "baab0290fe928e9d",
+ "changed_at": "2026-12-19T03:31:54+00:00",
  "model": "claude-haiku-5-5"
 }
