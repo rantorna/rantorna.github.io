@@ -7,7 +7,7 @@
   "kind": "plattform",
   "legal_name": "Avanza Bank AB"
  },
- "checked_at": "2026-12-19T03:01:48+00:00",
+ "checked_at": "2026-12-22T03:02:50+00:00",
  "discovered_at": "2026-12-17T02:53:35+00:00",
  "sources": [
   {
@@ -22,14 +22,14 @@
    "title": "Bolån+ | Flytta ditt bolån - Avanza",
    "kind": "html",
    "via": "browser",
-   "chars": 16534
+   "chars": 16253
   },
   {
    "url": "https://www.avanza.se/bolan/rantor.html",
    "title": "Se alla räntor - Avanza",
    "kind": "html",
    "via": "browser",
-   "chars": 13230
+   "chars": 13257
   },
   {
    "url": "https://www.avanza.se/bolan/bolan/ranta-och-amortering.html",
@@ -82,38 +82,41 @@
   }
  ],
  "status": "ok",
- "notes": "Avanza är kreditförmedlare; räntorna gäller Bolån+ via två kreditgivare: Stabelo (6 bindningstider, 4 år saknas i tabellen) och Landshypotek (6 bindningstider). Produkterna i listan är ordnade Stabelo först, sedan Landshypotek, per bindningstid; kreditgivaren framgår av eligibility/citat, inte av namnet. Snitträntor (faktiska utlåningsräntor per månad) saknas i dokumenten, så de är null. Räntorna i tabellen (\"Aktuella räntor för dig\") är listräntor, ej tier-prissatta. Grönt bolån (−0,10 procentenheter) gäller endast Stabelo-produkterna, och i dokumenten finns också en mindre tydlig ”10 punkter”-formulering som motsägs av ”0,10 procentenheter”; jag har använt 0,10. Effektiv ränta angavs endast för 3 mån i exempelberäkningarna. Listräntorna är angivna per 2026-12-19. Inloggning krävs för att se förmånsnivå; räntan för Bolån+ är densamma för alla kunder enligt bankens text.",
+ "notes": "Avanza är kreditförmedlare; räntorna gäller Bolån+ via Stabelo (kreditgivare) och Landshypotek (kreditgivare), därför en produkt per kreditgivare och bindningstid. Inga snitträntor (avg_rate) publicerade på sidorna, så de är null. Stabelo saknar 4 år och Landshypotek saknar 10 år i tabellen, och de är utelämnade. Grönt bolån ger 0,10 procentenheter rabatt endast på Stabelo-räntorna; listräntan i fältet är utan rabatt. Ingen tabell per belåningsgrad finns; räntan beror enligt Avanza på belåningsgrad och bostadstyp. Effektiv ränta angiven endast för 3 mån i räkneexemplen. Räntan gäller \"Årsränta per 2026-12-22\" enligt källan. Hypotekspris/rörlig ränta för Landshypotek och Stabelo gäller även fritidshus enligt Landshypoteks villkor (fastighetstyp 220, 213, 223 eller 120), vilket framgår av eligibility.",
  "products": [
   {
-   "name": "3 mån",
+   "name": "3 mån – Stabelo",
    "flags": [],
    "fields": {
     "loan_category": {
      "value": "vanligt bolån",
-     "quote": "Du kan belåna bostadsrätter och villor i Sverige.",
-     "source": 1,
+     "quote": "Alla som vill låna upp till 90% av marknadsvärdet på sin permanenta bostad har möjlighet att ansöka om Bolån+ Stabelo.",
+     "source": 0,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.67
+      "confidence": 0.6
      }
     },
     "binding_months": {
      "value": 3,
-     "quote": "| Bolån+ | 3 mån | 1 år | 2 år | 3 år | 4 år | 5 år | 10 år | |",
-     "source": 1,
-     "status": "belagt"
+     "quote": "| Stabelo | 2,90% | 3,18% | 3,57% | 3,68% | — | 3,95% | 4,15% | Ansök om bolån |",
+     "source": 2,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.5
+     }
     },
     "rate_percent": {
-     "value": null,
+     "value": 2.9,
      "quote": "| Stabelo | 2,90% | 3,18% | 3,57% | 3,68% | — | 3,95% | 4,15% | Ansök om bolån |",
-     "source": 1,
-     "status": "motsägs av källan",
+     "source": 2,
+     "status": "belagt",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.89
-     },
-     "claimed": 2.9
+      "verdict": "supports",
+      "confidence": 0.5
+     }
     },
     "avg_rate_percent": {
      "value": null,
@@ -128,88 +131,427 @@
      "status": "okänt"
     },
     "effective_rate_percent": {
-     "value": 2.94,
-     "quote": "Med en räntebindningstid på 3 månader och en ränta på 2,90% för ett lån på 2 000 000 kr med 30 år rak amortering om 5 556 kr/mån (effektiv ränta 2,94%)",
-     "source": 1,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.53
-     }
+     "value": null,
+     "quote": "med en ränta på 2,90% för ett lån på 2 000 000 kr med 30 år rak amortering om 5 556 kr/mån (effektiv ränta 2,94%)",
+     "source": 2,
+     "status": "citat hittades inte",
+     "claimed": 2.94
     },
     "rate_valid_from": {
-     "value": "2026-12-19",
-     "quote": "Årsränta per 2026-12-19.",
-     "source": 1,
+     "value": "2026-12-22",
+     "quote": "Årsränta per 2026-12-22.",
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.35
+      "confidence": 0.8
      }
     },
     "ltv_pricing": {
-     "value": "Räntan beror på belåningsgrad och bostadstyp (ingen tabell angiven).",
+     "value": "Räntan beror enligt Avanza på belåningsgrad och bostadstyp; ingen pristabell per belåningsgrad publicerad.",
      "quote": "Hos oss slipper du förhandla om räntan, utan den beror på din belåningsgrad och vilken bostadstyp du har.",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.33
+      "confidence": 0.68
      }
     },
     "discounts": {
-     "value": "Grönt bolån: 0,10 procentenheter rabatt för bostad med energiklass A eller B (Stabelo).",
-     "quote": "Därför får du som har en bostad med energiklass A eller B 0,10 procentenheter rabatt på den redan låga räntan på Bolån+ Stabelo.",
+     "value": "0,10 procentenheter för bostad med energiklass A eller B (Grönt bolån)",
+     "quote": "0,10 procentenheter rabatt på den redan låga räntan på Bolån+ Stabelo.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.58
+      "confidence": 0.98
      }
     },
     "requires_other_products": {
      "value": true,
-     "quote": "För att ansöka behöver du vara kund hos oss på Avanza",
+     "quote": "För att ansöka behöver du vara kund hos oss på Avanza, men det är självklart gratis att bli kund och tar bara några minuter.",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.4
+      "confidence": 0.16
      }
     },
     "max_ltv_percent": {
      "value": 90,
-     "quote": "Alla som vill låna upp till 90% av marknadsvärdet på sin permanenta bostad har möjlighet att ansöka om Bolån+ Stabelo.",
-     "source": 0,
+     "quote": "Hos Stabelo kan du ansöka om att låna upp till 90% av marknadsvärdet när du köper en ny bostad.",
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.34
+      "confidence": 0.92
      }
     },
     "eligibility": {
-     "value": "Bostadsrätter och villor i Sverige; minst 500 000 kr; kund hos Avanza.",
+     "value": "Bostadsrätt eller villa i Sverige; lånebelopp 500 000–20 miljoner kr; kund hos Avanza",
      "quote": "Du kan belåna bostadsrätter och villor i Sverige. Minsta lånebelopp är 500 000 kronor och högsta är 20 miljoner.",
-     "source": 1,
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.85
+      "confidence": 0.97
      }
     }
    },
    "rate_tiers": [],
    "pending_rate": null,
-   "status": "ej verifierad"
+   "status": "verifierad"
   },
   {
-   "name": "1 år",
+   "name": "1 år – Stabelo",
    "flags": [],
    "fields": {
     "loan_category": {
      "value": "vanligt bolån",
-     "quote": "Du kan belåna bostadsrätter och villor i Sverige.",
+     "quote": "Alla som vill låna upp till 90% av marknadsvärdet på sin permanenta bostad har möjlighet att ansöka om Bolån+ Stabelo.",
+     "source": 0,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.58
+     }
+    },
+    "binding_months": {
+     "value": null,
+     "quote": "| Stabelo | 2,90% | 3,18% | 3,57% | 3,68% | — | 3,95% | 4,15% | Ansök om bolån |",
+     "source": 2,
+     "status": "talet finns inte i citatet",
+     "claimed": 12
+    },
+    "rate_percent": {
+     "value": 3.18,
+     "quote": "| Stabelo | 2,90% | 3,18% | 3,57% | 3,68% | — | 3,95% | 4,15% | Ansök om bolån |",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.2
+     }
+    },
+    "avg_rate_percent": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "avg_rate_month": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "effective_rate_percent": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "rate_valid_from": {
+     "value": "2026-12-22",
+     "quote": "Årsränta per 2026-12-22.",
+     "source": 2,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.24
+     }
+    },
+    "ltv_pricing": {
+     "value": "Räntan beror enligt Avanza på belåningsgrad och bostadstyp; ingen pristabell per belåningsgrad publicerad.",
+     "quote": "Hos oss slipper du förhandla om räntan, utan den beror på din belåningsgrad och vilken bostadstyp du har.",
      "source": 1,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.6
+     }
+    },
+    "discounts": {
+     "value": "0,10 procentenheter för bostad med energiklass A eller B (Grönt bolån)",
+     "quote": "0,10 procentenheter rabatt på den redan låga räntan på Bolån+ Stabelo.",
+     "source": 0,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 1.0
+     }
+    },
+    "requires_other_products": {
+     "value": true,
+     "quote": "För att ansöka behöver du vara kund hos oss på Avanza, men det är självklart gratis att bli kund och tar bara några minuter.",
+     "source": 1,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "contradicts",
+      "confidence": 0.1
+     }
+    },
+    "max_ltv_percent": {
+     "value": 90,
+     "quote": "Hos Stabelo kan du ansöka om att låna upp till 90% av marknadsvärdet när du köper en ny bostad.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.89
+     }
+    },
+    "eligibility": {
+     "value": "Bostadsrätt eller villa i Sverige; lånebelopp 500 000–20 miljoner kr; kund hos Avanza",
+     "quote": "Du kan belåna bostadsrätter och villor i Sverige. Minsta lånebelopp är 500 000 kronor och högsta är 20 miljoner.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.97
+     }
+    }
+   },
+   "rate_tiers": [],
+   "pending_rate": null,
+   "status": "delvis verifierad"
+  },
+  {
+   "name": "2 år – Stabelo",
+   "flags": [],
+   "fields": {
+    "loan_category": {
+     "value": "vanligt bolån",
+     "quote": "Alla som vill låna upp till 90% av marknadsvärdet på sin permanenta bostad har möjlighet att ansöka om Bolån+ Stabelo.",
+     "source": 0,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.55
+     }
+    },
+    "binding_months": {
+     "value": null,
+     "quote": "| Stabelo | 2,90% | 3,18% | 3,57% | 3,68% | — | 3,95% | 4,15% | Ansök om bolån |",
+     "source": 2,
+     "status": "talet finns inte i citatet",
+     "claimed": 24
+    },
+    "rate_percent": {
+     "value": 3.57,
+     "quote": "| Stabelo | 2,90% | 3,18% | 3,57% | 3,68% | — | 3,95% | 4,15% | Ansök om bolån |",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.25
+     }
+    },
+    "avg_rate_percent": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "avg_rate_month": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "effective_rate_percent": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "rate_valid_from": {
+     "value": "2026-12-22",
+     "quote": "Årsränta per 2026-12-22.",
+     "source": 2,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.2
+     }
+    },
+    "ltv_pricing": {
+     "value": "Räntan beror enligt Avanza på belåningsgrad och bostadstyp; ingen pristabell per belåningsgrad publicerad.",
+     "quote": "Hos oss slipper du förhandla om räntan, utan den beror på din belåningsgrad och vilken bostadstyp du har.",
+     "source": 1,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.55
+     }
+    },
+    "discounts": {
+     "value": "0,10 procentenheter för bostad med energiklass A eller B (Grönt bolån)",
+     "quote": "0,10 procentenheter rabatt på den redan låga räntan på Bolån+ Stabelo.",
+     "source": 0,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.98
+     }
+    },
+    "requires_other_products": {
+     "value": true,
+     "quote": "För att ansöka behöver du vara kund hos oss på Avanza, men det är självklart gratis att bli kund och tar bara några minuter.",
+     "source": 1,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "contradicts",
+      "confidence": 0.1
+     }
+    },
+    "max_ltv_percent": {
+     "value": 90,
+     "quote": "Hos Stabelo kan du ansöka om att låna upp till 90% av marknadsvärdet när du köper en ny bostad.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.89
+     }
+    },
+    "eligibility": {
+     "value": "Bostadsrätt eller villa i Sverige; lånebelopp 500 000–20 miljoner kr; kund hos Avanza",
+     "quote": "Du kan belåna bostadsrätter och villor i Sverige. Minsta lånebelopp är 500 000 kronor och högsta är 20 miljoner.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.98
+     }
+    }
+   },
+   "rate_tiers": [],
+   "pending_rate": null,
+   "status": "delvis verifierad"
+  },
+  {
+   "name": "3 år – Stabelo",
+   "flags": [],
+   "fields": {
+    "loan_category": {
+     "value": "vanligt bolån",
+     "quote": "Alla som vill låna upp till 90% av marknadsvärdet på sin permanenta bostad har möjlighet att ansöka om Bolån+ Stabelo.",
+     "source": 0,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.5
+     }
+    },
+    "binding_months": {
+     "value": null,
+     "quote": "| Stabelo | 2,90% | 3,18% | 3,57% | 3,68% | — | 3,95% | 4,15% | Ansök om bolån |",
+     "source": 2,
+     "status": "talet finns inte i citatet",
+     "claimed": 36
+    },
+    "rate_percent": {
+     "value": 3.68,
+     "quote": "| Stabelo | 2,90% | 3,18% | 3,57% | 3,68% | — | 3,95% | 4,15% | Ansök om bolån |",
+     "source": 2,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "contradicts",
+      "confidence": 0.31
+     }
+    },
+    "avg_rate_percent": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "avg_rate_month": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "effective_rate_percent": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "rate_valid_from": {
+     "value": "2026-12-22",
+     "quote": "Årsränta per 2026-12-22.",
+     "source": 2,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.3
+     }
+    },
+    "ltv_pricing": {
+     "value": "Räntan beror enligt Avanza på belåningsgrad och bostadstyp; ingen pristabell per belåningsgrad publicerad.",
+     "quote": "Hos oss slipper du förhandla om räntan, utan den beror på din belåningsgrad och vilken bostadstyp du har.",
+     "source": 1,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.67
+     }
+    },
+    "discounts": {
+     "value": "0,10 procentenheter för bostad med energiklass A eller B (Grönt bolån)",
+     "quote": "0,10 procentenheter rabatt på den redan låga räntan på Bolån+ Stabelo.",
+     "source": 0,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.98
+     }
+    },
+    "requires_other_products": {
+     "value": true,
+     "quote": "För att ansöka behöver du vara kund hos oss på Avanza, men det är självklart gratis att bli kund och tar bara några minuter.",
+     "source": 1,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.1
+     }
+    },
+    "max_ltv_percent": {
+     "value": 90,
+     "quote": "Hos Stabelo kan du ansöka om att låna upp till 90% av marknadsvärdet när du köper en ny bostad.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.89
+     }
+    },
+    "eligibility": {
+     "value": "Bostadsrätt eller villa i Sverige; lånebelopp 500 000–20 miljoner kr; kund hos Avanza",
+     "quote": "Du kan belåna bostadsrätter och villor i Sverige. Minsta lånebelopp är 500 000 kronor och högsta är 20 miljoner.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.98
+     }
+    }
+   },
+   "rate_tiers": [],
+   "pending_rate": null,
+   "status": "delvis verifierad"
+  },
+  {
+   "name": "5 år – Stabelo",
+   "flags": [],
+   "fields": {
+    "loan_category": {
+     "value": "vanligt bolån",
+     "quote": "Alla som vill låna upp till 90% av marknadsvärdet på sin permanenta bostad har möjlighet att ansöka om Bolån+ Stabelo.",
+     "source": 0,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
@@ -217,19 +559,20 @@
      }
     },
     "binding_months": {
-     "value": 12,
-     "quote": "| Bolån+ | 3 mån | 1 år | 2 år | 3 år | 4 år | 5 år | 10 år | |",
-     "source": 1,
-     "status": "belagt"
+     "value": null,
+     "quote": "| Stabelo | 2,90% | 3,18% | 3,57% | 3,68% | — | 3,95% | 4,15% | Ansök om bolån |",
+     "source": 2,
+     "status": "talet finns inte i citatet",
+     "claimed": 60
     },
     "rate_percent": {
-     "value": 3.18,
+     "value": 3.95,
      "quote": "| Stabelo | 2,90% | 3,18% | 3,57% | 3,68% | — | 3,95% | 4,15% | Ansök om bolån |",
-     "source": 1,
+     "source": 2,
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.31
+      "confidence": 0.11
      }
     },
     "avg_rate_percent": {
@@ -251,530 +594,216 @@
      "status": "okänt"
     },
     "rate_valid_from": {
+     "value": "2026-12-22",
+     "quote": "Årsränta per 2026-12-22.",
+     "source": 2,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.42
+     }
+    },
+    "ltv_pricing": {
+     "value": "Räntan beror enligt Avanza på belåningsgrad och bostadstyp; ingen pristabell per belåningsgrad publicerad.",
+     "quote": "Hos oss slipper du förhandla om räntan, utan den beror på din belåningsgrad och vilken bostadstyp du har.",
+     "source": 1,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.64
+     }
+    },
+    "discounts": {
+     "value": "0,10 procentenheter för bostad med energiklass A eller B (Grönt bolån)",
+     "quote": "0,10 procentenheter rabatt på den redan låga räntan på Bolån+ Stabelo.",
+     "source": 0,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.98
+     }
+    },
+    "requires_other_products": {
+     "value": true,
+     "quote": "För att ansöka behöver du vara kund hos oss på Avanza, men det är självklart gratis att bli kund och tar bara några minuter.",
+     "source": 1,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "contradicts",
+      "confidence": 0.11
+     }
+    },
+    "max_ltv_percent": {
+     "value": 90,
+     "quote": "Hos Stabelo kan du ansöka om att låna upp till 90% av marknadsvärdet när du köper en ny bostad.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.89
+     }
+    },
+    "eligibility": {
+     "value": "Bostadsrätt eller villa i Sverige; lånebelopp 500 000–20 miljoner kr; kund hos Avanza",
+     "quote": "Du kan belåna bostadsrätter och villor i Sverige. Minsta lånebelopp är 500 000 kronor och högsta är 20 miljoner.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.98
+     }
+    }
+   },
+   "rate_tiers": [],
+   "pending_rate": null,
+   "status": "delvis verifierad"
+  },
+  {
+   "name": "10 år – Stabelo",
+   "flags": [],
+   "fields": {
+    "loan_category": {
+     "value": "vanligt bolån",
+     "quote": "Alla som vill låna upp till 90% av marknadsvärdet på sin permanenta bostad har möjlighet att ansöka om Bolån+ Stabelo.",
+     "source": 0,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.56
+     }
+    },
+    "binding_months": {
+     "value": null,
+     "quote": "| Stabelo | 2,90% | 3,18% | 3,57% | 3,68% | — | 3,95% | 4,15% | Ansök om bolån |",
+     "source": 2,
+     "status": "talet finns inte i citatet",
+     "claimed": 120
+    },
+    "rate_percent": {
+     "value": 4.15,
+     "quote": "| Stabelo | 2,90% | 3,18% | 3,57% | 3,68% | — | 3,95% | 4,15% | Ansök om bolån |",
+     "source": 2,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "contradicts",
+      "confidence": 0.14
+     }
+    },
+    "avg_rate_percent": {
      "value": null,
      "quote": null,
      "source": null,
      "status": "okänt"
     },
+    "avg_rate_month": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "effective_rate_percent": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "rate_valid_from": {
+     "value": "2026-12-22",
+     "quote": "Årsränta per 2026-12-22.",
+     "source": 2,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.35
+     }
+    },
     "ltv_pricing": {
-     "value": "Räntan beror på belåningsgrad och bostadstyp (ingen tabell angiven).",
+     "value": "Räntan beror enligt Avanza på belåningsgrad och bostadstyp; ingen pristabell per belåningsgrad publicerad.",
      "quote": "Hos oss slipper du förhandla om räntan, utan den beror på din belåningsgrad och vilken bostadstyp du har.",
      "source": 1,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.58
+     }
+    },
+    "discounts": {
+     "value": "0,10 procentenheter för bostad med energiklass A eller B (Grönt bolån)",
+     "quote": "0,10 procentenheter rabatt på den redan låga räntan på Bolån+ Stabelo.",
+     "source": 0,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.97
+     }
+    },
+    "requires_other_products": {
+     "value": true,
+     "quote": "För att ansöka behöver du vara kund hos oss på Avanza, men det är självklart gratis att bli kund och tar bara några minuter.",
+     "source": 1,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.1
+     }
+    },
+    "max_ltv_percent": {
+     "value": 90,
+     "quote": "Hos Stabelo kan du ansöka om att låna upp till 90% av marknadsvärdet när du köper en ny bostad.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.89
+     }
+    },
+    "eligibility": {
+     "value": "Bostadsrätt eller villa i Sverige; lånebelopp 500 000–20 miljoner kr; kund hos Avanza",
+     "quote": "Du kan belåna bostadsrätter och villor i Sverige. Minsta lånebelopp är 500 000 kronor och högsta är 20 miljoner.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.97
+     }
+    }
+   },
+   "rate_tiers": [],
+   "pending_rate": null,
+   "status": "delvis verifierad"
+  },
+  {
+   "name": "3 mån – Landshypotek",
+   "flags": [],
+   "fields": {
+    "loan_category": {
+     "value": "vanligt bolån",
+     "quote": "Hos Landshypotek kan du ansöka om att låna upp till 85% av marknadsvärdet när du köper en ny bostad som är en villa, radhus, bostadsrätt eller fritidshus i Sverige.",
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
       "confidence": 0.2
      }
     },
-    "discounts": {
-     "value": "Grönt bolån: 0,10 procentenheter rabatt för bostad med energiklass A eller B (Stabelo).",
-     "quote": "Därför får du som har en bostad med energiklass A eller B 0,10 procentenheter rabatt på den redan låga räntan på Bolån+ Stabelo.",
-     "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.89
-     }
-    },
-    "requires_other_products": {
-     "value": true,
-     "quote": "För att ansöka behöver du vara kund hos oss på Avanza",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.35
-     }
-    },
-    "max_ltv_percent": {
-     "value": 90,
-     "quote": "Alla som vill låna upp till 90% av marknadsvärdet på sin permanenta bostad har möjlighet att ansöka om Bolån+ Stabelo.",
-     "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.4
-     }
-    },
-    "eligibility": {
-     "value": "Bostadsrätter och villor i Sverige; minst 500 000 kr; kund hos Avanza.",
-     "quote": "Du kan belåna bostadsrätter och villor i Sverige. Minsta lånebelopp är 500 000 kronor och högsta är 20 miljoner.",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.92
-     }
-    }
-   },
-   "rate_tiers": [],
-   "pending_rate": null,
-   "status": "verifierad"
-  },
-  {
-   "name": "2 år",
-   "flags": [],
-   "fields": {
-    "loan_category": {
-     "value": "vanligt bolån",
-     "quote": "Du kan belåna bostadsrätter och villor i Sverige.",
-     "source": 1,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.7
-     }
-    },
-    "binding_months": {
-     "value": 24,
-     "quote": "| Bolån+ | 3 mån | 1 år | 2 år | 3 år | 4 år | 5 år | 10 år | |",
-     "source": 1,
-     "status": "belagt"
-    },
-    "rate_percent": {
-     "value": 3.57,
-     "quote": "| Stabelo | 2,90% | 3,18% | 3,57% | 3,68% | — | 3,95% | 4,15% | Ansök om bolån |",
-     "source": 1,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.16
-     }
-    },
-    "avg_rate_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "avg_rate_month": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "effective_rate_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "rate_valid_from": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "ltv_pricing": {
-     "value": "Räntan beror på belåningsgrad och bostadstyp (ingen tabell angiven).",
-     "quote": "Hos oss slipper du förhandla om räntan, utan den beror på din belåningsgrad och vilken bostadstyp du har.",
-     "source": 1,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.11
-     }
-    },
-    "discounts": {
-     "value": "Grönt bolån: 0,10 procentenheter rabatt för bostad med energiklass A eller B (Stabelo).",
-     "quote": "Därför får du som har en bostad med energiklass A eller B 0,10 procentenheter rabatt på den redan låga räntan på Bolån+ Stabelo.",
-     "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.85
-     }
-    },
-    "requires_other_products": {
-     "value": true,
-     "quote": "För att ansöka behöver du vara kund hos oss på Avanza",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.31
-     }
-    },
-    "max_ltv_percent": {
-     "value": 90,
-     "quote": "Alla som vill låna upp till 90% av marknadsvärdet på sin permanenta bostad har möjlighet att ansöka om Bolån+ Stabelo.",
-     "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.33
-     }
-    },
-    "eligibility": {
-     "value": "Bostadsrätter och villor i Sverige; minst 500 000 kr; kund hos Avanza.",
-     "quote": "Du kan belåna bostadsrätter och villor i Sverige. Minsta lånebelopp är 500 000 kronor och högsta är 20 miljoner.",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.91
-     }
-    }
-   },
-   "rate_tiers": [],
-   "pending_rate": null,
-   "status": "verifierad"
-  },
-  {
-   "name": "3 år",
-   "flags": [],
-   "fields": {
-    "loan_category": {
-     "value": "vanligt bolån",
-     "quote": "Du kan belåna bostadsrätter och villor i Sverige.",
-     "source": 1,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.66
-     }
-    },
-    "binding_months": {
-     "value": 36,
-     "quote": "| Bolån+ | 3 mån | 1 år | 2 år | 3 år | 4 år | 5 år | 10 år | |",
-     "source": 1,
-     "status": "belagt"
-    },
-    "rate_percent": {
-     "value": 3.68,
-     "quote": "| Stabelo | 2,90% | 3,18% | 3,57% | 3,68% | — | 3,95% | 4,15% | Ansök om bolån |",
-     "source": 1,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.14
-     }
-    },
-    "avg_rate_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "avg_rate_month": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "effective_rate_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "rate_valid_from": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "ltv_pricing": {
-     "value": "Räntan beror på belåningsgrad och bostadstyp (ingen tabell angiven).",
-     "quote": "Hos oss slipper du förhandla om räntan, utan den beror på din belåningsgrad och vilken bostadstyp du har.",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.14
-     }
-    },
-    "discounts": {
-     "value": "Grönt bolån: 0,10 procentenheter rabatt för bostad med energiklass A eller B (Stabelo).",
-     "quote": "Därför får du som har en bostad med energiklass A eller B 0,10 procentenheter rabatt på den redan låga räntan på Bolån+ Stabelo.",
-     "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.83
-     }
-    },
-    "requires_other_products": {
-     "value": true,
-     "quote": "För att ansöka behöver du vara kund hos oss på Avanza",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.25
-     }
-    },
-    "max_ltv_percent": {
-     "value": 90,
-     "quote": "Alla som vill låna upp till 90% av marknadsvärdet på sin permanenta bostad har möjlighet att ansöka om Bolån+ Stabelo.",
-     "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.44
-     }
-    },
-    "eligibility": {
-     "value": "Bostadsrätter och villor i Sverige; minst 500 000 kr; kund hos Avanza.",
-     "quote": "Du kan belåna bostadsrätter och villor i Sverige. Minsta lånebelopp är 500 000 kronor och högsta är 20 miljoner.",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.91
-     }
-    }
-   },
-   "rate_tiers": [],
-   "pending_rate": null,
-   "status": "verifierad"
-  },
-  {
-   "name": "5 år",
-   "flags": [],
-   "fields": {
-    "loan_category": {
-     "value": "vanligt bolån",
-     "quote": "Du kan belåna bostadsrätter och villor i Sverige.",
-     "source": 1,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.7
-     }
-    },
-    "binding_months": {
-     "value": 60,
-     "quote": "| Bolån+ | 3 mån | 1 år | 2 år | 3 år | 4 år | 5 år | 10 år | |",
-     "source": 1,
-     "status": "belagt"
-    },
-    "rate_percent": {
-     "value": 3.95,
-     "quote": "| Stabelo | 2,90% | 3,18% | 3,57% | 3,68% | — | 3,95% | 4,15% | Ansök om bolån |",
-     "source": 1,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.28
-     }
-    },
-    "avg_rate_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "avg_rate_month": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "effective_rate_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "rate_valid_from": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "ltv_pricing": {
-     "value": "Räntan beror på belåningsgrad och bostadstyp (ingen tabell angiven).",
-     "quote": "Hos oss slipper du förhandla om räntan, utan den beror på din belåningsgrad och vilken bostadstyp du har.",
-     "source": 1,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.14
-     }
-    },
-    "discounts": {
-     "value": "Grönt bolån: 0,10 procentenheter rabatt för bostad med energiklass A eller B (Stabelo).",
-     "quote": "Därför får du som har en bostad med energiklass A eller B 0,10 procentenheter rabatt på den redan låga räntan på Bolån+ Stabelo.",
-     "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.89
-     }
-    },
-    "requires_other_products": {
-     "value": true,
-     "quote": "För att ansöka behöver du vara kund hos oss på Avanza",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.34
-     }
-    },
-    "max_ltv_percent": {
-     "value": 90,
-     "quote": "Alla som vill låna upp till 90% av marknadsvärdet på sin permanenta bostad har möjlighet att ansöka om Bolån+ Stabelo.",
-     "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.46
-     }
-    },
-    "eligibility": {
-     "value": "Bostadsrätter och villor i Sverige; minst 500 000 kr; kund hos Avanza.",
-     "quote": "Du kan belåna bostadsrätter och villor i Sverige. Minsta lånebelopp är 500 000 kronor och högsta är 20 miljoner.",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.91
-     }
-    }
-   },
-   "rate_tiers": [],
-   "pending_rate": null,
-   "status": "verifierad"
-  },
-  {
-   "name": "10 år",
-   "flags": [],
-   "fields": {
-    "loan_category": {
-     "value": "vanligt bolån",
-     "quote": "Du kan belåna bostadsrätter och villor i Sverige.",
-     "source": 1,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.72
-     }
-    },
-    "binding_months": {
-     "value": 120,
-     "quote": "| Bolån+ | 3 mån | 1 år | 2 år | 3 år | 4 år | 5 år | 10 år | |",
-     "source": 1,
-     "status": "belagt"
-    },
-    "rate_percent": {
-     "value": 4.15,
-     "quote": "| Stabelo | 2,90% | 3,18% | 3,57% | 3,68% | — | 3,95% | 4,15% | Ansök om bolån |",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.11
-     }
-    },
-    "avg_rate_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "avg_rate_month": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "effective_rate_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "rate_valid_from": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "ltv_pricing": {
-     "value": "Räntan beror på belåningsgrad och bostadstyp (ingen tabell angiven).",
-     "quote": "Hos oss slipper du förhandla om räntan, utan den beror på din belåningsgrad och vilken bostadstyp du har.",
-     "source": 1,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.13
-     }
-    },
-    "discounts": {
-     "value": "Grönt bolån: 0,10 procentenheter rabatt för bostad med energiklass A eller B (Stabelo).",
-     "quote": "Därför får du som har en bostad med energiklass A eller B 0,10 procentenheter rabatt på den redan låga räntan på Bolån+ Stabelo.",
-     "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.85
-     }
-    },
-    "requires_other_products": {
-     "value": true,
-     "quote": "För att ansöka behöver du vara kund hos oss på Avanza",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.19
-     }
-    },
-    "max_ltv_percent": {
-     "value": 90,
-     "quote": "Alla som vill låna upp till 90% av marknadsvärdet på sin permanenta bostad har möjlighet att ansöka om Bolån+ Stabelo.",
-     "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.37
-     }
-    },
-    "eligibility": {
-     "value": "Bostadsrätter och villor i Sverige; minst 500 000 kr; kund hos Avanza.",
-     "quote": "Du kan belåna bostadsrätter och villor i Sverige. Minsta lånebelopp är 500 000 kronor och högsta är 20 miljoner.",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.86
-     }
-    }
-   },
-   "rate_tiers": [],
-   "pending_rate": null,
-   "status": "verifierad"
-  },
-  {
-   "name": "3 mån",
-   "flags": [],
-   "fields": {
-    "loan_category": {
-     "value": "vanligt bolån",
-     "quote": "Huset eller fastigheten som du har som säkerhet för lånet behöver ha fastighetstyp 220, 213, 223 eller 120",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.31
-     }
-    },
     "binding_months": {
      "value": 3,
-     "quote": "| Bolån+ | 3 mån | 1 år | 2 år | 3 år | 4 år | 5 år | 10 år | |",
-     "source": 1,
-     "status": "belagt"
+     "quote": "| Landshypotek | 2,84% | 3,25% | 3,45% | 3,50% | 3,55% | 3,65% | — | Ansök om bolån |",
+     "source": 2,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.6
+     }
     },
     "rate_percent": {
      "value": 2.84,
      "quote": "| Landshypotek | 2,84% | 3,25% | 3,45% | 3,50% | 3,55% | 3,65% | — | Ansök om bolån |",
-     "source": 1,
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.66
+      "confidence": 0.94
      }
     },
     "avg_rate_percent": {
@@ -791,32 +820,32 @@
     },
     "effective_rate_percent": {
      "value": 2.88,
-     "quote": "Med en räntebindningstid på 3 månader och räntan 2,84% för ett lån på 2 000 000 kr med 50 år rak amortering om 3 333 kr/mån (effektiv ränta 2,88%)",
-     "source": 1,
+     "quote": "räntan 2,84% för ett lån på 2 000 000 kr med 50 år rak amortering om 3 333 kr/mån (effektiv ränta 2,88%)",
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.52
+      "confidence": 0.94
      }
     },
     "rate_valid_from": {
-     "value": "2026-12-19",
-     "quote": "Årsränta per 2026-12-19.",
-     "source": 1,
+     "value": "2026-12-22",
+     "quote": "Årsränta per 2026-12-22.",
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.3
+      "confidence": 0.38
      }
     },
     "ltv_pricing": {
-     "value": "Räntan beror på belåningsgrad och bostadstyp (ingen tabell angiven).",
+     "value": "Räntan beror enligt Avanza på belåningsgrad och bostadstyp; ingen pristabell per belåningsgrad publicerad.",
      "quote": "Hos oss slipper du förhandla om räntan, utan den beror på din belåningsgrad och vilken bostadstyp du har.",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.42
+      "confidence": 0.4
      }
     },
     "discounts": {
@@ -827,141 +856,32 @@
     },
     "requires_other_products": {
      "value": true,
-     "quote": "Både du och din eventuella medsökande behöver vara kund hos oss.",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.58
-     }
-    },
-    "max_ltv_percent": {
-     "value": 85,
-     "quote": "Hos Landshypotek kan du ansöka om att låna upp till 85% av marknadsvärdet när du köper en ny bostad som är en villa, radhus, bostadsrätt eller fritidshus i Sverige.",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.68
-     }
-    },
-    "eligibility": {
-     "value": "Villa, radhus, bostadsrätt eller fritidshus (fastighetstyp 220, 213, 223 eller 120); minst 200 000 kr; folkbokförd i Sverige; kund hos Avanza.",
-     "quote": "Du kan låna från 200 000 kronor och uppåt.",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.92
-     }
-    }
-   },
-   "rate_tiers": [],
-   "pending_rate": null,
-   "status": "verifierad"
-  },
-  {
-   "name": "1 år",
-   "flags": [],
-   "fields": {
-    "loan_category": {
-     "value": "vanligt bolån",
-     "quote": "Huset eller fastigheten som du har som säkerhet för lånet behöver ha fastighetstyp 220, 213, 223 eller 120",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.16
-     }
-    },
-    "binding_months": {
-     "value": 12,
-     "quote": "| Bolån+ | 3 mån | 1 år | 2 år | 3 år | 4 år | 5 år | 10 år | |",
-     "source": 1,
-     "status": "belagt"
-    },
-    "rate_percent": {
-     "value": 3.25,
-     "quote": "| Landshypotek | 2,84% | 3,25% | 3,45% | 3,50% | 3,55% | 3,65% | — | Ansök om bolån |",
+     "quote": "För att ansöka behöver du vara kund hos oss på Avanza, men det är självklart gratis att bli kund och tar bara några minuter.",
      "source": 1,
      "status": "osäkert",
      "jev": {
-      "verdict": "says_nothing",
+      "verdict": "contradicts",
       "confidence": 0.04
      }
     },
-    "avg_rate_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "avg_rate_month": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "effective_rate_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "rate_valid_from": {
-     "value": "2026-12-19",
-     "quote": "Årsränta per 2026-12-19.",
-     "source": 1,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.46
-     }
-    },
-    "ltv_pricing": {
-     "value": "Räntan beror på belåningsgrad och bostadstyp (ingen tabell angiven).",
-     "quote": "Hos oss slipper du förhandla om räntan, utan den beror på din belåningsgrad och vilken bostadstyp du har.",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.16
-     }
-    },
-    "discounts": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "requires_other_products": {
-     "value": true,
-     "quote": "Både du och din eventuella medsökande behöver vara kund hos oss.",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.43
-     }
-    },
     "max_ltv_percent": {
      "value": 85,
      "quote": "Hos Landshypotek kan du ansöka om att låna upp till 85% av marknadsvärdet när du köper en ny bostad som är en villa, radhus, bostadsrätt eller fritidshus i Sverige.",
-     "source": 1,
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.52
+      "confidence": 0.97
      }
     },
     "eligibility": {
-     "value": "Villa, radhus, bostadsrätt eller fritidshus (fastighetstyp 220, 213, 223 eller 120); minst 200 000 kr; folkbokförd i Sverige; kund hos Avanza.",
+     "value": "Villa, radhus, bostadsrätt eller fritidshus i Sverige (fastighetstyp 220, 213, 223 eller 120); lån från 200 000 kr; kund hos Avanza och Landshypotek",
      "quote": "Du kan låna från 200 000 kronor och uppåt.",
-     "source": 1,
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.89
+      "confidence": 0.72
      }
     }
    },
@@ -970,231 +890,13 @@
    "status": "verifierad"
   },
   {
-   "name": "2 år",
+   "name": "1 år – Landshypotek",
    "flags": [],
    "fields": {
     "loan_category": {
      "value": "vanligt bolån",
-     "quote": "Huset eller fastigheten som du har som säkerhet för lånet behöver ha fastighetstyp 220, 213, 223 eller 120",
-     "source": 1,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.26
-     }
-    },
-    "binding_months": {
-     "value": 24,
-     "quote": "| Bolån+ | 3 mån | 1 år | 2 år | 3 år | 4 år | 5 år | 10 år | |",
-     "source": 1,
-     "status": "belagt"
-    },
-    "rate_percent": {
-     "value": 3.45,
-     "quote": "| Landshypotek | 2,84% | 3,25% | 3,45% | 3,50% | 3,55% | 3,65% | — | Ansök om bolån |",
-     "source": 1,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.09
-     }
-    },
-    "avg_rate_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "avg_rate_month": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "effective_rate_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "rate_valid_from": {
-     "value": "2026-12-19",
-     "quote": "Årsränta per 2026-12-19.",
-     "source": 1,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.49
-     }
-    },
-    "ltv_pricing": {
-     "value": "Räntan beror på belåningsgrad och bostadstyp (ingen tabell angiven).",
-     "quote": "Hos oss slipper du förhandla om räntan, utan den beror på din belåningsgrad och vilken bostadstyp du har.",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.22
-     }
-    },
-    "discounts": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "requires_other_products": {
-     "value": true,
-     "quote": "Både du och din eventuella medsökande behöver vara kund hos oss.",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.33
-     }
-    },
-    "max_ltv_percent": {
-     "value": 85,
      "quote": "Hos Landshypotek kan du ansöka om att låna upp till 85% av marknadsvärdet när du köper en ny bostad som är en villa, radhus, bostadsrätt eller fritidshus i Sverige.",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.42
-     }
-    },
-    "eligibility": {
-     "value": "Villa, radhus, bostadsrätt eller fritidshus (fastighetstyp 220, 213, 223 eller 120); minst 200 000 kr; folkbokförd i Sverige; kund hos Avanza.",
-     "quote": "Du kan låna från 200 000 kronor och uppåt.",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.89
-     }
-    }
-   },
-   "rate_tiers": [],
-   "pending_rate": null,
-   "status": "verifierad"
-  },
-  {
-   "name": "3 år",
-   "flags": [],
-   "fields": {
-    "loan_category": {
-     "value": "vanligt bolån",
-     "quote": "Huset eller fastigheten som du har som säkerhet för lånet behöver ha fastighetstyp 220, 213, 223 eller 120",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.16
-     }
-    },
-    "binding_months": {
-     "value": 36,
-     "quote": "| Bolån+ | 3 mån | 1 år | 2 år | 3 år | 4 år | 5 år | 10 år | |",
-     "source": 1,
-     "status": "belagt"
-    },
-    "rate_percent": {
-     "value": 3.5,
-     "quote": "| Landshypotek | 2,84% | 3,25% | 3,45% | 3,50% | 3,55% | 3,65% | — | Ansök om bolån |",
-     "source": 1,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.09
-     }
-    },
-    "avg_rate_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "avg_rate_month": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "effective_rate_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "rate_valid_from": {
-     "value": "2026-12-19",
-     "quote": "Årsränta per 2026-12-19.",
-     "source": 1,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.49
-     }
-    },
-    "ltv_pricing": {
-     "value": "Räntan beror på belåningsgrad och bostadstyp (ingen tabell angiven).",
-     "quote": "Hos oss slipper du förhandla om räntan, utan den beror på din belåningsgrad och vilken bostadstyp du har.",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.19
-     }
-    },
-    "discounts": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "requires_other_products": {
-     "value": true,
-     "quote": "Både du och din eventuella medsökande behöver vara kund hos oss.",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.46
-     }
-    },
-    "max_ltv_percent": {
-     "value": 85,
-     "quote": "Hos Landshypotek kan du ansöka om att låna upp till 85% av marknadsvärdet när du köper en ny bostad som är en villa, radhus, bostadsrätt eller fritidshus i Sverige.",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.46
-     }
-    },
-    "eligibility": {
-     "value": "Villa, radhus, bostadsrätt eller fritidshus (fastighetstyp 220, 213, 223 eller 120); minst 200 000 kr; folkbokförd i Sverige; kund hos Avanza.",
-     "quote": "Du kan låna från 200 000 kronor och uppåt.",
-     "source": 1,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.86
-     }
-    }
-   },
-   "rate_tiers": [],
-   "pending_rate": null,
-   "status": "verifierad"
-  },
-  {
-   "name": "4 år",
-   "flags": [],
-   "fields": {
-    "loan_category": {
-     "value": "vanligt bolån",
-     "quote": "Huset eller fastigheten som du har som säkerhet för lånet behöver ha fastighetstyp 220, 213, 223 eller 120",
-     "source": 1,
+     "source": 2,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
@@ -1202,19 +904,20 @@
      }
     },
     "binding_months": {
-     "value": 48,
-     "quote": "| Bolån+ | 3 mån | 1 år | 2 år | 3 år | 4 år | 5 år | 10 år | |",
-     "source": 1,
-     "status": "belagt"
+     "value": null,
+     "quote": "| Landshypotek | 2,84% | 3,25% | 3,45% | 3,50% | 3,55% | 3,65% | — | Ansök om bolån |",
+     "source": 2,
+     "status": "talet finns inte i citatet",
+     "claimed": 12
     },
     "rate_percent": {
-     "value": 3.55,
+     "value": 3.25,
      "quote": "| Landshypotek | 2,84% | 3,25% | 3,45% | 3,50% | 3,55% | 3,65% | — | Ansök om bolån |",
-     "source": 1,
-     "status": "osäkert",
+     "source": 2,
+     "status": "belagt",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.13
+      "verdict": "supports",
+      "confidence": 0.72
      }
     },
     "avg_rate_percent": {
@@ -1236,23 +939,23 @@
      "status": "okänt"
     },
     "rate_valid_from": {
-     "value": "2026-12-19",
-     "quote": "Årsränta per 2026-12-19.",
-     "source": 1,
-     "status": "osäkert",
+     "value": "2026-12-22",
+     "quote": "Årsränta per 2026-12-22.",
+     "source": 2,
+     "status": "belagt",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.5
+      "verdict": "supports",
+      "confidence": 0.3
      }
     },
     "ltv_pricing": {
-     "value": "Räntan beror på belåningsgrad och bostadstyp (ingen tabell angiven).",
+     "value": "Räntan beror enligt Avanza på belåningsgrad och bostadstyp; ingen pristabell per belåningsgrad publicerad.",
      "quote": "Hos oss slipper du förhandla om räntan, utan den beror på din belåningsgrad och vilken bostadstyp du har.",
      "source": 1,
-     "status": "osäkert",
+     "status": "belagt",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.16
+      "verdict": "supports",
+      "confidence": 0.48
      }
     },
     "discounts": {
@@ -1263,7 +966,101 @@
     },
     "requires_other_products": {
      "value": true,
-     "quote": "Både du och din eventuella medsökande behöver vara kund hos oss.",
+     "quote": "För att ansöka behöver du vara kund hos oss på Avanza, men det är självklart gratis att bli kund och tar bara några minuter.",
+     "source": 1,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.02
+     }
+    },
+    "max_ltv_percent": {
+     "value": 85,
+     "quote": "Hos Landshypotek kan du ansöka om att låna upp till 85% av marknadsvärdet när du köper en ny bostad som är en villa, radhus, bostadsrätt eller fritidshus i Sverige.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.94
+     }
+    },
+    "eligibility": {
+     "value": "Villa, radhus, bostadsrätt eller fritidshus i Sverige (fastighetstyp 220, 213, 223 eller 120); lån från 200 000 kr; kund hos Avanza och Landshypotek",
+     "quote": "Du kan låna från 200 000 kronor och uppåt.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.7
+     }
+    }
+   },
+   "rate_tiers": [],
+   "pending_rate": null,
+   "status": "delvis verifierad"
+  },
+  {
+   "name": "2 år – Landshypotek",
+   "flags": [],
+   "fields": {
+    "loan_category": {
+     "value": "vanligt bolån",
+     "quote": "Hos Landshypotek kan du ansöka om att låna upp till 85% av marknadsvärdet när du köper en ny bostad som är en villa, radhus, bostadsrätt eller fritidshus i Sverige.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.2
+     }
+    },
+    "binding_months": {
+     "value": null,
+     "quote": "| Landshypotek | 2,84% | 3,25% | 3,45% | 3,50% | 3,55% | 3,65% | — | Ansök om bolån |",
+     "source": 2,
+     "status": "talet finns inte i citatet",
+     "claimed": 24
+    },
+    "rate_percent": {
+     "value": 3.45,
+     "quote": "| Landshypotek | 2,84% | 3,25% | 3,45% | 3,50% | 3,55% | 3,65% | — | Ansök om bolån |",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.72
+     }
+    },
+    "avg_rate_percent": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "avg_rate_month": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "effective_rate_percent": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "rate_valid_from": {
+     "value": "2026-12-22",
+     "quote": "Årsränta per 2026-12-22.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.3
+     }
+    },
+    "ltv_pricing": {
+     "value": "Räntan beror enligt Avanza på belåningsgrad och bostadstyp; ingen pristabell per belåningsgrad publicerad.",
+     "quote": "Hos oss slipper du förhandla om räntan, utan den beror på din belåningsgrad och vilken bostadstyp du har.",
      "source": 1,
      "status": "belagt",
      "jev": {
@@ -1271,59 +1068,76 @@
       "confidence": 0.42
      }
     },
+    "discounts": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "requires_other_products": {
+     "value": true,
+     "quote": "För att ansöka behöver du vara kund hos oss på Avanza, men det är självklart gratis att bli kund och tar bara några minuter.",
+     "source": 1,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.06
+     }
+    },
     "max_ltv_percent": {
      "value": 85,
      "quote": "Hos Landshypotek kan du ansöka om att låna upp till 85% av marknadsvärdet när du köper en ny bostad som är en villa, radhus, bostadsrätt eller fritidshus i Sverige.",
-     "source": 1,
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.46
+      "confidence": 0.94
      }
     },
     "eligibility": {
-     "value": "Villa, radhus, bostadsrätt eller fritidshus (fastighetstyp 220, 213, 223 eller 120); minst 200 000 kr; folkbokförd i Sverige; kund hos Avanza.",
+     "value": "Villa, radhus, bostadsrätt eller fritidshus i Sverige (fastighetstyp 220, 213, 223 eller 120); lån från 200 000 kr; kund hos Avanza och Landshypotek",
      "quote": "Du kan låna från 200 000 kronor och uppåt.",
-     "source": 1,
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.89
+      "confidence": 0.77
      }
     }
    },
    "rate_tiers": [],
    "pending_rate": null,
-   "status": "verifierad"
+   "status": "delvis verifierad"
   },
   {
-   "name": "5 år",
+   "name": "3 år – Landshypotek",
    "flags": [],
    "fields": {
     "loan_category": {
      "value": "vanligt bolån",
-     "quote": "Huset eller fastigheten som du har som säkerhet för lånet behöver ha fastighetstyp 220, 213, 223 eller 120",
-     "source": 1,
-     "status": "belagt",
+     "quote": "Hos Landshypotek kan du ansöka om att låna upp till 85% av marknadsvärdet när du köper en ny bostad som är en villa, radhus, bostadsrätt eller fritidshus i Sverige.",
+     "source": 2,
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
+      "verdict": "says_nothing",
       "confidence": 0.16
      }
     },
     "binding_months": {
-     "value": 60,
-     "quote": "| Bolån+ | 3 mån | 1 år | 2 år | 3 år | 4 år | 5 år | 10 år | |",
-     "source": 1,
-     "status": "belagt"
+     "value": null,
+     "quote": "| Landshypotek | 2,84% | 3,25% | 3,45% | 3,50% | 3,55% | 3,65% | — | Ansök om bolån |",
+     "source": 2,
+     "status": "talet finns inte i citatet",
+     "claimed": 36
     },
     "rate_percent": {
-     "value": 3.65,
+     "value": 3.5,
      "quote": "| Landshypotek | 2,84% | 3,25% | 3,45% | 3,50% | 3,55% | 3,65% | — | Ansök om bolån |",
-     "source": 1,
+     "source": 2,
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.09
+      "confidence": 0.68
      }
     },
     "avg_rate_percent": {
@@ -1345,23 +1159,23 @@
      "status": "okänt"
     },
     "rate_valid_from": {
-     "value": "2026-12-19",
-     "quote": "Årsränta per 2026-12-19.",
-     "source": 1,
-     "status": "osäkert",
+     "value": "2026-12-22",
+     "quote": "Årsränta per 2026-12-22.",
+     "source": 2,
+     "status": "belagt",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.52
+      "verdict": "supports",
+      "confidence": 0.25
      }
     },
     "ltv_pricing": {
-     "value": "Räntan beror på belåningsgrad och bostadstyp (ingen tabell angiven).",
+     "value": "Räntan beror enligt Avanza på belåningsgrad och bostadstyp; ingen pristabell per belåningsgrad publicerad.",
      "quote": "Hos oss slipper du förhandla om räntan, utan den beror på din belåningsgrad och vilken bostadstyp du har.",
      "source": 1,
-     "status": "osäkert",
+     "status": "belagt",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.14
+      "verdict": "supports",
+      "confidence": 0.3
      }
     },
     "discounts": {
@@ -1372,41 +1186,261 @@
     },
     "requires_other_products": {
      "value": true,
-     "quote": "Både du och din eventuella medsökande behöver vara kund hos oss.",
+     "quote": "För att ansöka behöver du vara kund hos oss på Avanza, men det är självklart gratis att bli kund och tar bara några minuter.",
      "source": 1,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.35
+      "verdict": "says_nothing",
+      "confidence": 0.1
      }
     },
     "max_ltv_percent": {
      "value": 85,
      "quote": "Hos Landshypotek kan du ansöka om att låna upp till 85% av marknadsvärdet när du köper en ny bostad som är en villa, radhus, bostadsrätt eller fritidshus i Sverige.",
-     "source": 1,
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.49
+      "confidence": 0.91
      }
     },
     "eligibility": {
-     "value": "Villa, radhus, bostadsrätt eller fritidshus (fastighetstyp 220, 213, 223 eller 120); minst 200 000 kr; folkbokförd i Sverige; kund hos Avanza.",
+     "value": "Villa, radhus, bostadsrätt eller fritidshus i Sverige (fastighetstyp 220, 213, 223 eller 120); lån från 200 000 kr; kund hos Avanza och Landshypotek",
      "quote": "Du kan låna från 200 000 kronor och uppåt.",
-     "source": 1,
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.86
+      "confidence": 0.77
      }
     }
    },
    "rate_tiers": [],
    "pending_rate": null,
-   "status": "verifierad"
+   "status": "delvis verifierad"
+  },
+  {
+   "name": "4 år – Landshypotek",
+   "flags": [],
+   "fields": {
+    "loan_category": {
+     "value": "vanligt bolån",
+     "quote": "Hos Landshypotek kan du ansöka om att låna upp till 85% av marknadsvärdet när du köper en ny bostad som är en villa, radhus, bostadsrätt eller fritidshus i Sverige.",
+     "source": 2,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.24
+     }
+    },
+    "binding_months": {
+     "value": null,
+     "quote": "| Landshypotek | 2,84% | 3,25% | 3,45% | 3,50% | 3,55% | 3,65% | — | Ansök om bolån |",
+     "source": 2,
+     "status": "talet finns inte i citatet",
+     "claimed": 48
+    },
+    "rate_percent": {
+     "value": 3.55,
+     "quote": "| Landshypotek | 2,84% | 3,25% | 3,45% | 3,50% | 3,55% | 3,65% | — | Ansök om bolån |",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.83
+     }
+    },
+    "avg_rate_percent": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "avg_rate_month": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "effective_rate_percent": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "rate_valid_from": {
+     "value": "2026-12-22",
+     "quote": "Årsränta per 2026-12-22.",
+     "source": 2,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.14
+     }
+    },
+    "ltv_pricing": {
+     "value": "Räntan beror enligt Avanza på belåningsgrad och bostadstyp; ingen pristabell per belåningsgrad publicerad.",
+     "quote": "Hos oss slipper du förhandla om räntan, utan den beror på din belåningsgrad och vilken bostadstyp du har.",
+     "source": 1,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.38
+     }
+    },
+    "discounts": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "requires_other_products": {
+     "value": true,
+     "quote": "För att ansöka behöver du vara kund hos oss på Avanza, men det är självklart gratis att bli kund och tar bara några minuter.",
+     "source": 1,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.09
+     }
+    },
+    "max_ltv_percent": {
+     "value": 85,
+     "quote": "Hos Landshypotek kan du ansöka om att låna upp till 85% av marknadsvärdet när du köper en ny bostad som är en villa, radhus, bostadsrätt eller fritidshus i Sverige.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.91
+     }
+    },
+    "eligibility": {
+     "value": "Villa, radhus, bostadsrätt eller fritidshus i Sverige (fastighetstyp 220, 213, 223 eller 120); lån från 200 000 kr; kund hos Avanza och Landshypotek",
+     "quote": "Du kan låna från 200 000 kronor och uppåt.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.79
+     }
+    }
+   },
+   "rate_tiers": [],
+   "pending_rate": null,
+   "status": "delvis verifierad"
+  },
+  {
+   "name": "5 år – Landshypotek",
+   "flags": [],
+   "fields": {
+    "loan_category": {
+     "value": "vanligt bolån",
+     "quote": "Hos Landshypotek kan du ansöka om att låna upp till 85% av marknadsvärdet när du köper en ny bostad som är en villa, radhus, bostadsrätt eller fritidshus i Sverige.",
+     "source": 2,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.19
+     }
+    },
+    "binding_months": {
+     "value": null,
+     "quote": "| Landshypotek | 2,84% | 3,25% | 3,45% | 3,50% | 3,55% | 3,65% | — | Ansök om bolån |",
+     "source": 2,
+     "status": "talet finns inte i citatet",
+     "claimed": 60
+    },
+    "rate_percent": {
+     "value": 3.65,
+     "quote": "| Landshypotek | 2,84% | 3,25% | 3,45% | 3,50% | 3,55% | 3,65% | — | Ansök om bolån |",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.7
+     }
+    },
+    "avg_rate_percent": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "avg_rate_month": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "effective_rate_percent": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "rate_valid_from": {
+     "value": "2026-12-22",
+     "quote": "Årsränta per 2026-12-22.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.26
+     }
+    },
+    "ltv_pricing": {
+     "value": "Räntan beror enligt Avanza på belåningsgrad och bostadstyp; ingen pristabell per belåningsgrad publicerad.",
+     "quote": "Hos oss slipper du förhandla om räntan, utan den beror på din belåningsgrad och vilken bostadstyp du har.",
+     "source": 1,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.34
+     }
+    },
+    "discounts": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "requires_other_products": {
+     "value": true,
+     "quote": "För att ansöka behöver du vara kund hos oss på Avanza, men det är självklart gratis att bli kund och tar bara några minuter.",
+     "source": 1,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "contradicts",
+      "confidence": 0.11
+     }
+    },
+    "max_ltv_percent": {
+     "value": 85,
+     "quote": "Hos Landshypotek kan du ansöka om att låna upp till 85% av marknadsvärdet när du köper en ny bostad som är en villa, radhus, bostadsrätt eller fritidshus i Sverige.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.91
+     }
+    },
+    "eligibility": {
+     "value": "Villa, radhus, bostadsrätt eller fritidshus i Sverige (fastighetstyp 220, 213, 223 eller 120); lån från 200 000 kr; kund hos Avanza och Landshypotek",
+     "quote": "Du kan låna från 200 000 kronor och uppåt.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.7
+     }
+    }
+   },
+   "rate_tiers": [],
+   "pending_rate": null,
+   "status": "delvis verifierad"
   }
  ],
- "source_hash": "b48cf22e26824313",
- "changed_at": "2026-12-19T03:01:48+00:00",
+ "source_hash": "afef18bcc8c70b88",
+ "changed_at": "2026-12-22T03:02:50+00:00",
  "model": "claude-haiku-5-5"
 }
