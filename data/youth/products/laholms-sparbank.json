@@ -7,8 +7,8 @@
   "kind": "sparbank",
   "legal_name": "Laholms Sparbank"
  },
- "checked_at": "2026-12-22T02:09:52+00:00",
- "discovered_at": "2026-11-26T02:10:33+00:00",
+ "checked_at": "2026-12-24T02:13:44+00:00",
+ "discovered_at": "2026-12-24T02:13:44+00:00",
  "sources": [
   {
    "url": "https://www.laholmssparbank.se/privat/rantor-priser-och-kurser/rantor.html",
@@ -46,6 +46,13 @@
    "chars": 13253
   },
   {
+   "url": "https://www.laholmssparbank.se/privat/livet/unga.html",
+   "title": "Ungdom och student | Laholms Sparbank",
+   "kind": "html",
+   "via": "http",
+   "chars": 8610
+  },
+  {
    "url": "https://www.laholmssparbank.se/privat/rantor-priser-och-kurser/prislista-laholms-sparbank.html",
    "title": "Prislista Laholms Sparbank | Laholms Sparbank",
    "kind": "html",
@@ -58,30 +65,23 @@
    "kind": "html",
    "via": "http",
    "chars": 6136
-  },
-  {
-   "url": "https://www.laholmssparbank.se/privat/spara-och-placera/sparkonton/laholmskonto.html",
-   "title": "Laholmskonto | Laholms Sparbank",
-   "kind": "html",
-   "via": "http",
-   "chars": 7264
   }
  ],
  "status": "ok",
- "notes": "Ungdomskonto (för unga upp till 21 år, öppnas av förälder) och e-sparkonto som förälder kan öppna åt barnet tas med. Räntan 0,30 % för e-sparkonto framgår av räntetabellen (källa 0), men räntesatsen för e-sparkonto i tabellen står bredvid en annan rad med Sparandekonto-ränta, så läs räntan med försiktighet. Ungdomskontots åldersgräns (övre 21 år) är belagd; undre åldersgräns saknas i källorna. Fasträntekonto, Sparkonto Plus och Laholmskonto saknar uttryckligt besked om att barn kan öppnas i barnets namn och är därför inte med. Barnsparande i fonder via ISK/kapitalförsäkring är utelämnat enligt reglerna.",
+ "notes": "Ungdomskonto: banken anger både 'Banktjänster till barn 0-17 år' (sida 4) och 'Konto för unga upp till 21 år' (sida 3); age_min 0 och age_max 21 är tagna från dessa citat. Räntan 0,30 % gäller enligt sidan om Ungdomskonto; rörlig/fast anges inte. e-sparkonto: banken säger att förälder kan öppna e-sparkonto åt barn, men räntan 0,30 % är hämtad från räntetabellen på sida 0 där produkten listas under rubriken e-sparkonto; ränteform, åldersgräns och produkttyp anges inte, product_type 'annat' är ett eget val. Fasträntekonto, Sparkonto Plus och Sparkonto för skogsägare nämner inte barn och är därför utelämnade. Fondsparande i barnets namn (ISK/fondkonto) och kapitalförsäkringar är utelämnade enligt reglerna. Räntan visas utan inloggning för vissa konton; kontrollera att de aktuella räntorna för e-sparkonto stämmer.",
  "products": [
   {
    "name": "Ungdomskonto",
    "flags": [],
    "fields": {
     "target_group": {
-     "value": "ungdom",
-     "quote": "Konto för unga upp till 21 år",
+     "value": "barn",
+     "quote": "Du som förälder/vårdnadshavare öppnar kontot och ansluter det till Swish.",
      "source": 3,
      "status": "osäkert",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.24
+      "verdict": "contradicts",
+      "confidence": 0.42
      }
     },
     "youth_only": {
@@ -95,10 +95,14 @@
      }
     },
     "age_min": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": 0,
+     "quote": "Banktjänster till barn 0-17 år",
+     "source": 4,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.6
+     }
     },
     "age_max": {
      "value": 21,
@@ -111,7 +115,7 @@
      }
     },
     "age_terms": {
-     "value": "Vid 21 år övergår kontot till ett Privatkonto.",
+     "value": "När barnet fyller 21 år övergår kontot till ett Privatkonto.",
      "quote": "När barnet fyller 21 år övergår kontot till ett Privatkonto.",
      "source": 3,
      "status": "belagt",
@@ -121,30 +125,29 @@
      }
     },
     "who_can_open": {
-     "value": "Förälder/vårdnadshavare öppnar kontot och ansluter det till Swish. Barnet får sätta in sina pengar på kontot.",
+     "value": "Vårdnadshavare (förälder) öppnar kontot och ansluter det till Swish; kontot är till för barnet.",
      "quote": "Du som förälder/vårdnadshavare öppnar kontot och ansluter det till Swish.",
      "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.25
+      "confidence": 0.72
      }
     },
     "product_type": {
-     "value": null,
-     "quote": "Ungdomskontot är kostnadsfritt",
+     "value": "transaktionskonto med ränta",
+     "quote": "Ungdomskonto – in- och utbetalningar för unga under 21 år",
      "source": 3,
-     "status": "stöds inte av källan",
+     "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.88
-     },
-     "claimed": "transaktionskonto med ränta"
+      "confidence": 0.61
+     }
     },
     "rate_percent": {
      "value": 0.3,
      "quote": "0,30 %",
-     "source": 0,
+     "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
@@ -160,7 +163,7 @@
     "binding_months": {
      "value": 0,
      "quote": "Ingen, fria uttag.",
-     "source": 0,
+     "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
@@ -170,7 +173,7 @@
     "withdrawals": {
      "value": "fria",
      "quote": "Ingen, fria uttag.",
-     "source": 0,
+     "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
@@ -184,19 +187,19 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Fria uttag. Övertrasseringsavgift tas ut om kontot är övertrasserat med mer än 100 kr i tre bankdagar.",
+     "value": "Fria uttag. Övertrasseringsavgift tas ut om kontot är övertrasserat med mer än 100 kronor i tre bankdagar.",
      "quote": "Är kontot övertrasserat med mer än 100 kronor i tre bankdagar tas en övertrasseringsavgift ut.",
      "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.82
+      "confidence": 0.98
      }
     },
     "min_deposit_sek": {
      "value": 0,
      "quote": "Minsta insättning\n\n0 kr",
-     "source": 0,
+     "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
@@ -244,15 +247,14 @@
      "status": "okänt"
     },
     "guarantee_country": {
-     "value": null,
+     "value": "SE",
      "quote": "Kontot omfattas av insättningsgarantin",
      "source": 3,
-     "status": "stöds inte av källan",
+     "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.98
-     },
-     "claimed": "SE"
+      "confidence": 0.67
+     }
     },
     "guarantee_amount": {
      "value": null,
@@ -272,17 +274,17 @@
    "status": "verifierad"
   },
   {
-   "name": "e-sparkonto (öppnas åt barn av förälder)",
+   "name": "e-sparkonto",
    "flags": [],
    "fields": {
     "target_group": {
      "value": "barn",
      "quote": "Du öppnar enkelt ett e-sparkonto åt ditt barn i internetbanken eller appen.",
      "source": 4,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.25
+      "verdict": "says_nothing",
+      "confidence": 0.42
      }
     },
     "youth_only": {
@@ -292,7 +294,7 @@
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.2
+      "confidence": 0.34
      }
     },
     "age_min": {
@@ -314,20 +316,24 @@
      "status": "okänt"
     },
     "who_can_open": {
-     "value": "Förälder öppnar e-sparkontot åt barnet i internetbanken eller appen.",
+     "value": "Förälder/vårdnadshavare öppnar kontot åt barnet i internetbanken eller appen.",
      "quote": "Du öppnar enkelt ett e-sparkonto åt ditt barn i internetbanken eller appen.",
      "source": 4,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.85
+      "confidence": 0.68
      }
     },
     "product_type": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "annat",
+     "quote": "e-sparkonto",
+     "source": 0,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.3
+     }
     },
     "rate_percent": {
      "value": 0.3,
@@ -336,7 +342,7 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.25
+      "confidence": 0.46
      }
     },
     "rate_type": {
@@ -352,7 +358,7 @@
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.68
+      "confidence": 0.58
      }
     },
     "withdrawals": {
@@ -362,7 +368,7 @@
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.91
+      "confidence": 0.72
      }
     },
     "free_withdrawals_per_year": {
@@ -378,7 +384,7 @@
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.94
+      "confidence": 0.88
      }
     },
     "min_deposit_sek": {
@@ -388,7 +394,7 @@
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.68
+      "confidence": 0.67
      }
     },
     "max_deposit_sek": {
@@ -429,12 +435,12 @@
     },
     "guarantee_country": {
      "value": null,
-     "quote": "Alla våra sparkonton omfattas av insättningsgarantin",
-     "source": 6,
+     "quote": "Våra konton omfattas av insättningsgarantin",
+     "source": 4,
      "status": "stöds inte av källan",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.89
+      "confidence": 0.92
      },
      "claimed": "SE"
     },
@@ -456,7 +462,7 @@
    "status": "verifierad"
   }
  ],
- "source_hash": "8dcfdcac62e5ebaf",
- "changed_at": "2026-11-26T02:10:33+00:00",
+ "source_hash": "4e31da1740c6873d",
+ "changed_at": "2026-12-24T02:13:44+00:00",
  "model": "claude-haiku-5-5"
 }
