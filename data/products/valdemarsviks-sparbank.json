@@ -7,7 +7,7 @@
   "kind": "sparbank",
   "legal_name": "Valdemarsviks Sparbank"
  },
- "checked_at": "2026-12-29T01:30:49+00:00",
+ "checked_at": "2026-12-31T01:32:25+00:00",
  "discovered_at": "2026-12-24T01:28:05+00:00",
  "sources": [
   {
@@ -22,7 +22,7 @@
    "title": "Fasträntekonto privat - spara tryggt till fast ränta | Valdemarsviks Sparbank",
    "kind": "html",
    "via": "http",
-   "chars": 8122
+   "chars": 8123
   },
   {
    "url": "https://www.valdemarsvikssparbank.se/privat/spara-och-placera/valdemarsvikskontot.html",
@@ -75,7 +75,7 @@
   }
  ],
  "status": "ok",
- "notes": "Källorna motsäger varandra om datum: sidan för räntor anger 'senast uppdaterade 2025-10-10' medan fasträntesidan anger 'aktuella räntor 2026-12-28'; fasträntesidans löptider och räntor har använts eftersom de är de enda fasträntevärdena. Fasträntesatserna finns bara på fasträntesidan, inte på räntesidan. Ingen källa anger insättningsminimum, kundkrav, ränteutbetalning för Valdemarsvikskontot, bindning för E-sparkonto/Kapitalkonto, eller om Valdemarsvikskontot och de rörliga sparkontona omfattas av insättningsgarantin; dessa fält är därför null. Privatkonto och Ungdomskonto (0 %) har utelämnats eftersom de är transaktionskonton, inte sparkonton. Insättningsgarantin (1 150 000 kr) är hämtad från den allmänna garantisidan; den nämner Swedbank AB, inte uttryckligen sparbanken.",
+ "notes": "Fasträntekontot: räntetabellen (källa 1) är märkt \"aktuella räntor 2026-12-30\", medan räntesidan (källa 0) anger \"senast uppdaterade 2025-10-10\"; ingen tydlig startdag för räntorna anges. Privatkonto (0 %) och Ungdomskonto (0 %) är utelämnade eftersom de är transaktionskonton utan sparränta. E-sparkonto och Kapitalkonto har endast ränta (0,25 %) angiven; övriga villkor saknas i källorna. Fasträntekontots bindningstid anges i månader enligt tabellen (1,5 år = 18 mån, 2 år = 24 mån osv.). Insättningsgarantibeloppet 1 150 000 kr är hämtat från bankens generella sida om insättningsgarantin, inte från produktsidorna.",
  "products": [
   {
    "name": "Valdemarsvikskontot",
@@ -83,19 +83,23 @@
    "fields": {
     "product_type": {
      "value": null,
-     "quote": "Vårt Valdemarsvikskontot är ett sparkonto med 1,65% ränta och fyra fria uttag per år.",
+     "quote": "Vårt Valdemarsvikskonto är ett sparkonto med 1,65% ränta och fyra fria uttag per år.",
      "source": 2,
-     "status": "citat hittades inte",
+     "status": "stöds inte av källan",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.82
+     },
      "claimed": "sparkonto med uttagsbegränsning"
     },
     "rate_percent": {
      "value": 1.65,
-     "quote": "Valdemarsvikskontot\n\nRänta\n\n1,65 %",
-     "source": 0,
+     "quote": "Vårt Valdemarsvikskonto är ett sparkonto med 1,65% ränta och fyra fria uttag per år.",
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.1
+      "confidence": 0.72
      }
     },
     "rate_type": {
@@ -105,28 +109,25 @@
      "status": "okänt"
     },
     "binding_months": {
-     "value": 0,
-     "quote": "enkelt ha tillgång till dem om oförutsedda utgifter dyker upp",
-     "source": 2,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.77
-     }
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "saknar belägg",
+     "claimed": 0
     },
     "withdrawals": {
      "value": "begränsade",
-     "quote": "Efter fyra fria uttag tillämpas uttagsränta om 1% av det uttagna beloppet.",
-     "source": 2,
+     "quote": "Fyra fria uttag per år. Därefter uttagsavgift på 1% av uttaget belopp, dock högst årets intjänade ränta.",
+     "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.3
+      "confidence": 0.94
      }
     },
     "free_withdrawals_per_year": {
      "value": 4,
-     "quote": "Fyra fria uttag per år.",
+     "quote": "Fyra fria uttag per år. Därefter uttagsavgift på 1% av uttaget belopp, dock högst årets intjänade ränta.",
      "source": 0,
      "status": "belagt",
      "jev": {
@@ -135,13 +136,13 @@
      }
     },
     "withdrawal_terms": {
-     "value": "Fyra fria uttag per år, därefter uttagsavgift 1 % av uttaget belopp, dock högst årets intjänade ränta.",
+     "value": "Fyra fria uttag per år. Därefter uttagsavgift på 1 % av uttaget, dock högst årets intjänade ränta.",
      "quote": "Fyra fria uttag per år. Därefter uttagsavgift på 1% av uttaget belopp, dock högst årets intjänade ränta.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 1.0
+      "confidence": 0.98
      }
     },
     "min_deposit_sek": {
@@ -193,16 +194,24 @@
      "status": "okänt"
     },
     "guarantee_country": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "SE",
+     "quote": "Sparande på inlåningskonto är skyddat av den statliga insättningsgarantin enligt regler i lag.",
+     "source": 3,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "contradicts",
+      "confidence": 0.31
+     }
     },
     "guarantee_amount": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": "1 150 000 kr",
+     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut.",
+     "source": 3,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.28
+     }
     },
     "rate_valid_from": {
      "value": null,
@@ -213,7 +222,7 @@
    },
    "rate_tiers": [],
    "pending_rate": null,
-   "status": "verifierad"
+   "status": "delvis verifierad"
   },
   {
    "name": "E-sparkonto",
@@ -245,7 +254,8 @@
      "value": null,
      "quote": null,
      "source": null,
-     "status": "okänt"
+     "status": "saknar belägg",
+     "claimed": 0
     },
     "withdrawals": {
      "value": null,
@@ -366,7 +376,8 @@
      "value": null,
      "quote": null,
      "source": null,
-     "status": "okänt"
+     "status": "saknar belägg",
+     "claimed": 0
     },
     "withdrawals": {
      "value": null,
@@ -465,10 +476,10 @@
      "value": "fasträntekonto",
      "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av den statliga insättningsgarantin.",
      "source": 1,
-     "status": "osäkert",
+     "status": "belagt",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.1
+      "verdict": "supports",
+      "confidence": 0.09
      }
     },
     "rate_percent": {
@@ -479,12 +490,12 @@
     },
     "rate_type": {
      "value": "fast",
-     "quote": "Fasträntekontot är ett bundet sparande med fast ränta",
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av den statliga insättningsgarantin.",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.76
+      "confidence": 0.85
      }
     },
     "binding_months": {
@@ -510,8 +521,8 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Vid uttag i förtid tillkommer avgift baserad på skillnaden mellan din ränta och marknadsräntan.",
-     "quote": "Den baseras på skillnaden mellan din ränta och marknadsräntan.",
+     "value": "Uttag i förtid mot avgift baserad på skillnaden mellan avtalad ränta och marknadsränta.",
+     "quote": "Avgiften är baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
      "source": 1,
      "status": "belagt",
      "jev": {
@@ -573,22 +584,22 @@
     },
     "guarantee_country": {
      "value": "SE",
-     "quote": "Sparande på inlåningskonto är skyddat av den statliga insättningsgarantin enligt regler i lag.",
-     "source": 3,
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av den statliga insättningsgarantin.",
+     "source": 1,
      "status": "osäkert",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.28
+      "verdict": "says_nothing",
+      "confidence": 0.61
      }
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "upp till 1.150.000 kronor per person och bank/institut",
+     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut.",
      "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.26
+      "confidence": 0.8
      }
     },
     "rate_valid_from": {
@@ -624,12 +635,12 @@
     },
     "rate_type": {
      "value": "fast",
-     "quote": "Fasträntekontot är ett bundet sparande med fast ränta",
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av den statliga insättningsgarantin.",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.18
+      "confidence": 0.2
      }
     },
     "binding_months": {
@@ -655,13 +666,13 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Vid uttag i förtid tillkommer avgift baserad på skillnaden mellan din ränta och marknadsräntan.",
-     "quote": "Den baseras på skillnaden mellan din ränta och marknadsräntan.",
+     "value": "Uttag i förtid mot avgift baserad på skillnaden mellan avtalad ränta och marknadsränta.",
+     "quote": "Avgiften är baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.77
+      "confidence": 0.97
      }
     },
     "min_deposit_sek": {
@@ -718,22 +729,22 @@
     },
     "guarantee_country": {
      "value": "SE",
-     "quote": "Sparande på inlåningskonto är skyddat av den statliga insättningsgarantin enligt regler i lag.",
-     "source": 3,
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av den statliga insättningsgarantin.",
+     "source": 1,
      "status": "osäkert",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.28
+      "verdict": "says_nothing",
+      "confidence": 0.68
      }
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "upp till 1.150.000 kronor per person och bank/institut",
+     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut.",
      "source": 3,
-     "status": "osäkert",
+     "status": "belagt",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.2
+      "verdict": "supports",
+      "confidence": 0.79
      }
     },
     "rate_valid_from": {
@@ -763,23 +774,23 @@
     },
     "rate_percent": {
      "value": 2.25,
-     "quote": "1 år | 2,25 % | 2,28 %",
+     "quote": "1 år | 2,25 %",
      "source": 1,
      "status": "belagt"
     },
     "rate_type": {
      "value": "fast",
-     "quote": "Fasträntekontot är ett bundet sparande med fast ränta",
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av den statliga insättningsgarantin.",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.43
+      "confidence": 0.35
      }
     },
     "binding_months": {
      "value": 12,
-     "quote": "1 år | 2,25 % | 2,28 %",
+     "quote": "1 år | 2,25 %",
      "source": 1,
      "status": "belagt"
     },
@@ -800,13 +811,13 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Vid uttag i förtid tillkommer avgift baserad på skillnaden mellan din ränta och marknadsräntan.",
-     "quote": "Den baseras på skillnaden mellan din ränta och marknadsräntan.",
+     "value": "Uttag i förtid mot avgift baserad på skillnaden mellan avtalad ränta och marknadsränta.",
+     "quote": "Avgiften är baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.49
+      "confidence": 0.97
      }
     },
     "min_deposit_sek": {
@@ -863,22 +874,22 @@
     },
     "guarantee_country": {
      "value": "SE",
-     "quote": "Sparande på inlåningskonto är skyddat av den statliga insättningsgarantin enligt regler i lag.",
-     "source": 3,
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av den statliga insättningsgarantin.",
+     "source": 1,
      "status": "osäkert",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.35
+      "verdict": "says_nothing",
+      "confidence": 0.7
      }
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "upp till 1.150.000 kronor per person och bank/institut",
+     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut.",
      "source": 3,
-     "status": "osäkert",
+     "status": "belagt",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.07
+      "verdict": "supports",
+      "confidence": 0.85
      }
     },
     "rate_valid_from": {
@@ -902,29 +913,29 @@
      "source": 1,
      "status": "osäkert",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.07
+      "verdict": "says_nothing",
+      "confidence": 0.14
      }
     },
     "rate_percent": {
-     "value": 2.32,
-     "quote": "1,5 år | 2,32 % | 2,34 %",
+     "value": 2.33,
+     "quote": "1,5 år | 2,33 %",
      "source": 1,
      "status": "belagt"
     },
     "rate_type": {
      "value": "fast",
-     "quote": "Fasträntekontot är ett bundet sparande med fast ränta",
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av den statliga insättningsgarantin.",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.82
+      "confidence": 0.85
      }
     },
     "binding_months": {
      "value": 18,
-     "quote": "1,5 år | 2,32 % | 2,34 %",
+     "quote": "1,5 år | 2,33 %",
      "source": 1,
      "status": "belagt"
     },
@@ -945,13 +956,13 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Vid uttag i förtid tillkommer avgift baserad på skillnaden mellan din ränta och marknadsräntan.",
-     "quote": "Den baseras på skillnaden mellan din ränta och marknadsräntan.",
+     "value": "Uttag i förtid mot avgift baserad på skillnaden mellan avtalad ränta och marknadsränta.",
+     "quote": "Avgiften är baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.88
+      "confidence": 0.97
      }
     },
     "min_deposit_sek": {
@@ -1008,22 +1019,22 @@
     },
     "guarantee_country": {
      "value": "SE",
-     "quote": "Sparande på inlåningskonto är skyddat av den statliga insättningsgarantin enligt regler i lag.",
-     "source": 3,
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av den statliga insättningsgarantin.",
+     "source": 1,
      "status": "osäkert",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.34
+      "verdict": "says_nothing",
+      "confidence": 0.6
      }
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "upp till 1.150.000 kronor per person och bank/institut",
+     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut.",
      "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.28
+      "confidence": 0.8
      }
     },
     "rate_valid_from": {
@@ -1052,24 +1063,24 @@
      }
     },
     "rate_percent": {
-     "value": 2.38,
-     "quote": "2 år | 2,38 % | 2,39 %",
+     "value": 2.4,
+     "quote": "2 år | 2,40 %",
      "source": 1,
      "status": "belagt"
     },
     "rate_type": {
      "value": "fast",
-     "quote": "Fasträntekontot är ett bundet sparande med fast ränta",
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av den statliga insättningsgarantin.",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.85
+      "confidence": 0.48
      }
     },
     "binding_months": {
      "value": 24,
-     "quote": "2 år | 2,38 % | 2,39 %",
+     "quote": "2 år | 2,40 %",
      "source": 1,
      "status": "belagt"
     },
@@ -1090,13 +1101,13 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Vid uttag i förtid tillkommer avgift baserad på skillnaden mellan din ränta och marknadsräntan.",
-     "quote": "Den baseras på skillnaden mellan din ränta och marknadsräntan.",
+     "value": "Uttag i förtid mot avgift baserad på skillnaden mellan avtalad ränta och marknadsränta.",
+     "quote": "Avgiften är baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.67
+      "confidence": 0.97
      }
     },
     "min_deposit_sek": {
@@ -1153,22 +1164,22 @@
     },
     "guarantee_country": {
      "value": "SE",
-     "quote": "Sparande på inlåningskonto är skyddat av den statliga insättningsgarantin enligt regler i lag.",
-     "source": 3,
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av den statliga insättningsgarantin.",
+     "source": 1,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.31
+      "confidence": 0.58
      }
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "upp till 1.150.000 kronor per person och bank/institut",
+     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut.",
      "source": 3,
-     "status": "osäkert",
+     "status": "belagt",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.25
+      "verdict": "supports",
+      "confidence": 0.77
      }
     },
     "rate_valid_from": {
@@ -1197,24 +1208,24 @@
      }
     },
     "rate_percent": {
-     "value": 2.43,
-     "quote": "3 år | 2,43 % | 2,41 %",
+     "value": 2.46,
+     "quote": "3 år | 2,46 %",
      "source": 1,
      "status": "belagt"
     },
     "rate_type": {
      "value": "fast",
-     "quote": "Fasträntekontot är ett bundet sparande med fast ränta",
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av den statliga insättningsgarantin.",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.19
+      "confidence": 0.2
      }
     },
     "binding_months": {
      "value": 36,
-     "quote": "3 år | 2,43 % | 2,41 %",
+     "quote": "3 år | 2,46 %",
      "source": 1,
      "status": "belagt"
     },
@@ -1235,13 +1246,13 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Vid uttag i förtid tillkommer avgift baserad på skillnaden mellan din ränta och marknadsräntan.",
-     "quote": "Den baseras på skillnaden mellan din ränta och marknadsräntan.",
+     "value": "Uttag i förtid mot avgift baserad på skillnaden mellan avtalad ränta och marknadsränta.",
+     "quote": "Avgiften är baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.7
+      "confidence": 0.97
      }
     },
     "min_deposit_sek": {
@@ -1298,22 +1309,22 @@
     },
     "guarantee_country": {
      "value": "SE",
-     "quote": "Sparande på inlåningskonto är skyddat av den statliga insättningsgarantin enligt regler i lag.",
-     "source": 3,
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av den statliga insättningsgarantin.",
+     "source": 1,
      "status": "osäkert",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.28
+      "verdict": "says_nothing",
+      "confidence": 0.61
      }
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "upp till 1.150.000 kronor per person och bank/institut",
+     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut.",
      "source": 3,
-     "status": "osäkert",
+     "status": "belagt",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.19
+      "verdict": "supports",
+      "confidence": 0.74
      }
     },
     "rate_valid_from": {
@@ -1335,31 +1346,31 @@
      "value": "fasträntekonto",
      "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av den statliga insättningsgarantin.",
      "source": 1,
-     "status": "osäkert",
+     "status": "belagt",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.04
+      "verdict": "supports",
+      "confidence": 0.11
      }
     },
     "rate_percent": {
-     "value": 2.47,
-     "quote": "4 år | 2,47 % | 2,42 %",
+     "value": 2.5,
+     "quote": "4 år | 2,50 %",
      "source": 1,
      "status": "belagt"
     },
     "rate_type": {
      "value": "fast",
-     "quote": "Fasträntekontot är ett bundet sparande med fast ränta",
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av den statliga insättningsgarantin.",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.77
+      "confidence": 0.82
      }
     },
     "binding_months": {
      "value": 48,
-     "quote": "4 år | 2,47 % | 2,42 %",
+     "quote": "4 år | 2,50 %",
      "source": 1,
      "status": "belagt"
     },
@@ -1380,13 +1391,13 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Vid uttag i förtid tillkommer avgift baserad på skillnaden mellan din ränta och marknadsräntan.",
-     "quote": "Den baseras på skillnaden mellan din ränta och marknadsräntan.",
+     "value": "Uttag i förtid mot avgift baserad på skillnaden mellan avtalad ränta och marknadsränta.",
+     "quote": "Avgiften är baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.91
+      "confidence": 0.96
      }
     },
     "min_deposit_sek": {
@@ -1443,22 +1454,22 @@
     },
     "guarantee_country": {
      "value": "SE",
-     "quote": "Sparande på inlåningskonto är skyddat av den statliga insättningsgarantin enligt regler i lag.",
-     "source": 3,
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av den statliga insättningsgarantin.",
+     "source": 1,
      "status": "osäkert",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.33
+      "verdict": "says_nothing",
+      "confidence": 0.67
      }
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "upp till 1.150.000 kronor per person och bank/institut",
+     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut.",
      "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.33
+      "confidence": 0.82
      }
     },
     "rate_valid_from": {
@@ -1482,29 +1493,29 @@
      "source": 1,
      "status": "osäkert",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.04
+      "verdict": "says_nothing",
+      "confidence": 0.16
      }
     },
     "rate_percent": {
-     "value": 2.51,
-     "quote": "5 år | 2,51% | 2,43 %",
+     "value": 2.54,
+     "quote": "5 år | 2,54 %",
      "source": 1,
      "status": "belagt"
     },
     "rate_type": {
      "value": "fast",
-     "quote": "Fasträntekontot är ett bundet sparande med fast ränta",
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av den statliga insättningsgarantin.",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.86
+      "confidence": 0.88
      }
     },
     "binding_months": {
      "value": 60,
-     "quote": "5 år | 2,51% | 2,43 %",
+     "quote": "5 år | 2,54 %",
      "source": 1,
      "status": "belagt"
     },
@@ -1525,13 +1536,13 @@
      "status": "okänt"
     },
     "withdrawal_terms": {
-     "value": "Vid uttag i förtid tillkommer avgift baserad på skillnaden mellan din ränta och marknadsräntan.",
-     "quote": "Den baseras på skillnaden mellan din ränta och marknadsräntan.",
+     "value": "Uttag i förtid mot avgift baserad på skillnaden mellan avtalad ränta och marknadsränta.",
+     "quote": "Avgiften är baserad på skillnaden mellan den avtalade räntan och den rådande marknadsräntan",
      "source": 1,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.91
+      "confidence": 0.97
      }
     },
     "min_deposit_sek": {
@@ -1588,22 +1599,22 @@
     },
     "guarantee_country": {
      "value": "SE",
-     "quote": "Sparande på inlåningskonto är skyddat av den statliga insättningsgarantin enligt regler i lag.",
-     "source": 3,
+     "quote": "Fasträntekontot är ett bundet sparande med fast ränta som omfattas av den statliga insättningsgarantin.",
+     "source": 1,
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.3
+      "confidence": 0.68
      }
     },
     "guarantee_amount": {
      "value": "1 150 000 kr",
-     "quote": "upp till 1.150.000 kronor per person och bank/institut",
+     "quote": "ersätter kapital och ränta på inlåningskonto upp till 1.150.000 kronor per person och bank/institut.",
      "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.31
+      "confidence": 0.83
      }
     },
     "rate_valid_from": {
@@ -1618,7 +1629,7 @@
    "status": "verifierad"
   }
  ],
- "source_hash": "d5617ee4a4433472",
- "changed_at": "2026-12-29T01:30:49+00:00",
+ "source_hash": "3071f8a6ae617ab8",
+ "changed_at": "2026-12-31T01:32:25+00:00",
  "model": "claude-haiku-5-5"
 }
