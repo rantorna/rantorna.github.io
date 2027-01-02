@@ -1,19 +1,19 @@
 {
  "model": "claude-haiku-5-5",
- "at": "2026-12-03T04:40:23+00:00",
+ "at": "2027-01-02T04:44:51+00:00",
  "extraction": {
   "products": [
    {
-    "name": "SEPA-betalning inom EU/EES",
+    "name": "SEPA-betalning inom EU/EES (euro, via internetbanken)",
     "fields": {
      "provider_type": {
       "value": "bank",
-      "quote": "Länsförsäkringar Bank AB (publ)",
-      "source": 0
+      "quote": "Länsförsäkringar Bank",
+      "source": 2
      },
      "payment_type": {
       "value": "SEPA-betalning",
-      "quote": "SEPA-betalning är en överföring i euro till ett konto beläget inom SEPA-området och följer ett eget regelverk.",
+      "quote": "SEPA-betalning är en betalning som följer ett eget regelverk.",
       "source": 2
      },
      "fee_fixed_sek": {
@@ -52,35 +52,35 @@
       "source": null
      },
      "delivery_time": {
-      "value": "samma bankdag om betalningen görs via Mina sidor före kl. 14.15",
+      "value": "samma bankdag om betalningen görs före 14.15",
       "quote": "Om du gör en SEPA-betalning via Mina sidor före klockan 14.15 en bankdag når pengarna normalt mottagaren samma dag – utan kostnad.",
       "source": 1
      },
      "recipient_charges": {
-      "value": "Varje part står för sin egen bank (SHA); mottagarbanken kan ta ut avgift",
-      "quote": "Varje part står härmed för sin egen kostnad.",
+      "value": "Betalaren betalar endast sin egen bank; mottagarens bank tar ut sin egen avgift av mottagaren",
+      "quote": "Betalningsmottagaren får betala en avgift som betalningsmottagarens bank tar ut. Varje part står härmed för sin egen kostnad.",
       "source": 2
      },
      "requirements": {
-      "value": "Betalning via internetbanken/Mina sidor med BankID eller dosa; kräver tjänsten Betalservice via internet",
-      "quote": "måste kontohavaren ha tilläggstjänsten ”Betalservice via internet”.",
+      "value": "Betalning via internetbanken kräver tilläggstjänsten Betalservice via internet och signering med dosa eller BankID; IBAN och mottagarbankens BIC/SWIFT krävs; euro",
+      "quote": "För att kontohavaren ska kunna genomföra betalningar via internetbanken enligt dessa villkor, måste kontohavaren ha tilläggstjänsten ”Betalservice via internet”.",
       "source": 2
      }
     },
     "rate_tiers": []
    },
    {
-    "name": "Normalbetalning (övriga valutor och länder)",
+    "name": "Normalbetalning (utlandsbetalning i annan valuta än euro, via internetbanken)",
     "fields": {
      "provider_type": {
       "value": "bank",
-      "quote": "Länsförsäkringar Bank AB (publ)",
-      "source": 0
+      "quote": "Länsförsäkringar Bank",
+      "source": 2
      },
      "payment_type": {
       "value": "utlandsbetalning",
-      "quote": "Normalbetalning är en överföring till ett konto i utlandet. Normalbetalningar är alla betalningar som inte är en SEPA-betalning.",
-      "source": 2
+      "quote": "Normalbetalning – för betalningar i andra valutor än euro",
+      "source": 1
      },
      "fee_fixed_sek": {
       "value": 50,
@@ -118,17 +118,17 @@
       "source": null
      },
      "delivery_time": {
-      "value": "beror på mottagarland och mottagarbank; ingen garanterad tid",
+      "value": "beror på mottagarlandet och mottagarbanken",
       "quote": "Hur lång tid det tar innan betalningen är framme beror på mottagarlandet och mottagarbanken.",
       "source": 1
      },
      "recipient_charges": {
-      "value": "Standard: varje part betalar sin egen bank; mot 200 SEK kan avsändaren betala även mottagarbankens avgift",
-      "quote": "Normalbetalning där mottagande banks avgift betalas av avsändaren 200 SEK",
-      "source": 0
+      "value": "Delat: avsändaren betalar sin bank, mottagaren betalar sin bank; alternativt kan avsändaren betala även mottagarbankens avgift (200 SEK via internet)",
+      "quote": "Betalaren betalar en avgift som enbart täcker betalarens banks kostnader. Betalningsmottagaren får betala en avgift som betalningsmottagarens bank tar ut.",
+      "source": 2
      },
      "requirements": {
-      "value": "Via internetbanken kräver tjänsten för återkommande utlandsbetalningar aktiverad (annars via Telefonbanken/kontor); BankID eller dosa",
+      "value": "Betalning via internetbanken kräver tilläggstjänsten Betalservice via internet, signering med dosa eller BankID, samt att tjänsten för återkommande utlandsbetalningar är aktiverad i Mina sidor",
       "quote": "Gör betalningen själv via Mina sidor (krävs att du har aktiverat tjänsten för återkommande utlandsbetalningar).",
       "source": 1
      }
@@ -136,6 +136,6 @@
     "rate_tiers": []
    }
   ],
-  "notes": "Priser för privatkunder via internet/app hämtade ur Prislista Privat (2026-06-01). Betalningar via personlig service (SEPA 50 SEK, normalbetalning 150 SEK) och kontor är inte med. Ingen egen betaltjänst-överföring för utlandsbetalningar hittades; Swish gäller bara svenska överföringar, så den produkten saknas. Växelkursspåslag för överföringar anges inte (1,65 % och 1,50 % gäller bara kort). Referenskurs enligt villkoren, men mittkurs uttryckligen nämnd saknas. Ingen expressavgift angavs (banken erbjuder inte express). Beloppsgräns finns men anges inte i belopp i källorna. Normalbetalning i SEK inom EES med IBAN/BIC och SHA prissätts som SEPA (0 SEK) enligt fotnot 1 i prislistan."
+  "notes": "Endast en betaltjänst (Wise-liknande) finns inte i underlagen; produkten \"betaltjänstens egen överföring\" saknas därför. Normalbetalning där mottagarbankens avgift betalas av avsändaren kostar 200 SEK via internet (prislista, källa 0), men ingår inte som egen produkt. Kronbetalning inom EES med SHARE räknas som SEPA-pris (fotnot 1 i prislistan). Valutapåslag/växelkurspåslag i procent anges inte för utlandsbetalningar; endast kortens valutaväxlingspåslag finns (1,65 %/1,50 %), vilket inte gäller här. Personlig service/kontor (SEPA 50 SEK, normalbetalning 150 SEK) har utelämnats. Beloppsgränser står inte i underlagen (hänvisning till webbplats utan belopp). Express erbjuds inte. Priser gäller enligt prislista för 2027-01-01 och angivna källor; webbsidan visar LF Stockholm."
  }
 }

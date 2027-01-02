@@ -7,7 +7,7 @@
   "kind": "kreditmarknadsbolag",
   "legal_name": "Ikano Bank AB (publ)"
  },
- "checked_at": "2026-12-31T03:11:26+00:00",
+ "checked_at": "2027-01-02T02:56:26+00:00",
  "discovered_at": "2026-12-17T03:01:50+00:00",
  "sources": [
   {
@@ -15,39 +15,39 @@
    "title": "Aktuella bolåneräntor och genomsnittsräntor | Ikano Bank",
    "kind": "html",
    "via": "browser",
-   "chars": 12188
+   "chars": 12070
   },
   {
    "url": "https://ikanobank.se/kundservice/rantor",
    "title": "Våra räntor och avgifter | Ikano Bank",
    "kind": "html",
    "via": "http",
-   "chars": 3786
+   "chars": 3668
   },
   {
    "url": "https://ikanobank.se/bolan",
    "title": "Bolån hos en hemkär bank – räkna och ansök | Ikano Bank",
    "kind": "html",
    "via": "http",
-   "chars": 11191
+   "chars": 11073
   },
   {
    "url": "https://ikanobank.se/bolan/lana-till-bostad",
    "title": "Låna till bostad ­­­| Ansök om bolån och bostadslån | Ikano Bank",
    "kind": "html",
    "via": "http",
-   "chars": 12996
+   "chars": 12878
   },
   {
    "url": "https://ikanobank.se/bolan/utoka-bolan",
    "title": "Utöka bolån – låna upp på huset eller bostadsrätten | Ikano Bank",
    "kind": "html",
    "via": "http",
-   "chars": 7542
+   "chars": 7424
   }
  ],
  "status": "ok",
- "notes": "Listräntor och effektiva räntor för bolån (3 mån–10 år) från bankens sida för aktuella räntor. Snitträntor redovisas för senaste månaden 2026-11 endast för 3 mån (3,04 %) och 1 år (3,44 %); för 2–10 år saknas värde (“-”) i den månaden, så avg_rate-fält är tomma för dessa. Ingen prissättning per belåningsgrad publiceras; kalkylatorns ”DIN RÄNTA” är ett exempel och ingår inte. IKEA Family-förmånen anges som en extra rabatt utan specificerad procentsats. Max belåningsgrad 90 % gäller enligt bankens text för bostadsköp, inklusive fritidshus. Ränteskillnadsersättning och villkor för räntefastställande på utbetalningsdagen framgår av dokumenten men påverkar inte fälten.",
+ "notes": "Listräntor och effektiva räntor hämtade från tabellen 'Aktuella listräntor för bolån' (källa 0). Snitträntor är för senast redovisade månad 2026-11 (källa 0); för 2 år och längre saknas värde för 2026-11 ('-') och är därför null, även om tidigare månader har värden. Ikano anger inga belåningsgrad-nivåer för räntan, så rate_tiers är tom. Rabatten för IKEA Family är inte kvantifierad i listan (kalkylatorn visar t.ex. 0,57 % rabatt i ett exempel, vilket inte används). Sidan nämner 'lägsta ränta just nu 3,19 %' för IKEA Family med 3 mån och belåningsgrad under 65 %; detta är en kampanjränta och inte en listränta, så den är inte medtagen. Uppgifter om fritidshus (max 90 %) gäller samma produkter enligt källa 2. Rabatten och bindningstiderna ovan är inte ett belägg för att snitträntorna för längre bindningstider är 0.",
  "products": [
   {
    "name": "3 mån",
@@ -56,11 +56,11 @@
     "loan_category": {
      "value": "vanligt bolån",
      "quote": "Ansök om bolån eller bostadslån hos en bank som kan boendeekonomi.",
-     "source": 2,
+     "source": 3,
      "status": "osäkert",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.19
+      "verdict": "contradicts",
+      "confidence": 0.26
      }
     },
     "binding_months": {
@@ -112,8 +112,8 @@
      "status": "okänt"
     },
     "ltv_pricing": {
-     "value": "Räntan beror på belåningsgrad och bindningstid; ingen prissättning per belåningsgrad publicerad",
-     "quote": "Utifrån listräntan beräknar vi vilken ränta just du får utifrån kriterier som belåningsgrad och bindningstid.",
+     "value": "Räntan beror på belåningsgrad och bindningstid; belåningsgrad-nivåer anges inte i källan.",
+     "quote": "Din ränta hos oss bestäms av vilken bindningstid du väljer och hur mycket du vill låna i förhållande till värdet på din bostad.",
      "source": 0,
      "status": "belagt",
      "jev": {
@@ -122,44 +122,43 @@
      }
     },
     "discounts": {
-     "value": "IKEA Family-medlemmar får en extra förmånlig ränta",
-     "quote": "Som IKEA Family medlem får du alltid en extra förmånlig ränta på ditt bostadslån hos oss.",
+     "value": "IKEA Family-medlemmar får extra förmånlig ränta (rabatt ej specificerad).",
+     "quote": "Som IKEA Family medlem får du dessutom en extra bra ränta.",
+     "source": 3,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.76
+     }
+    },
+    "requires_other_products": {
+     "value": false,
+     "quote": "Den bästa ränta vi kan erbjuda direkt utan förhandling",
+     "source": 3,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.73
+     }
+    },
+    "max_ltv_percent": {
+     "value": 90,
+     "quote": "Om du ska köpa hus, radhus eller lägenhet så hjälper vi dig med lån för upp till 90 % av bostadens värde.",
+     "source": 3,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.31
+     }
+    },
+    "eligibility": {
+     "value": "Hus, radhus, lägenhet; fritidshus upp till 90 % av värdet",
+     "quote": "Ja, hos oss kan du ansöka om bolån på upp till 90 % av värdet när du vill köpa sommarstuga eller fritidshus.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.83
-     }
-    },
-    "requires_other_products": {
-     "value": null,
-     "quote": "Listräntan är bankens utgångsränta.",
-     "source": 0,
-     "status": "stöds inte av källan",
-     "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.5
-     },
-     "claimed": false
-    },
-    "max_ltv_percent": {
-     "value": 90,
-     "quote": "hjälper vi dig med lån för upp till 90 % av bostadens värde",
-     "source": 3,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.37
-     }
-    },
-    "eligibility": {
-     "value": "Sökande minst 18 år, folkbokförda i Sverige, fast inkomst minst 180 000 kr/år",
-     "quote": "Samtliga sökande måste vara folkbokförda i Sverige",
-     "source": 3,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.62
+      "confidence": 0.46
      }
     }
    },
@@ -174,11 +173,11 @@
     "loan_category": {
      "value": "vanligt bolån",
      "quote": "Ansök om bolån eller bostadslån hos en bank som kan boendeekonomi.",
-     "source": 2,
+     "source": 3,
      "status": "osäkert",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.24
+      "verdict": "contradicts",
+      "confidence": 0.37
      }
     },
     "binding_months": {
@@ -230,54 +229,53 @@
      "status": "okänt"
     },
     "ltv_pricing": {
-     "value": "Räntan beror på belåningsgrad och bindningstid; ingen prissättning per belåningsgrad publicerad",
-     "quote": "Utifrån listräntan beräknar vi vilken ränta just du får utifrån kriterier som belåningsgrad och bindningstid.",
+     "value": "Räntan beror på belåningsgrad och bindningstid; belåningsgrad-nivåer anges inte i källan.",
+     "quote": "Din ränta hos oss bestäms av vilken bindningstid du väljer och hur mycket du vill låna i förhållande till värdet på din bostad.",
      "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.77
-     }
-    },
-    "discounts": {
-     "value": "IKEA Family-medlemmar får en extra förmånlig ränta",
-     "quote": "Som IKEA Family medlem får du alltid en extra förmånlig ränta på ditt bostadslån hos oss.",
-     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
       "confidence": 0.83
      }
     },
-    "requires_other_products": {
-     "value": null,
-     "quote": "Listräntan är bankens utgångsränta.",
-     "source": 0,
-     "status": "stöds inte av källan",
+    "discounts": {
+     "value": "IKEA Family-medlemmar får extra förmånlig ränta (rabatt ej specificerad).",
+     "quote": "Som IKEA Family medlem får du dessutom en extra bra ränta.",
+     "source": 3,
+     "status": "belagt",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.52
-     },
-     "claimed": false
+      "verdict": "supports",
+      "confidence": 0.76
+     }
+    },
+    "requires_other_products": {
+     "value": false,
+     "quote": "Den bästa ränta vi kan erbjuda direkt utan förhandling",
+     "source": 3,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.74
+     }
     },
     "max_ltv_percent": {
      "value": 90,
-     "quote": "hjälper vi dig med lån för upp till 90 % av bostadens värde",
+     "quote": "Om du ska köpa hus, radhus eller lägenhet så hjälper vi dig med lån för upp till 90 % av bostadens värde.",
      "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.49
+      "confidence": 0.37
      }
     },
     "eligibility": {
-     "value": "Sökande minst 18 år, folkbokförda i Sverige, fast inkomst minst 180 000 kr/år",
-     "quote": "Samtliga sökande måste vara folkbokförda i Sverige",
-     "source": 3,
+     "value": "Hus, radhus, lägenhet; fritidshus upp till 90 % av värdet",
+     "quote": "Ja, hos oss kan du ansöka om bolån på upp till 90 % av värdet när du vill köpa sommarstuga eller fritidshus.",
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.53
+      "confidence": 0.6
      }
     }
    },
@@ -292,11 +290,11 @@
     "loan_category": {
      "value": "vanligt bolån",
      "quote": "Ansök om bolån eller bostadslån hos en bank som kan boendeekonomi.",
-     "source": 2,
+     "source": 3,
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.38
+      "confidence": 0.43
      }
     },
     "binding_months": {
@@ -340,54 +338,53 @@
      "status": "okänt"
     },
     "ltv_pricing": {
-     "value": "Räntan beror på belåningsgrad och bindningstid; ingen prissättning per belåningsgrad publicerad",
-     "quote": "Utifrån listräntan beräknar vi vilken ränta just du får utifrån kriterier som belåningsgrad och bindningstid.",
+     "value": "Räntan beror på belåningsgrad och bindningstid; belåningsgrad-nivåer anges inte i källan.",
+     "quote": "Din ränta hos oss bestäms av vilken bindningstid du väljer och hur mycket du vill låna i förhållande till värdet på din bostad.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.55
+      "confidence": 0.79
      }
     },
     "discounts": {
-     "value": "IKEA Family-medlemmar får en extra förmånlig ränta",
-     "quote": "Som IKEA Family medlem får du alltid en extra förmånlig ränta på ditt bostadslån hos oss.",
-     "source": 2,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.8
-     }
-    },
-    "requires_other_products": {
-     "value": null,
-     "quote": "Listräntan är bankens utgångsränta.",
-     "source": 0,
-     "status": "stöds inte av källan",
-     "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.53
-     },
-     "claimed": false
-    },
-    "max_ltv_percent": {
-     "value": 90,
-     "quote": "hjälper vi dig med lån för upp till 90 % av bostadens värde",
-     "source": 3,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.44
-     }
-    },
-    "eligibility": {
-     "value": "Sökande minst 18 år, folkbokförda i Sverige, fast inkomst minst 180 000 kr/år",
-     "quote": "Samtliga sökande måste vara folkbokförda i Sverige",
+     "value": "IKEA Family-medlemmar får extra förmånlig ränta (rabatt ej specificerad).",
+     "quote": "Som IKEA Family medlem får du dessutom en extra bra ränta.",
      "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
       "confidence": 0.72
+     }
+    },
+    "requires_other_products": {
+     "value": false,
+     "quote": "Den bästa ränta vi kan erbjuda direkt utan förhandling",
+     "source": 3,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.68
+     }
+    },
+    "max_ltv_percent": {
+     "value": 90,
+     "quote": "Om du ska köpa hus, radhus eller lägenhet så hjälper vi dig med lån för upp till 90 % av bostadens värde.",
+     "source": 3,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.26
+     }
+    },
+    "eligibility": {
+     "value": "Hus, radhus, lägenhet; fritidshus upp till 90 % av värdet",
+     "quote": "Ja, hos oss kan du ansöka om bolån på upp till 90 % av värdet när du vill köpa sommarstuga eller fritidshus.",
+     "source": 2,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.56
      }
     }
    },
@@ -402,11 +399,11 @@
     "loan_category": {
      "value": "vanligt bolån",
      "quote": "Ansök om bolån eller bostadslån hos en bank som kan boendeekonomi.",
-     "source": 2,
+     "source": 3,
      "status": "osäkert",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.24
+      "verdict": "contradicts",
+      "confidence": 0.4
      }
     },
     "binding_months": {
@@ -450,54 +447,53 @@
      "status": "okänt"
     },
     "ltv_pricing": {
-     "value": "Räntan beror på belåningsgrad och bindningstid; ingen prissättning per belåningsgrad publicerad",
-     "quote": "Utifrån listräntan beräknar vi vilken ränta just du får utifrån kriterier som belåningsgrad och bindningstid.",
+     "value": "Räntan beror på belåningsgrad och bindningstid; belåningsgrad-nivåer anges inte i källan.",
+     "quote": "Din ränta hos oss bestäms av vilken bindningstid du väljer och hur mycket du vill låna i förhållande till värdet på din bostad.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.62
+      "confidence": 0.85
      }
     },
     "discounts": {
-     "value": "IKEA Family-medlemmar får en extra förmånlig ränta",
-     "quote": "Som IKEA Family medlem får du alltid en extra förmånlig ränta på ditt bostadslån hos oss.",
+     "value": "IKEA Family-medlemmar får extra förmånlig ränta (rabatt ej specificerad).",
+     "quote": "Som IKEA Family medlem får du dessutom en extra bra ränta.",
+     "source": 3,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.76
+     }
+    },
+    "requires_other_products": {
+     "value": false,
+     "quote": "Den bästa ränta vi kan erbjuda direkt utan förhandling",
+     "source": 3,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.67
+     }
+    },
+    "max_ltv_percent": {
+     "value": 90,
+     "quote": "Om du ska köpa hus, radhus eller lägenhet så hjälper vi dig med lån för upp till 90 % av bostadens värde.",
+     "source": 3,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.22
+     }
+    },
+    "eligibility": {
+     "value": "Hus, radhus, lägenhet; fritidshus upp till 90 % av värdet",
+     "quote": "Ja, hos oss kan du ansöka om bolån på upp till 90 % av värdet när du vill köpa sommarstuga eller fritidshus.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.79
-     }
-    },
-    "requires_other_products": {
-     "value": null,
-     "quote": "Listräntan är bankens utgångsränta.",
-     "source": 0,
-     "status": "stöds inte av källan",
-     "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.56
-     },
-     "claimed": false
-    },
-    "max_ltv_percent": {
-     "value": 90,
-     "quote": "hjälper vi dig med lån för upp till 90 % av bostadens värde",
-     "source": 3,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.43
-     }
-    },
-    "eligibility": {
-     "value": "Sökande minst 18 år, folkbokförda i Sverige, fast inkomst minst 180 000 kr/år",
-     "quote": "Samtliga sökande måste vara folkbokförda i Sverige",
-     "source": 3,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.6
+      "confidence": 0.48
      }
     }
    },
@@ -512,11 +508,11 @@
     "loan_category": {
      "value": "vanligt bolån",
      "quote": "Ansök om bolån eller bostadslån hos en bank som kan boendeekonomi.",
-     "source": 2,
+     "source": 3,
      "status": "osäkert",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.19
+      "verdict": "contradicts",
+      "confidence": 0.4
      }
     },
     "binding_months": {
@@ -560,39 +556,38 @@
      "status": "okänt"
     },
     "ltv_pricing": {
-     "value": "Räntan beror på belåningsgrad och bindningstid; ingen prissättning per belåningsgrad publicerad",
-     "quote": "Utifrån listräntan beräknar vi vilken ränta just du får utifrån kriterier som belåningsgrad och bindningstid.",
+     "value": "Räntan beror på belåningsgrad och bindningstid; belåningsgrad-nivåer anges inte i källan.",
+     "quote": "Din ränta hos oss bestäms av vilken bindningstid du väljer och hur mycket du vill låna i förhållande till värdet på din bostad.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.66
+      "confidence": 0.89
      }
     },
     "discounts": {
-     "value": "IKEA Family-medlemmar får en extra förmånlig ränta",
-     "quote": "Som IKEA Family medlem får du alltid en extra förmånlig ränta på ditt bostadslån hos oss.",
-     "source": 2,
+     "value": "IKEA Family-medlemmar får extra förmånlig ränta (rabatt ej specificerad).",
+     "quote": "Som IKEA Family medlem får du dessutom en extra bra ränta.",
+     "source": 3,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.82
+      "confidence": 0.83
      }
     },
     "requires_other_products": {
-     "value": null,
-     "quote": "Listräntan är bankens utgångsränta.",
-     "source": 0,
-     "status": "stöds inte av källan",
+     "value": false,
+     "quote": "Den bästa ränta vi kan erbjuda direkt utan förhandling",
+     "source": 3,
+     "status": "belagt",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.48
-     },
-     "claimed": false
+      "verdict": "supports",
+      "confidence": 0.67
+     }
     },
     "max_ltv_percent": {
      "value": 90,
-     "quote": "hjälper vi dig med lån för upp till 90 % av bostadens värde",
+     "quote": "Om du ska köpa hus, radhus eller lägenhet så hjälper vi dig med lån för upp till 90 % av bostadens värde.",
      "source": 3,
      "status": "belagt",
      "jev": {
@@ -601,13 +596,13 @@
      }
     },
     "eligibility": {
-     "value": "Sökande minst 18 år, folkbokförda i Sverige, fast inkomst minst 180 000 kr/år",
-     "quote": "Samtliga sökande måste vara folkbokförda i Sverige",
-     "source": 3,
+     "value": "Hus, radhus, lägenhet; fritidshus upp till 90 % av värdet",
+     "quote": "Ja, hos oss kan du ansöka om bolån på upp till 90 % av värdet när du vill köpa sommarstuga eller fritidshus.",
+     "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.72
+      "confidence": 0.67
      }
     }
    },
@@ -622,11 +617,11 @@
     "loan_category": {
      "value": "vanligt bolån",
      "quote": "Ansök om bolån eller bostadslån hos en bank som kan boendeekonomi.",
-     "source": 2,
+     "source": 3,
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.35
+      "confidence": 0.37
      }
     },
     "binding_months": {
@@ -670,54 +665,53 @@
      "status": "okänt"
     },
     "ltv_pricing": {
-     "value": "Räntan beror på belåningsgrad och bindningstid; ingen prissättning per belåningsgrad publicerad",
-     "quote": "Utifrån listräntan beräknar vi vilken ränta just du får utifrån kriterier som belåningsgrad och bindningstid.",
+     "value": "Räntan beror på belåningsgrad och bindningstid; belåningsgrad-nivåer anges inte i källan.",
+     "quote": "Din ränta hos oss bestäms av vilken bindningstid du väljer och hur mycket du vill låna i förhållande till värdet på din bostad.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.61
+      "confidence": 0.86
      }
     },
     "discounts": {
-     "value": "IKEA Family-medlemmar får en extra förmånlig ränta",
-     "quote": "Som IKEA Family medlem får du alltid en extra förmånlig ränta på ditt bostadslån hos oss.",
+     "value": "IKEA Family-medlemmar får extra förmånlig ränta (rabatt ej specificerad).",
+     "quote": "Som IKEA Family medlem får du dessutom en extra bra ränta.",
+     "source": 3,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.83
+     }
+    },
+    "requires_other_products": {
+     "value": false,
+     "quote": "Den bästa ränta vi kan erbjuda direkt utan förhandling",
+     "source": 3,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.64
+     }
+    },
+    "max_ltv_percent": {
+     "value": 90,
+     "quote": "Om du ska köpa hus, radhus eller lägenhet så hjälper vi dig med lån för upp till 90 % av bostadens värde.",
+     "source": 3,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.3
+     }
+    },
+    "eligibility": {
+     "value": "Hus, radhus, lägenhet; fritidshus upp till 90 % av värdet",
+     "quote": "Ja, hos oss kan du ansöka om bolån på upp till 90 % av värdet när du vill köpa sommarstuga eller fritidshus.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.82
-     }
-    },
-    "requires_other_products": {
-     "value": null,
-     "quote": "Listräntan är bankens utgångsränta.",
-     "source": 0,
-     "status": "stöds inte av källan",
-     "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.6
-     },
-     "claimed": false
-    },
-    "max_ltv_percent": {
-     "value": 90,
-     "quote": "hjälper vi dig med lån för upp till 90 % av bostadens värde",
-     "source": 3,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.43
-     }
-    },
-    "eligibility": {
-     "value": "Sökande minst 18 år, folkbokförda i Sverige, fast inkomst minst 180 000 kr/år",
-     "quote": "Samtliga sökande måste vara folkbokförda i Sverige",
-     "source": 3,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.7
+      "confidence": 0.62
      }
     }
    },
@@ -732,11 +726,11 @@
     "loan_category": {
      "value": "vanligt bolån",
      "quote": "Ansök om bolån eller bostadslån hos en bank som kan boendeekonomi.",
-     "source": 2,
+     "source": 3,
      "status": "osäkert",
      "jev": {
       "verdict": "contradicts",
-      "confidence": 0.48
+      "confidence": 0.4
      }
     },
     "binding_months": {
@@ -780,54 +774,53 @@
      "status": "okänt"
     },
     "ltv_pricing": {
-     "value": "Räntan beror på belåningsgrad och bindningstid; ingen prissättning per belåningsgrad publicerad",
-     "quote": "Utifrån listräntan beräknar vi vilken ränta just du får utifrån kriterier som belåningsgrad och bindningstid.",
+     "value": "Räntan beror på belåningsgrad och bindningstid; belåningsgrad-nivåer anges inte i källan.",
+     "quote": "Din ränta hos oss bestäms av vilken bindningstid du väljer och hur mycket du vill låna i förhållande till värdet på din bostad.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.7
+      "confidence": 0.85
      }
     },
     "discounts": {
-     "value": "IKEA Family-medlemmar får en extra förmånlig ränta",
-     "quote": "Som IKEA Family medlem får du alltid en extra förmånlig ränta på ditt bostadslån hos oss.",
+     "value": "IKEA Family-medlemmar får extra förmånlig ränta (rabatt ej specificerad).",
+     "quote": "Som IKEA Family medlem får du dessutom en extra bra ränta.",
+     "source": 3,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.79
+     }
+    },
+    "requires_other_products": {
+     "value": false,
+     "quote": "Den bästa ränta vi kan erbjuda direkt utan förhandling",
+     "source": 3,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.66
+     }
+    },
+    "max_ltv_percent": {
+     "value": 90,
+     "quote": "Om du ska köpa hus, radhus eller lägenhet så hjälper vi dig med lån för upp till 90 % av bostadens värde.",
+     "source": 3,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.25
+     }
+    },
+    "eligibility": {
+     "value": "Hus, radhus, lägenhet; fritidshus upp till 90 % av värdet",
+     "quote": "Ja, hos oss kan du ansöka om bolån på upp till 90 % av värdet när du vill köpa sommarstuga eller fritidshus.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.83
-     }
-    },
-    "requires_other_products": {
-     "value": null,
-     "quote": "Listräntan är bankens utgångsränta.",
-     "source": 0,
-     "status": "stöds inte av källan",
-     "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.53
-     },
-     "claimed": false
-    },
-    "max_ltv_percent": {
-     "value": 90,
-     "quote": "hjälper vi dig med lån för upp till 90 % av bostadens värde",
-     "source": 3,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.48
-     }
-    },
-    "eligibility": {
-     "value": "Sökande minst 18 år, folkbokförda i Sverige, fast inkomst minst 180 000 kr/år",
-     "quote": "Samtliga sökande måste vara folkbokförda i Sverige",
-     "source": 3,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.82
+      "confidence": 0.68
      }
     }
    },
@@ -842,11 +835,11 @@
     "loan_category": {
      "value": "vanligt bolån",
      "quote": "Ansök om bolån eller bostadslån hos en bank som kan boendeekonomi.",
-     "source": 2,
+     "source": 3,
      "status": "osäkert",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.14
+      "verdict": "contradicts",
+      "confidence": 0.25
      }
     },
     "binding_months": {
@@ -890,54 +883,53 @@
      "status": "okänt"
     },
     "ltv_pricing": {
-     "value": "Räntan beror på belåningsgrad och bindningstid; ingen prissättning per belåningsgrad publicerad",
-     "quote": "Utifrån listräntan beräknar vi vilken ränta just du får utifrån kriterier som belåningsgrad och bindningstid.",
+     "value": "Räntan beror på belåningsgrad och bindningstid; belåningsgrad-nivåer anges inte i källan.",
+     "quote": "Din ränta hos oss bestäms av vilken bindningstid du väljer och hur mycket du vill låna i förhållande till värdet på din bostad.",
      "source": 0,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.72
+      "confidence": 0.88
      }
     },
     "discounts": {
-     "value": "IKEA Family-medlemmar får en extra förmånlig ränta",
-     "quote": "Som IKEA Family medlem får du alltid en extra förmånlig ränta på ditt bostadslån hos oss.",
+     "value": "IKEA Family-medlemmar får extra förmånlig ränta (rabatt ej specificerad).",
+     "quote": "Som IKEA Family medlem får du dessutom en extra bra ränta.",
+     "source": 3,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.8
+     }
+    },
+    "requires_other_products": {
+     "value": false,
+     "quote": "Den bästa ränta vi kan erbjuda direkt utan förhandling",
+     "source": 3,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.7
+     }
+    },
+    "max_ltv_percent": {
+     "value": 90,
+     "quote": "Om du ska köpa hus, radhus eller lägenhet så hjälper vi dig med lån för upp till 90 % av bostadens värde.",
+     "source": 3,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.35
+     }
+    },
+    "eligibility": {
+     "value": "Hus, radhus, lägenhet; fritidshus upp till 90 % av värdet",
+     "quote": "Ja, hos oss kan du ansöka om bolån på upp till 90 % av värdet när du vill köpa sommarstuga eller fritidshus.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.86
-     }
-    },
-    "requires_other_products": {
-     "value": null,
-     "quote": "Listräntan är bankens utgångsränta.",
-     "source": 0,
-     "status": "stöds inte av källan",
-     "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.52
-     },
-     "claimed": false
-    },
-    "max_ltv_percent": {
-     "value": 90,
-     "quote": "hjälper vi dig med lån för upp till 90 % av bostadens värde",
-     "source": 3,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.56
-     }
-    },
-    "eligibility": {
-     "value": "Sökande minst 18 år, folkbokförda i Sverige, fast inkomst minst 180 000 kr/år",
-     "quote": "Samtliga sökande måste vara folkbokförda i Sverige",
-     "source": 3,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.85
+      "confidence": 0.64
      }
     }
    },
@@ -946,7 +938,7 @@
    "status": "verifierad"
   }
  ],
- "source_hash": "fd40cc6dab9b8a07",
- "changed_at": "2026-12-05T02:55:10+00:00",
+ "source_hash": "6fe9f5e7144b403a",
+ "changed_at": "2027-01-02T02:56:26+00:00",
  "model": "claude-haiku-5-5"
 }

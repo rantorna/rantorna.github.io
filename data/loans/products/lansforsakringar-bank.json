@@ -7,7 +7,7 @@
   "kind": "storbank",
   "legal_name": "Länsförsäkringar Bank Aktiebolag"
  },
- "checked_at": "2026-12-31T03:57:51+00:00",
+ "checked_at": "2027-01-02T04:06:35+00:00",
  "discovered_at": "2026-12-17T04:17:26+00:00",
  "sources": [
   {
@@ -89,7 +89,7 @@
   }
  ],
  "status": "ok",
- "notes": "Privatlånet (LF Finans) sätts med individuell ränta efter kreditprövning; 6,50–13,95 % är spannet. Löptiden står som 1–15 år i faktatabellen men \"mellan 1-10 år\" i brödtexten; tabellen använd här. Samlingslånet har inget publicerat lånebelopp och ingen aviavgift. Direktlånet: ingen ränta, belopp, löptid eller avgift publicerad i källorna, endast villkoren. Billån (lån med säkerhet) ingår inte eftersom ingen egen villkorstext/prisuppgift finns i källorna.",
+ "notes": "Privatlånet (LF Finans/Direktlånet) har räntan satt individuellt; spannet 6,50–13,95 % står i tabellen, men FAQ:en anger 6,70–13,95 %. Löptiden anges som 1–15 år i tabellen och i Direktlånets info, men FAQ:en säger 1–10 år; här används 1–15 år. Det representativa exemplet (6,95 %, 120 542 kr) finns på produktsidan. Direktlånets informationsdokument har ett annat exempel (7,45 %, effektiv ränta 8,44 %, totalt cirka 121 960 kr), som inte används här. Energilånet: sidan anger 4,40 % i tabellen men 4,20 % i texten (\"för närvarande 4,20 procent\"). Samlingslånet: beloppsgränser och lägsta löptid anges inte; exemplet använder rak amortering, inte annuitet. Samlingslånets exempel gäller alltså inte annuitetslån. Billån, bolån och övriga lån utan egna villkor i källorna är inte medtagna.",
  "products": [
   {
    "name": "Privatlån",
@@ -97,12 +97,12 @@
    "fields": {
     "product_type": {
      "value": "privatlån",
-     "quote": "Privatlån - Blancolån - Ansök om lån utan säkerhet",
+     "quote": "Låna till det du behöver med vårt privatlån, även kallat blancolån. Det är ett lån utan säkerhet med en individuell ränta genom LF Finans.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.92
+      "confidence": 0.24
      }
     },
     "lender_role": {
@@ -137,12 +137,12 @@
     },
     "rate_type": {
      "value": "rörlig",
-     "quote": "* Räntan är rörlig och sätts individuellt efter kreditprövning",
-     "source": 2,
-     "status": "osäkert",
+     "quote": "Direktlånet har rörlig ränta. Vi erbjuder inte bunden ränta.",
+     "source": 5,
+     "status": "belagt",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.35
+      "verdict": "supports",
+      "confidence": 0.82
      }
     },
     "min_amount_sek": {
@@ -157,12 +157,12 @@
     },
     "max_amount_sek": {
      "value": 400000,
-     "quote": "Låna 30 000 kr - 400 000 kr",
+     "quote": "Du kan ansöka om privatlån på mellan 30 000 och 400 000 kronor.",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.95
+      "confidence": 0.46
      }
     },
     "term_min_months": {
@@ -172,27 +172,27 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.5
+      "confidence": 0.55
      }
     },
     "term_max_months": {
      "value": 180,
-     "quote": "Från 1 till 15 år",
-     "source": 2,
-     "status": "osäkert",
+     "quote": "Du kan välja en återbetalningstid på mellan 1 och 15 år.",
+     "source": 5,
+     "status": "belagt",
      "jev": {
-      "verdict": "contradicts",
-      "confidence": 0.14
+      "verdict": "supports",
+      "confidence": 0.56
      }
     },
     "setup_fee_sek": {
      "value": 375,
-     "quote": "Uppläggningsavgift 375 kr",
+     "quote": "Uppläggningsavgift 375 kr 375 kr",
      "source": 2,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.98
+      "confidence": 0.86
      }
     },
     "monthly_fee_sek": {
@@ -266,14 +266,18 @@
      }
     },
     "co_applicant": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
+     "value": true,
+     "quote": "Du kan ansöka om lånet med en medsökande.",
+     "source": 5,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.92
+     }
     },
     "requirements": {
-     "value": "Giltigt Mobilt BankID, inga betalningsanmärkningar, folkbokförd i Sverige i minst tre år, stadigvarande inkomst av tjänst eller pension",
-     "quote": "Du har stadigvarande inkomst av tjänst eller pension.",
+     "value": "Giltigt Mobilt BankID, minst 20 år, inga betalningsanmärkningar, folkbokförd i Sverige i minst tre år, stadigvarande inkomst av tjänst eller pension.",
+     "quote": "Du har inga betalningsanmärkningar.",
      "source": 2,
      "status": "belagt",
      "jev": {
@@ -287,17 +291,200 @@
    "status": "verifierad"
   },
   {
+   "name": "Energilån",
+   "flags": [],
+   "fields": {
+    "product_type": {
+     "value": "privatlån",
+     "quote": "Ett energilån är ett privatlån du kan ansöka om när du vill göra förändringar på ditt boende som kommer spara energi.",
+     "source": 7,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.28
+     }
+    },
+    "lender_role": {
+     "value": "långivare",
+     "quote": "Vårt energilån kan du ansöka om när du exempelvis vill byta ut ett gammalt värmesystem",
+     "source": 7,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "says_nothing",
+      "confidence": 0.58
+     }
+    },
+    "rate_percent": {
+     "value": 4.4,
+     "quote": "Ränta 4,40 % 4,40 %",
+     "source": 7,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "contradicts",
+      "confidence": 0.3
+     }
+    },
+    "rate_max_percent": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "rate_type": {
+     "value": "rörlig",
+     "quote": "Rörlig ränta: 4,40 procent (Från 26 november 2026)",
+     "source": 7,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.31
+     }
+    },
+    "min_amount_sek": {
+     "value": 50000,
+     "quote": "Det minsta möjliga lånebeloppet är 50 000 kronor.",
+     "source": 7,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.62
+     }
+    },
+    "max_amount_sek": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "term_min_months": {
+     "value": 12,
+     "quote": "välja att betala tillbaka under 1 till 10 år",
+     "source": 7,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.4
+     }
+    },
+    "term_max_months": {
+     "value": 120,
+     "quote": "välja att betala tillbaka under 1 till 10 år",
+     "source": 7,
+     "status": "osäkert",
+     "jev": {
+      "verdict": "contradicts",
+      "confidence": 0.5
+     }
+    },
+    "setup_fee_sek": {
+     "value": 575,
+     "quote": "En uppläggningsavgift: 575 kronor",
+     "source": 7,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.97
+     }
+    },
+    "monthly_fee_sek": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "example_amount_sek": {
+     "value": 100000,
+     "quote": "Om du lånar 100 000 kronor och betalar tillbaka på fem år, alltså 60 månader",
+     "source": 7,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.25
+     }
+    },
+    "example_term_months": {
+     "value": 60,
+     "quote": "betalar tillbaka på fem år, alltså 60 månader",
+     "source": 7,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.79
+     }
+    },
+    "example_rate_percent": {
+     "value": 4.4,
+     "quote": "Rörlig ränta: 4,40 procent (Från 26 november 2026)",
+     "source": 7,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.73
+     }
+    },
+    "example_effective_rate_percent": {
+     "value": 4.74,
+     "quote": "Effektiv ränta: 4,74 procent",
+     "source": 7,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.97
+     }
+    },
+    "example_total_sek": {
+     "value": 111760,
+     "quote": "Totalt betalar du tillbaka 111 760 kronor.",
+     "source": 7,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.98
+     }
+    },
+    "min_age": {
+     "value": 18,
+     "quote": "ha fyllt 18 år och ha utrymme i din ekonomi",
+     "source": 7,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.89
+     }
+    },
+    "co_applicant": {
+     "value": null,
+     "quote": null,
+     "source": null,
+     "status": "okänt"
+    },
+    "requirements": {
+     "value": "Bolån hos Länsförsäkringar, inga betalningsanmärkningar, utrymme i ekonomin, fyllt 18 år.",
+     "quote": "ha bolån hos Länsförsäkringar.",
+     "source": 7,
+     "status": "belagt",
+     "jev": {
+      "verdict": "supports",
+      "confidence": 0.55
+     }
+    }
+   },
+   "rate_tiers": [],
+   "pending_rate": null,
+   "status": "verifierad"
+  },
+  {
    "name": "Samlingslån",
    "flags": [],
    "fields": {
     "product_type": {
      "value": "samlingslån",
-     "quote": "Samla lån och krediter – samlingslån",
+     "quote": "Ett samlingslån, eller hopbakslån som det också kallas, används för att betala av flera smålån och krediter.",
      "source": 8,
-     "status": "osäkert",
+     "status": "belagt",
      "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.37
+      "verdict": "supports",
+      "confidence": 0.02
      }
     },
     "lender_role": {
@@ -307,7 +494,7 @@
      "status": "osäkert",
      "jev": {
       "verdict": "says_nothing",
-      "confidence": 0.26
+      "confidence": 0.52
      }
     },
     "rate_percent": {
@@ -332,12 +519,12 @@
     },
     "rate_type": {
      "value": "rörlig",
-     "quote": "* Räntan är rörlig och sätts individuellt efter kreditprövning.",
+     "quote": "Räntan är rörlig och sätts individuellt efter kreditprövning.",
      "source": 8,
-     "status": "belagt",
+     "status": "osäkert",
      "jev": {
-      "verdict": "supports",
-      "confidence": 0.2
+      "verdict": "says_nothing",
+      "confidence": 0.61
      }
     },
     "min_amount_sek": {
@@ -367,12 +554,12 @@
     },
     "setup_fee_sek": {
      "value": 375,
-     "quote": "med en uppläggningsavgift 375 kronor",
-     "source": 2,
+     "quote": "Uppläggningsavgift 375 kr",
+     "source": 8,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.73
+      "confidence": 0.79
      }
     },
     "monthly_fee_sek": {
@@ -383,12 +570,12 @@
     },
     "example_amount_sek": {
      "value": 100000,
-     "quote": "För ett lån på 100 000 kronor med rak amortering upplagt på fem år (60 avbetalningar)",
+     "quote": "För ett lån på 100 000 kronor med rak amortering upplagt på fem år",
      "source": 8,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.33
+      "confidence": 0.42
      }
     },
     "example_term_months": {
@@ -443,170 +630,31 @@
     },
     "co_applicant": {
      "value": false,
-     "quote": "Vårt privatlån kan du bara ansöka om ensam.",
+     "quote": "Du måste vara ensam sökande.",
      "source": 8,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.86
+      "confidence": 0.97
      }
     },
     "requirements": {
-     "value": "Kund hos Länsförsäkringar i minst 90 dagar, inga betalningsanmärkningar, ensam sökande",
+     "value": "Kund hos Länsförsäkringar i minst 90 dagar, fyllt 18 år, inga betalningsanmärkningar, ensam sökande.",
      "quote": "Du måste ha varit kund hos oss i minst 90 dagar.",
      "source": 8,
      "status": "belagt",
      "jev": {
       "verdict": "supports",
-      "confidence": 0.94
+      "confidence": 0.92
      }
     }
    },
    "rate_tiers": [],
    "pending_rate": null,
    "status": "verifierad"
-  },
-  {
-   "name": "Direktlånet",
-   "flags": [],
-   "fields": {
-    "product_type": {
-     "value": "privatlån",
-     "quote": "Lånet är ett annuitetslån utan säkerhet som löper med rörlig ränta.",
-     "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.43
-     }
-    },
-    "lender_role": {
-     "value": "långivare",
-     "quote": "Länsförsäkringar Finans AB, org. nr. 556311–9204 (”LF Finans”)",
-     "source": 0,
-     "status": "osäkert",
-     "jev": {
-      "verdict": "says_nothing",
-      "confidence": 0.68
-     }
-    },
-    "rate_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "rate_max_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "rate_type": {
-     "value": "rörlig",
-     "quote": "Lånet är ett annuitetslån utan säkerhet som löper med rörlig ränta.",
-     "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.94
-     }
-    },
-    "min_amount_sek": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "max_amount_sek": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "term_min_months": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "term_max_months": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "setup_fee_sek": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "monthly_fee_sek": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "example_amount_sek": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "example_term_months": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "example_rate_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "example_effective_rate_percent": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "example_total_sek": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "min_age": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    },
-    "co_applicant": {
-     "value": true,
-     "quote": "Om två låntagare har tecknat ett gemensamt lån är vardera låntagare solidariskt betalningsansvarig för lånets rätta fullgörande.",
-     "source": 0,
-     "status": "belagt",
-     "jev": {
-      "verdict": "supports",
-      "confidence": 0.89
-     }
-    },
-    "requirements": {
-     "value": null,
-     "quote": null,
-     "source": null,
-     "status": "okänt"
-    }
-   },
-   "rate_tiers": [],
-   "pending_rate": null,
-   "status": "ej verifierad"
   }
  ],
- "source_hash": "a2275d5da444a4ab",
- "changed_at": "2026-12-03T04:04:17+00:00",
+ "source_hash": "76fca0d679a2fca3",
+ "changed_at": "2027-01-02T04:06:35+00:00",
  "model": "claude-haiku-5-5"
 }
